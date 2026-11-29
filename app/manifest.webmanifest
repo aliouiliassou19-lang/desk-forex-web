@@ -1,0 +1,16 @@
+{
+  "name": "Desk Forex",
+  "short_name": "Desk Forex",
+  "description": "Desk de trading intraday éducatif : scanner à règles fixes, annonces, fondamental, journal. Aucun ordre.",
+  "lang": "fr",
+  "start_url": "./#aujourdhui",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0F1A",
+  "theme_color": "#0A0F1A",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

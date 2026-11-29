@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#0A0F1A">
+  <meta name="description" content="Desk de trading intraday éducatif : scanner à règles fixes, annonces, fondamental et journal. Aucun ordre.">
+  <title>Desk Forex</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><b>Desk Forex</b></div>
+    <div class="top-right"><span id="sessionPill" class="pill off">—</span><span id="clock" class="clock mono" aria-label="Heure du Bénin">--:--</span></div>
+  </header>
+
+  <main id="main">
+    <!-- PAGE 1 : AUJOURD'HUI (phase 2) -->
+    <section id="page-aujourdhui" class="page" aria-labelledby="t-auj" hidden>
+      <h1 id="t-auj">Aujourd'hui</h1>
+      <div class="card soon"><p>Briefing, annonces du jour et alertes du scanner : arrivent en phase 2.</p></div>
+    </section>
+
+    <!-- PAGE 2 : SCANNER -->
+    <section id="page-scanner" class="page" aria-labelledby="t-scan">
+      <div class="page-head">
+        <h1 id="t-scan">Scanner</h1>
+        <span id="scanAge" class="muted small" role="status"></span>
+      </div>
+      <p class="muted small">Règles fixes (biais H4, zones H1, déclencheur M15) : <b>non encore testées sur l'historique</b>. Ce n'est ni un signal ni un conseil : vérifie toujours sur ton graphique MT5.</p>
+      <div class="filters" role="group" aria-label="Filtrer les actifs">
+        <button type="button" class="chip active" data-f="all">Tous</button>
+        <button type="button" class="chip" data-f="valide">Setup valide</button>
+        <button type="button" class="chip" data-f="approche">En approche</button>
+      </div>
+      <div id="scanList" class="cards"></div>
+    </section>
+
+    <!-- PAGE 3 : FONDAMENTAL (phase 2) -->
+    <section id="page-fondamental" class="page" aria-labelledby="t-fond" hidden>
+      <h1 id="t-fond">Fondamental</h1>
+      <div class="card soon"><p>Calendrier sur 7 jours et biais par devise : arrivent en phase 2.</p></div>
+    </section>
+
+    <!-- PAGE 4 : JOURNAL (phase 3) -->
+    <section id="page-journal" class="page" aria-labelledby="t-jour" hidden>
+      <h1 id="t-jour">Journal</h1>
+      <div class="card soon"><p>Import automatique de tes trades MT5 et statistiques : arrivent en phase 3.</p></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Pages">
+    <a href="#aujourdhui" data-page="aujourdhui"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Aujourd'hui</span></a>
+    <a href="#scanner" data-page="scanner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg><span>Scanner</span></a>
+    <a href="#fondamental" data-page="fondamental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Fondamental</span></a>
+    <a href="#journal" data-page="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>Journal</span></a>
+  </nav>
+
+  <script src="vendor/lightweight-charts-4.2.0.js"></script>
+  <script src="core.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script src="scanner.js?v=1"></script>
+</body>
+</html>
