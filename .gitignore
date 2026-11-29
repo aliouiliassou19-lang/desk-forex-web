@@ -6,3 +6,4 @@ node_modules/
 outils/mt5_config.json
 outils/desk-forex-mt5*.json
 outils/__pycache__/
+__pycache__/
