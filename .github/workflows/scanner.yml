@@ -1,0 +1,62 @@
+# Scanner Desk Forex V2 (lecture seule, regles fixes, aucune IA).
+# Lance toutes les 15 min pendant les sessions par cron-job.org (bouton « Run workflow » via l'API GitHub),
+# avec un passage de secours chaque heure si cron-job.org ne repond pas (GitHub peut retarder ces passages).
+# Resultat : scanner.json sur la branche « donnees » (un seul commit, remplace a chaque passage),
+# lu par le site a l'adresse raw.githubusercontent.com/<depot>/donnees/scanner.json.
+name: Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "5 7-21 * * 1-5"
+
+permissions:
+  contents: write               # uniquement pour la branche « donnees »
+
+concurrency:
+  group: scanner
+  cancel-in-progress: false
+
+env:
+  CODE_REF: v2                  # branche du code du scanner (devient main quand la V2 remplacera le site)
+
+jobs:
+  scan:
+    if: github.repository == 'aliouiliassou19-lang/desk-forex-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.CODE_REF }}
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Tests du scanner
+        run: python -m unittest discover -s scanner -p "test_*.py"
+
+      - name: Annonces et alertes deja vues
+        run: |
+          git fetch -q --depth=1 origin main
+          git show origin/main:data/annonces.json > /tmp/annonces.json || echo '{}' > /tmp/annonces.json
+          git fetch -q --depth=1 origin donnees && git show FETCH_HEAD:scanner.json > /tmp/precedent.json || echo '{}' > /tmp/precedent.json
+
+      - name: Passage du scanner
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python scanner/run.py --out sortie/scanner.json --previous /tmp/precedent.json --news /tmp/annonces.json
+
+      - name: Publier sur la branche donnees
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd sortie
+          git init -q -b donnees
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scanner.json
+          git commit -q -m "Scanner : $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" donnees

@@ -95,7 +95,12 @@ def structure(bars: list[dict], k: int) -> dict:
     return {"trend": trend, "events": events, "swings": sw, "last_high": last["H"], "last_low": last["L"]}
 
 
-def bias(h4: list[dict]) -> dict:
+def fmt_price(p: float, dec: int | None = None) -> str:
+    """Prix a la francaise : 1,09575 (dec decimales) ; sans dec, format court."""
+    return (f"{p:.{dec}f}" if dec is not None else f"{p:g}").replace(".", ",")
+
+
+def bias(h4: list[dict], dec: int | None = None) -> dict:
     """Biais H4 : sens du dernier BOS/CHoCH. -> {"dir": "up"|"down"|None, "label", "reason"}"""
     st = structure([b for b in h4 if not b.get("partial")], K_SWING["H4"])
     ev = st["events"][-1] if st["events"] else None
@@ -104,7 +109,7 @@ def bias(h4: list[dict]) -> dict:
     word = "haussier" if ev["dir"] == "up" else "baissier"
     what = "sommet" if ev["dir"] == "up" else "creux"
     return {"dir": ev["dir"], "label": word, "event": ev,
-            "reason": f"{ev['type']} {word} en H4 : clôture au-delà du dernier {what} ({ev['level']:g})"}
+            "reason": f"{ev['type']} {word} en H4 : clôture au-delà du dernier {what} ({fmt_price(ev['level'], dec)})"}
 
 
 # ------------------------------------------------------------------ zones
@@ -298,7 +303,7 @@ def analyse(asset: dict, m15: list[dict], now_ms: int, news=None) -> dict:
     if len(closed_h1) < 30 or a_h1 is None or a_h4 is None:
         card["error"] = "historique insuffisant"
         return card
-    b = bias(h4)
+    b = bias(h4, asset.get("dec"))
     card["bias"] = {k: b[k] for k in ("dir", "label", "reason")}
     for tf, bars in (("H4", h4), ("H1", h1), ("M15", m15)):
         st = structure([x for x in bars if not x.get("partial")], K_SWING[tf])
