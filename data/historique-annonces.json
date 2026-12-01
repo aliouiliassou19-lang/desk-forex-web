@@ -1,6 +1,28 @@
 {
- "checkedAt": "2026-11-30T13:54:51Z",
+ "checkedAt": "2026-12-01T05:52:39Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "ff658d90af99",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-11-30T16:30:00Z",
+   "title": "ECB President Lagarde Speaks"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "bbe488badda8",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-11-30T14:30:00Z",
+   "title": "ECB President Lagarde Speaks"
+  },
   {
    "actual": "",
    "currency": "EUR",
@@ -11,6 +33,17 @@
    "sens": 1,
    "time": "2026-11-30T07:29:00Z",
    "title": "German Prelim CPI m/m"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "320e1ebc8d76",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-11-29T11:15:00Z",
+   "title": "Spanish Parliamentary Election"
   },
   {
    "actual": "",

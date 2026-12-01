@@ -1,11 +1,22 @@
 {
- "checkedAt": "2026-11-30T13:54:51Z",
+ "checkedAt": "2026-12-01T05:52:39Z",
  "currencies": [
   "USD",
   "EUR"
  ],
  "error": null,
  "events": [
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "320e1ebc8d76",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-11-29T11:15:00Z",
+   "title": "Spanish Parliamentary Election"
+  },
   {
    "actual": "",
    "currency": "EUR",
@@ -64,7 +75,7 @@
   {
    "actual": "",
    "currency": "USD",
-   "forecast": "55.2",
+   "forecast": "55.0",
    "id": "9a6468457a3b",
    "impact": "medium",
    "previous": "55.5",
@@ -75,7 +86,7 @@
   {
    "actual": "",
    "currency": "USD",
-   "forecast": "7.49M",
+   "forecast": "7.44M",
    "id": "5e1ff4ce00dc",
    "impact": "medium",
    "previous": "7.52M",
@@ -148,7 +159,7 @@
     "si_superieur": "Au-dessus de 92K, le dollar a souvent tendance à monter. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il devient plus cher pour ceux qui paient en dollars."
    },
    "currency": "USD",
-   "forecast": "92K",
+   "forecast": "94K",
    "id": "7818cbfe2810",
    "impact": "high",
    "previous": "165K",
@@ -179,7 +190,7 @@
   {
    "actual": "",
    "currency": "USD",
-   "forecast": "53.1",
+   "forecast": "53.4",
    "id": "cb2e46f787ea",
    "impact": "medium",
    "previous": "51.0",
@@ -199,7 +210,7 @@
    "title": "Prelim UoM Inflation Expectations"
   }
  ],
- "fetchedAt": "2026-11-30T13:54:51Z",
+ "fetchedAt": "2026-12-01T05:52:39Z",
  "impacts": [
   "high",
   "medium"
