@@ -1,123 +1,111 @@
 {
  "schema": 1,
- "generatedAt": "2026-11-30T17:34:58Z",
- "day": "2026-11-30",
+ "generatedAt": "2026-12-02T00:34:22Z",
+ "day": "2026-12-02",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2703,
-  "output": 896
+  "input": 2556,
+  "output": 893
  },
- "costUsd": 0.0287,
+ "costUsd": 0.0281,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3633.38133,
+   "price": 3595.58037,
    "dec": 2,
-   "candleTime": "2026-11-30T17:00:00Z",
-   "trendDir": "mixed",
+   "candleTime": "2026-12-02T00:00:00Z",
+   "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 24,
-    "H1": 15.89
+    "H4": 26.82,
+    "H1": 15.94
    },
    "resistances": [
-    {
-     "price": 3644.7260766666664,
-     "label": "Pivot S2"
-    },
-    {
-     "price": 3645.0460018031467,
-     "label": "EMA20 H4"
-    },
-    {
-     "price": 3647.14147,
-     "label": "Creux H4 29/11"
-    }
-   ],
-   "supports": [
-    {
-     "price": 3609.19623,
-     "label": "Plus bas 24 h"
-    },
     {
      "price": 3600,
      "label": "Chiffre rond"
     },
     {
-     "price": 3597.9736430000003,
-     "label": "Fibo 61.8 %"
-    }
-   ],
-   "news": [],
-   "rules": {
-    "trend": "Tendance : mixte (H4 neutre, H1 baissière) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 3 644,73 (Pivot S2, à 113 pips) · support 3 609,20 (Plus bas 24 h, à 242 pips) · prix 3 633,38.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
-   },
-   "ai": {
-    "tendance": "En H4 (bougies de 4 heures), l'or (XAU/USD) est neutre, sans direction claire. En H1 (bougies d'1 heure), il est baissier. Le prix actuel est de 3633,38 $.",
-    "niveaux": "Résistance (plafond) la plus proche : 3644,73 $, puis 3645,05 $. Support (plancher) le plus proche : 3609,2 $, puis 3600 $. L'ATR (mouvement moyen d'une bougie) est d'environ 24 $ en H4 et 15,89 $ en H1.",
-    "annonces": "Aucune annonce économique prévue aujourd'hui pour l'or (XAU/USD).",
-    "scenarios": "Si le prix casse 3609,2 $ vers le bas, il pourrait aller vers 3600 $, voire 3597,97 $. S'il rebondit sur 3609,2 $ et dépasse 3644,73 $, il pourrait remonter vers 3647,14 $.",
-    "prudence": "Ce ne sont que des scénarios, pas des certitudes. Évite de trader 15 min avant et après une annonce forte, et limite toujours ton risque à une petite partie de ton capital. L'or bouge vite."
-   }
-  },
-  {
-   "pair": "EUR/USD",
-   "price": 1.08723,
-   "dec": 5,
-   "candleTime": "2026-11-30T17:00:00Z",
-   "trendDir": "down",
-   "atr": {
-    "unite": "pips",
-    "H4": 24,
-    "H1": 13
-   },
-   "resistances": [
-    {
-     "price": 1.08802,
-     "label": "Creux H4 29/11"
+     "price": 3619.353103214077,
+     "label": "EMA20 H1"
     },
     {
-     "price": 1.08816,
-     "label": "Creux D1 23/11"
-    },
-    {
-     "price": 1.0893433333333333,
-     "label": "Pivot S1"
+     "price": 3627.68575,
+     "label": "Pivot P"
     }
    ],
    "supports": [
     {
+     "price": 3588.76910774,
+     "label": "Fibo 61.8 %"
+    },
+    {
+     "price": 3588.6026,
+     "label": "Creux H4 01/12"
+    },
+    {
+     "price": 3588.6026,
+     "label": "Plus bas 24 h"
+    }
+   ],
+   "news": [],
+   "rules": {
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 3 600,00 (Chiffre rond, à 44 pips) · support 3 588,77 (Fibo 61.8 %, à 68 pips) · prix 3 595,58.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+   },
+   "ai": {
+    "tendance": "Sur l'or (XAU/USD), la tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'une heure), et aussi en journalier. Le prix est à 3 595,58 $.",
+    "niveaux": "Résistance (plafond) la plus proche : 3 600 $ (chiffre rond), puis 3 619,35 $. Support (plancher) le plus proche : 3 588,77 $, puis 3 588,6 $. L'ATR (mouvement moyen d'une bougie) est d'environ 15,94 $ en H1 et 26,82 $ en H4.",
+    "annonces": "Aucune annonce économique prévue aujourd'hui pour cette paire.",
+    "scenarios": "Si le prix casse 3 588,6 $, il pourrait poursuivre la baisse. S'il rebondit sur la zone 3 588,6–3 588,77 $, il pourrait remonter vers 3 600 $, voire 3 619,35 $ si ce chiffre rond cède.",
+    "prudence": "Ce ne sont que des scénarios, pas des certitudes. Pas de trade 15 min avant et après une annonce forte, et limite toujours ton risque. L'or bouge vite : ce contenu est purement éducatif."
+   }
+  },
+  {
+   "pair": "EUR/USD",
+   "price": 1.08573,
+   "dec": 5,
+   "candleTime": "2026-12-02T00:00:00Z",
+   "trendDir": "down",
+   "atr": {
+    "unite": "pips",
+    "H4": 24,
+    "H1": 10
+   },
+   "resistances": [
+    {
      "price": 1.08643,
+     "label": "Creux H4 30/11"
+    },
+    {
+     "price": 1.087541748666071,
+     "label": "EMA20 H1"
+    },
+    {
+     "price": 1.0879766666666668,
+     "label": "Pivot P"
+    }
+   ],
+   "supports": [
+    {
+     "price": 1.08527,
+     "label": "Creux H4 01/12"
+    },
+    {
+     "price": 1.08527,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 1.0848266666666666,
-     "label": "Pivot S2"
-    },
-    {
-     "price": 1.08,
-     "label": "Chiffre rond"
+     "price": 1.0833633333333337,
+     "label": "Pivot S1"
     }
    ],
    "news": [
     {
-     "time": "2026-11-30T07:29:00Z",
-     "currency": "EUR",
-     "event": "German Prelim CPI m/m",
-     "impact": "medium"
-    },
-    {
-     "time": "2026-11-30T14:30:00Z",
-     "currency": "EUR",
-     "event": "ECB President Lagarde Speaks",
-     "impact": "medium"
-    },
-    {
-     "time": "2026-11-30T16:30:00Z",
+     "time": "2026-12-02T08:40:00Z",
      "currency": "EUR",
      "event": "ECB President Lagarde Speaks",
      "impact": "medium"
@@ -125,15 +113,15 @@
    ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,08802 (Creux H4 29/11, à 8 pips) · support 1,08643 (Plus bas 24 h, à 8 pips) · prix 1,08723.",
+    "levels": "Niveaux clés : résistance 1,08643 (Creux H4 30/11, à 7 pips) · support 1,08527 (Creux H4 01/12, à 5 pips) · prix 1,08573.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "EUR/USD baisse en H4 et en H1 (et aussi en journalier). Le prix (1,08723) a beaucoup chuté : il est très éloigné de sa moyenne et en « survente » (baisse peut-être trop rapide).",
-    "niveaux": "Résistance (plafond) la plus proche : 1,08802, puis 1,08816. Support (plancher) le plus proche : 1,08643, puis 1,08483. L'ATR (mouvement moyen par bougie) est d'environ 24 pips en H4 et 13 pips en H1.",
-    "annonces": "Annonces EUR d'impact moyen (heure du Bénin) : 08h29, inflation allemande provisoire (German Prelim CPI) ; 15h30 et 17h30, discours de Christine Lagarde, présidente de la BCE (banque centrale européenne).",
-    "scenarios": "Si le prix casse 1,08643, il pourrait aller vers 1,08483. S'il rebondit sur 1,08643, vu la survente, il pourrait remonter vers 1,08802, voire 1,08816, où il pourrait buter.",
-    "prudence": "Évite de trader 15 min avant et après une annonce : vers 08h29, 15h30 et 17h30, le prix peut bouger brusquement. Limite toujours ton risque. Ce ne sont que des scénarios possibles, pas des certitudes."
+    "tendance": "La tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure) : le prix descend depuis plusieurs heures. Elle est aussi baissière en journalier.",
+    "niveaux": "Résistance (plafond) la plus proche : 1,08643, puis 1,08754. Support (plancher) le plus proche : 1,08527 (plus bas des 24 h), puis 1,08336. L'ATR (mouvement moyen) est d'environ 24 pips par bougie H4 et 10 pips en H1.",
+    "annonces": "Aujourd'hui, à 09h40 (heure du Bénin), discours de Christine Lagarde, présidente de la BCE (Banque centrale européenne). Impact moyen sur l'euro : le prix peut bouger plus vite autour de cette heure.",
+    "scenarios": "Si le prix casse le support à 1,08527, il pourrait descendre vers 1,08336. S'il rebondit sur 1,08527 et dépasse 1,08643, il pourrait remonter vers 1,08754, voire 1,08798.",
+    "prudence": "Évite de trader 15 min avant et après le discours de 09h40. Limite ton risque à une petite part de ton capital. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
    }
   }
  ]
