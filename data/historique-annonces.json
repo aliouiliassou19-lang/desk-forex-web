@@ -1,6 +1,50 @@
 {
- "checkedAt": "2026-12-01T05:52:39Z",
+ "checkedAt": "2026-12-02T02:54:46Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "7.44M",
+   "id": "5e1ff4ce00dc",
+   "impact": "medium",
+   "previous": "7.52M",
+   "sens": 1,
+   "time": "2026-12-01T15:00:00Z",
+   "title": "JOLTS Job Openings"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "55.0",
+   "id": "9a6468457a3b",
+   "impact": "medium",
+   "previous": "55.5",
+   "sens": 1,
+   "time": "2026-12-01T15:00:00Z",
+   "title": "ISM Manufacturing PMI"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "2.6%",
+   "id": "75f89446930a",
+   "impact": "medium",
+   "previous": "2.5%",
+   "sens": 1,
+   "time": "2026-12-01T10:00:00Z",
+   "title": "Core CPI Flash Estimate y/y"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "3.8%",
+   "id": "16afaa839867",
+   "impact": "medium",
+   "previous": "4.0%",
+   "sens": 1,
+   "time": "2026-12-01T10:00:00Z",
+   "title": "CPI Flash Estimate y/y"
+  },
   {
    "actual": "",
    "currency": "EUR",

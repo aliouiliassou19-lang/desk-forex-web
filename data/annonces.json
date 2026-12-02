@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-01T05:52:39Z",
+ "checkedAt": "2026-12-02T02:54:46Z",
  "currencies": [
   "USD",
   "EUR"
@@ -159,7 +159,7 @@
     "si_superieur": "Au-dessus de 92K, le dollar a souvent tendance à monter. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il devient plus cher pour ceux qui paient en dollars."
    },
    "currency": "USD",
-   "forecast": "94K",
+   "forecast": "92K",
    "id": "7818cbfe2810",
    "impact": "high",
    "previous": "165K",
@@ -210,7 +210,7 @@
    "title": "Prelim UoM Inflation Expectations"
   }
  ],
- "fetchedAt": "2026-12-01T05:52:39Z",
+ "fetchedAt": "2026-12-02T02:54:46Z",
  "impacts": [
   "high",
   "medium"
