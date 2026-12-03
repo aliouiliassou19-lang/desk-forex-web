@@ -1,6 +1,17 @@
 {
- "checkedAt": "2026-12-02T02:54:46Z",
+ "checkedAt": "2026-12-03T02:34:42Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "3189fb04c329",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-02T08:40:00Z",
+   "title": "ECB President Lagarde Speaks"
+  },
   {
    "actual": "",
    "currency": "USD",
