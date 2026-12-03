@@ -1,127 +1,140 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-02T00:34:22Z",
- "day": "2026-12-02",
+ "generatedAt": "2026-12-03T05:45:56Z",
+ "day": "2026-12-03",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2556,
-  "output": 893
+  "input": 2699,
+  "output": 992
  },
- "costUsd": 0.0281,
+ "costUsd": 0.0306,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3595.58037,
+   "price": 3651.72568,
    "dec": 2,
-   "candleTime": "2026-12-02T00:00:00Z",
-   "trendDir": "down",
+   "candleTime": "2026-12-03T05:00:00Z",
+   "trendDir": "mixed",
    "atr": {
     "unite": "$",
-    "H4": 26.82,
-    "H1": 15.94
+    "H4": 29.79,
+    "H1": 15.86
    },
    "resistances": [
     {
-     "price": 3600,
-     "label": "Chiffre rond"
+     "price": 3677.28175,
+     "label": "Sommet H4 01/12"
     },
     {
-     "price": 3619.353103214077,
-     "label": "EMA20 H1"
+     "price": 3678.36386,
+     "label": "Sommet H4 02/12"
     },
     {
-     "price": 3627.68575,
-     "label": "Pivot P"
+     "price": 3678.36386,
+     "label": "Plus haut 24 h"
     }
    ],
    "supports": [
     {
-     "price": 3588.76910774,
-     "label": "Fibo 61.8 %"
-    },
-    {
-     "price": 3588.6026,
-     "label": "Creux H4 01/12"
-    },
-    {
-     "price": 3588.6026,
-     "label": "Plus bas 24 h"
-    }
-   ],
-   "news": [],
-   "rules": {
-    "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 600,00 (Chiffre rond, à 44 pips) · support 3 588,77 (Fibo 61.8 %, à 68 pips) · prix 3 595,58.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
-   },
-   "ai": {
-    "tendance": "Sur l'or (XAU/USD), la tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'une heure), et aussi en journalier. Le prix est à 3 595,58 $.",
-    "niveaux": "Résistance (plafond) la plus proche : 3 600 $ (chiffre rond), puis 3 619,35 $. Support (plancher) le plus proche : 3 588,77 $, puis 3 588,6 $. L'ATR (mouvement moyen d'une bougie) est d'environ 15,94 $ en H1 et 26,82 $ en H4.",
-    "annonces": "Aucune annonce économique prévue aujourd'hui pour cette paire.",
-    "scenarios": "Si le prix casse 3 588,6 $, il pourrait poursuivre la baisse. S'il rebondit sur la zone 3 588,6–3 588,77 $, il pourrait remonter vers 3 600 $, voire 3 619,35 $ si ce chiffre rond cède.",
-    "prudence": "Ce ne sont que des scénarios, pas des certitudes. Pas de trade 15 min avant et après une annonce forte, et limite toujours ton risque. L'or bouge vite : ce contenu est purement éducatif."
-   }
-  },
-  {
-   "pair": "EUR/USD",
-   "price": 1.08573,
-   "dec": 5,
-   "candleTime": "2026-12-02T00:00:00Z",
-   "trendDir": "down",
-   "atr": {
-    "unite": "pips",
-    "H4": 24,
-    "H1": 10
-   },
-   "resistances": [
-    {
-     "price": 1.08643,
-     "label": "Creux H4 30/11"
-    },
-    {
-     "price": 1.087541748666071,
+     "price": 3650.265049829294,
      "label": "EMA20 H1"
     },
     {
-     "price": 1.0879766666666668,
-     "label": "Pivot P"
-    }
-   ],
-   "supports": [
-    {
-     "price": 1.08527,
-     "label": "Creux H4 01/12"
+     "price": 3647.14147,
+     "label": "Creux H4 29/11"
     },
     {
-     "price": 1.08527,
-     "label": "Plus bas 24 h"
-    },
-    {
-     "price": 1.0833633333333337,
-     "label": "Pivot S1"
+     "price": 3639.3367546113213,
+     "label": "EMA20 H4"
     }
    ],
    "news": [
     {
-     "time": "2026-12-02T08:40:00Z",
+     "time": "2026-12-03T15:00:00Z",
+     "currency": "USD",
+     "event": "ISM Services PMI",
+     "impact": "medium"
+    }
+   ],
+   "rules": {
+    "trend": "Tendance : mixte (H4 neutre, H1 haussière) : prudence, pas de direction claire.",
+    "levels": "Niveaux clés : résistance 3 677,28 (Sommet H4 01/12, à 256 pips) · support 3 650,27 (EMA20 H1, à 15 pips) · prix 3 651,73.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+   },
+   "ai": {
+    "tendance": "En H4 (bougies de 4 heures), l'or n'a pas de direction claire : la tendance est neutre. En H1 (bougies d'1 heure), il monte légèrement. Le prix est vers 3651,73 $.",
+    "niveaux": "Résistance (plafond) proche : 3677,28 $, puis 3678,36 $ (plus haut 24 h). Support (plancher) : 3650,27 $ (moyenne mobile H1), puis 3647,14 $. L'ATR (mouvement moyen) est d'environ 15,86 $ par heure et 29,79 $ par 4 heures.",
+    "annonces": "Une annonce USD aujourd'hui : ISM Services PMI (activité des services aux États-Unis) à 16:00, heure du Bénin, impact moyen. Le prix de l'or pourrait bouger plus vite autour de cette heure.",
+    "scenarios": "Si le prix casse 3677,28 $, il pourrait aller tester 3678,36 $. S'il rebondit sur 3650,27 $, il pourrait remonter vers 3677,28 $. S'il casse 3647,14 $, il pourrait descendre vers 3639,34 $.",
+    "prudence": "Évite de trader 15 min avant et après 16:00 (ISM). Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes : le marché peut faire autre chose."
+   }
+  },
+  {
+   "pair": "EUR/USD",
+   "price": 1.08214,
+   "dec": 5,
+   "candleTime": "2026-12-03T05:00:00Z",
+   "trendDir": "down",
+   "atr": {
+    "unite": "pips",
+    "H4": 22,
+    "H1": 9
+   },
+   "resistances": [
+    {
+     "price": 1.0822299999999998,
+     "label": "Pivot S1"
+    },
+    {
+     "price": 1.0838328997912532,
+     "label": "EMA20 H1"
+    },
+    {
+     "price": 1.08479,
+     "label": "Pivot P"
+    }
+   ],
+   "supports": [
+    {
+     "price": 1.08123,
+     "label": "Plus bas 24 h"
+    },
+    {
+     "price": 1.08056,
+     "label": "Pivot S2"
+    },
+    {
+     "price": 1.08,
+     "label": "Chiffre rond"
+    }
+   ],
+   "news": [
+    {
+     "time": "2026-12-03T09:00:00Z",
      "currency": "EUR",
      "event": "ECB President Lagarde Speaks",
+     "impact": "medium"
+    },
+    {
+     "time": "2026-12-03T15:00:00Z",
+     "currency": "USD",
+     "event": "ISM Services PMI",
      "impact": "medium"
     }
    ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,08643 (Creux H4 30/11, à 7 pips) · support 1,08527 (Creux H4 01/12, à 5 pips) · prix 1,08573.",
+    "levels": "Niveaux clés : résistance 1,08223 (Pivot S1, à 1 pips) · support 1,08123 (Plus bas 24 h, à 9 pips) · prix 1,08214.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "La tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure) : le prix descend depuis plusieurs heures. Elle est aussi baissière en journalier.",
-    "niveaux": "Résistance (plafond) la plus proche : 1,08643, puis 1,08754. Support (plancher) le plus proche : 1,08527 (plus bas des 24 h), puis 1,08336. L'ATR (mouvement moyen) est d'environ 24 pips par bougie H4 et 10 pips en H1.",
-    "annonces": "Aujourd'hui, à 09h40 (heure du Bénin), discours de Christine Lagarde, présidente de la BCE (Banque centrale européenne). Impact moyen sur l'euro : le prix peut bouger plus vite autour de cette heure.",
-    "scenarios": "Si le prix casse le support à 1,08527, il pourrait descendre vers 1,08336. S'il rebondit sur 1,08527 et dépasse 1,08643, il pourrait remonter vers 1,08754, voire 1,08798.",
-    "prudence": "Évite de trader 15 min avant et après le discours de 09h40. Limite ton risque à une petite part de ton capital. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
+    "tendance": "La tendance est baissière en H4 et en H1 (comme en journalier). Mais le prix est très étiré vers le bas et le RSI H4 (indicateur de force) est à 29 : zone de « survente », un rebond technique reste possible.",
+    "niveaux": "Résistance la plus proche : 1,08223 (Pivot S1), juste au-dessus du prix (1,08214). Support le plus proche : 1,08123 (plus bas 24 h). ATR (mouvement moyen par bougie) : environ 22 pips en H4 et 9 pips en H1.",
+    "annonces": "10h00 (heure du Bénin) : discours de Christine Lagarde, présidente de la BCE (EUR, impact moyen). 16h00 : ISM des services (USD, impact moyen). Ces annonces peuvent faire bouger l'EUR/USD rapidement.",
+    "scenarios": "Si le prix casse 1,08123, il pourrait aller vers 1,08056 puis 1,08000. S'il rebondit et repasse au-dessus de 1,08223, il pourrait remonter vers 1,08383 (EMA20 H1, moyenne des prix récents), voire 1,08479.",
+    "prudence": "Évite de trader 15 min avant et après une annonce importante, et limite toujours ton risque sur chaque trade. Ce ne sont que des scénarios éducatifs, pas des conseils : le marché peut faire tout autre chose."
    }
   }
  ]
