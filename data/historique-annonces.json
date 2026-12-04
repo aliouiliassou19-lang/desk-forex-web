@@ -1,6 +1,28 @@
 {
- "checkedAt": "2026-12-03T02:34:42Z",
+ "checkedAt": "2026-12-04T04:29:20Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "54.6",
+   "id": "16efd7b5fe94",
+   "impact": "medium",
+   "previous": "54.5",
+   "sens": 1,
+   "time": "2026-12-03T15:00:00Z",
+   "title": "ISM Services PMI"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "240f2b63dd9e",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-03T09:00:00Z",
+   "title": "ECB President Lagarde Speaks"
+  },
   {
    "actual": "",
    "currency": "EUR",
