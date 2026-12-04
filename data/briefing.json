@@ -1,109 +1,133 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-03T05:45:56Z",
- "day": "2026-12-03",
+ "generatedAt": "2026-12-04T06:28:12Z",
+ "day": "2026-12-04",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2699,
-  "output": 992
+  "input": 3132,
+  "output": 945
  },
- "costUsd": 0.0306,
+ "costUsd": 0.0314,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3651.72568,
+   "price": 3645.19302,
    "dec": 2,
-   "candleTime": "2026-12-03T05:00:00Z",
-   "trendDir": "mixed",
+   "candleTime": "2026-12-04T06:00:00Z",
+   "trendDir": "flat",
    "atr": {
     "unite": "$",
-    "H4": 29.79,
-    "H1": 15.86
+    "H4": 39.32,
+    "H1": 20.62
    },
    "resistances": [
-    {
-     "price": 3677.28175,
-     "label": "Sommet H4 01/12"
-    },
-    {
-     "price": 3678.36386,
-     "label": "Sommet H4 02/12"
-    },
-    {
-     "price": 3678.36386,
-     "label": "Plus haut 24 h"
-    }
-   ],
-   "supports": [
-    {
-     "price": 3650.265049829294,
-     "label": "EMA20 H1"
-    },
     {
      "price": 3647.14147,
      "label": "Creux H4 29/11"
     },
     {
-     "price": 3639.3367546113213,
+     "price": 3672.9918602439593,
      "label": "EMA20 H4"
-    }
-   ],
-   "news": [
+    },
     {
-     "time": "2026-12-03T15:00:00Z",
-     "currency": "USD",
-     "event": "ISM Services PMI",
-     "impact": "medium"
-    }
-   ],
-   "rules": {
-    "trend": "Tendance : mixte (H4 neutre, H1 haussière) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 3 677,28 (Sommet H4 01/12, à 256 pips) · support 3 650,27 (EMA20 H1, à 15 pips) · prix 3 651,73.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
-   },
-   "ai": {
-    "tendance": "En H4 (bougies de 4 heures), l'or n'a pas de direction claire : la tendance est neutre. En H1 (bougies d'1 heure), il monte légèrement. Le prix est vers 3651,73 $.",
-    "niveaux": "Résistance (plafond) proche : 3677,28 $, puis 3678,36 $ (plus haut 24 h). Support (plancher) : 3650,27 $ (moyenne mobile H1), puis 3647,14 $. L'ATR (mouvement moyen) est d'environ 15,86 $ par heure et 29,79 $ par 4 heures.",
-    "annonces": "Une annonce USD aujourd'hui : ISM Services PMI (activité des services aux États-Unis) à 16:00, heure du Bénin, impact moyen. Le prix de l'or pourrait bouger plus vite autour de cette heure.",
-    "scenarios": "Si le prix casse 3677,28 $, il pourrait aller tester 3678,36 $. S'il rebondit sur 3650,27 $, il pourrait remonter vers 3677,28 $. S'il casse 3647,14 $, il pourrait descendre vers 3639,34 $.",
-    "prudence": "Évite de trader 15 min avant et après 16:00 (ISM). Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes : le marché peut faire autre chose."
-   }
-  },
-  {
-   "pair": "EUR/USD",
-   "price": 1.08214,
-   "dec": 5,
-   "candleTime": "2026-12-03T05:00:00Z",
-   "trendDir": "down",
-   "atr": {
-    "unite": "pips",
-    "H4": 22,
-    "H1": 9
-   },
-   "resistances": [
-    {
-     "price": 1.0822299999999998,
+     "price": 3673.175933333333,
      "label": "Pivot S1"
-    },
-    {
-     "price": 1.0838328997912532,
-     "label": "EMA20 H1"
-    },
-    {
-     "price": 1.08479,
-     "label": "Pivot P"
     }
    ],
    "supports": [
     {
-     "price": 1.08123,
+     "price": 3642.57579686,
+     "label": "Fibo 61.8 %"
+    },
+    {
+     "price": 3642.27426,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 1.08056,
-     "label": "Pivot S2"
+     "price": 3601.314705,
+     "label": "Fibo 50 %"
+    }
+   ],
+   "news": [
+    {
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Average Hourly Earnings m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Non-Farm Employment Change",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Unemployment Rate",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T15:00:00Z",
+     "currency": "USD",
+     "event": "Prelim UoM Consumer Sentiment",
+     "impact": "medium"
+    },
+    {
+     "time": "2026-12-04T15:00:00Z",
+     "currency": "USD",
+     "event": "Prelim UoM Inflation Expectations",
+     "impact": "medium"
+    }
+   ],
+   "rules": {
+    "trend": "Tendance : neutre en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 3 647,14 (Creux H4 29/11, à 19 pips) · support 3 642,58 (Fibo 61.8 %, à 26 pips) · prix 3 645,19.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Average Hourly Earnings m/m · 14:30 USD Non-Farm Employment Change · 14:30 USD Unemployment Rate (pas de nouvelle position 15 min avant et après)."
+   },
+   "ai": {
+    "tendance": "En H4 et en H1, l'or (XAU/USD) n'a pas de direction claire : la tendance est neutre, alors qu'en journalier (D1) elle reste baissière.",
+    "niveaux": "Prix : 3645,19 $. Résistance proche : 3647,14 $, puis 3672,99 $. Support proche : 3642,58 $, puis 3642,27 $. L'ATR (mouvement moyen d'une bougie) est d'environ 39,32 $ en H4 et 20,62 $ en H1.",
+    "annonces": "À 14h30 (heure du Bénin), chiffres de l'emploi américain à fort impact : NFP, taux de chômage et salaires horaires. À 16h00, moral des consommateurs et anticipations d'inflation de l'Université du Michigan (UoM), impact moyen.",
+    "scenarios": "Si le prix casse 3642,27 $, il pourrait descendre vers 3601,31 $. S'il rebondit sur 3642,58 $ et dépasse 3647,14 $, il pourrait remonter vers 3672,99 $.",
+    "prudence": "Évite de trader de 14h15 à 14h45 : les annonces fortes peuvent faire bouger l'or très vite. Limite toujours ton risque. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
+   }
+  },
+  {
+   "pair": "EUR/USD",
+   "price": 1.08127,
+   "dec": 5,
+   "candleTime": "2026-12-04T06:00:00Z",
+   "trendDir": "down",
+   "atr": {
+    "unite": "pips",
+    "H4": 21,
+    "H1": 10
+   },
+   "resistances": [
+    {
+     "price": 1.0816616246415731,
+     "label": "EMA20 H1"
+    },
+    {
+     "price": 1.0824333333333334,
+     "label": "Pivot P"
+    },
+    {
+     "price": 1.08403,
+     "label": "Plus haut 24 h"
+    }
+   ],
+   "supports": [
+    {
+     "price": 1.0804566666666666,
+     "label": "Pivot S1"
+    },
+    {
+     "price": 1.08041,
+     "label": "Plus bas 24 h"
     },
     {
      "price": 1.08,
@@ -112,29 +136,47 @@
    ],
    "news": [
     {
-     "time": "2026-12-03T09:00:00Z",
-     "currency": "EUR",
-     "event": "ECB President Lagarde Speaks",
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Average Hourly Earnings m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Non-Farm Employment Change",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T13:30:00Z",
+     "currency": "USD",
+     "event": "Unemployment Rate",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-04T15:00:00Z",
+     "currency": "USD",
+     "event": "Prelim UoM Consumer Sentiment",
      "impact": "medium"
     },
     {
-     "time": "2026-12-03T15:00:00Z",
+     "time": "2026-12-04T15:00:00Z",
      "currency": "USD",
-     "event": "ISM Services PMI",
+     "event": "Prelim UoM Inflation Expectations",
      "impact": "medium"
     }
    ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,08223 (Pivot S1, à 1 pips) · support 1,08123 (Plus bas 24 h, à 9 pips) · prix 1,08214.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "levels": "Niveaux clés : résistance 1,08166 (EMA20 H1, à 4 pips) · support 1,08046 (Pivot S1, à 8 pips) · prix 1,08127.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Average Hourly Earnings m/m · 14:30 USD Non-Farm Employment Change · 14:30 USD Unemployment Rate (pas de nouvelle position 15 min avant et après)."
    },
    "ai": {
-    "tendance": "La tendance est baissière en H4 et en H1 (comme en journalier). Mais le prix est très étiré vers le bas et le RSI H4 (indicateur de force) est à 29 : zone de « survente », un rebond technique reste possible.",
-    "niveaux": "Résistance la plus proche : 1,08223 (Pivot S1), juste au-dessus du prix (1,08214). Support le plus proche : 1,08123 (plus bas 24 h). ATR (mouvement moyen par bougie) : environ 22 pips en H4 et 9 pips en H1.",
-    "annonces": "10h00 (heure du Bénin) : discours de Christine Lagarde, présidente de la BCE (EUR, impact moyen). 16h00 : ISM des services (USD, impact moyen). Ces annonces peuvent faire bouger l'EUR/USD rapidement.",
-    "scenarios": "Si le prix casse 1,08123, il pourrait aller vers 1,08056 puis 1,08000. S'il rebondit et repasse au-dessus de 1,08223, il pourrait remonter vers 1,08383 (EMA20 H1, moyenne des prix récents), voire 1,08479.",
-    "prudence": "Évite de trader 15 min avant et après une annonce importante, et limite toujours ton risque sur chaque trade. Ce ne sont que des scénarios éducatifs, pas des conseils : le marché peut faire tout autre chose."
+    "tendance": "La tendance est à la baisse en H4 et en H1 (comme en journalier). Attention : le prix a déjà beaucoup baissé, il est très éloigné de sa moyenne et pourrait faire une pause ou remonter un peu.",
+    "niveaux": "Résistance (plafond) la plus proche : 1,08166, puis 1,08243. Support (plancher) le plus proche : 1,08046, puis 1,08041 et 1,08000. ATR (mouvement moyen d'une bougie) : environ 21 pips en H4 et 10 pips en H1.",
+    "annonces": "Annonces USD fortes à 14h30 (heure du Bénin) : emploi américain (NFP), taux de chômage et salaires horaires. À 16h00, impact moyen : moral des consommateurs et anticipations d'inflation (Université du Michigan).",
+    "scenarios": "Si le prix casse 1,08041 vers le bas, il pourrait aller vers 1,08000. S'il rebondit sur 1,08046 et passe au-dessus de 1,08166, il pourrait remonter vers 1,08243, voire 1,08403.",
+    "prudence": "Pas de trade de 14h15 à 14h45 autour de l'emploi américain : le prix peut bouger très vite. Limite ton risque à une petite part de ton capital. Ce ne sont que des scénarios possibles, pas des certitudes."
    }
   }
  ]
