@@ -1,6 +1,28 @@
 {
- "checkedAt": "2026-12-04T14:58:55Z",
+ "checkedAt": "2026-12-04T22:34:03Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "567ab4468511",
+   "impact": "medium",
+   "previous": "4.3%",
+   "sens": 1,
+   "time": "2026-12-04T15:00:00Z",
+   "title": "Prelim UoM Inflation Expectations"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "53.4",
+   "id": "cb2e46f787ea",
+   "impact": "medium",
+   "previous": "51.0",
+   "sens": 1,
+   "time": "2026-12-04T15:00:00Z",
+   "title": "Prelim UoM Consumer Sentiment"
+  },
   {
    "actual": "",
    "comment": {
