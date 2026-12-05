@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-04T22:34:03Z",
+ "checkedAt": "2026-12-05T18:07:47Z",
  "currencies": [
   "USD",
   "EUR"
@@ -210,7 +210,7 @@
    "title": "Prelim UoM Inflation Expectations"
   }
  ],
- "fetchedAt": "2026-12-04T22:34:03Z",
+ "fetchedAt": "2026-12-05T18:07:47Z",
  "impacts": [
   "high",
   "medium"
