@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-05T18:07:47Z",
+ "checkedAt": "2026-12-06T07:46:17Z",
  "currencies": [
   "USD",
   "EUR"
@@ -8,209 +8,207 @@
  "events": [
   {
    "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "Ce n'est pas un chiffre : c'est un discours du futur président de la BCE (la banque centrale de la zone euro), qui peut donner des indices sur les taux d'intérêt à venir.",
+    "model": "claude-opus-5-5",
+    "prudence": "Ne trade pas de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger fort et vite pendant un discours. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un ton plus doux (idée de baisser les taux) a tendance à affaiblir l'euro, donc l'EUR/USD baisse souvent ; l'or peut reculer un peu si le dollar se renforce, mais l'effet reste souvent limité.",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Un ton ferme (envie de garder les taux élevés) a tendance à renforcer l'euro, donc l'EUR/USD monte souvent ; l'or réagit peu ou peut légèrement monter si le dollar faiblit."
+   },
    "currency": "EUR",
    "forecast": "",
-   "id": "320e1ebc8d76",
-   "impact": "medium",
+   "id": "1e0fb1539bff",
+   "impact": "high",
    "previous": "",
    "sens": 0,
-   "time": "2026-11-29T11:15:00Z",
-   "title": "Spanish Parliamentary Election"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "-0.3%",
-   "id": "a9dc8fddd10d",
-   "impact": "medium",
-   "previous": "-0.2%",
-   "sens": 1,
-   "time": "2026-11-30T07:29:00Z",
-   "title": "German Prelim CPI m/m"
+   "time": "2026-12-07T13:30:00Z",
+   "title": "ECB President-Designate Hernandez de Cos Speaks"
   },
   {
    "actual": "",
    "currency": "EUR",
    "forecast": "",
-   "id": "bbe488badda8",
+   "id": "d250b668ec09",
    "impact": "medium",
    "previous": "",
    "sens": 0,
-   "time": "2026-11-30T14:30:00Z",
+   "time": "2026-12-09T09:10:00Z",
    "title": "ECB President Lagarde Speaks"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "",
-   "id": "ff658d90af99",
-   "impact": "medium",
-   "previous": "",
-   "sens": 0,
-   "time": "2026-11-30T16:30:00Z",
-   "title": "ECB President Lagarde Speaks"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "3.8%",
-   "id": "16afaa839867",
-   "impact": "medium",
-   "previous": "4.0%",
-   "sens": 1,
-   "time": "2026-12-01T10:00:00Z",
-   "title": "CPI Flash Estimate y/y"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "2.6%",
-   "id": "75f89446930a",
-   "impact": "medium",
-   "previous": "2.5%",
-   "sens": 1,
-   "time": "2026-12-01T10:00:00Z",
-   "title": "Core CPI Flash Estimate y/y"
-  },
-  {
-   "actual": "",
-   "currency": "USD",
-   "forecast": "55.0",
-   "id": "9a6468457a3b",
-   "impact": "medium",
-   "previous": "55.5",
-   "sens": 1,
-   "time": "2026-12-01T15:00:00Z",
-   "title": "ISM Manufacturing PMI"
-  },
-  {
-   "actual": "",
-   "currency": "USD",
-   "forecast": "7.44M",
-   "id": "5e1ff4ce00dc",
-   "impact": "medium",
-   "previous": "7.52M",
-   "sens": 1,
-   "time": "2026-12-01T15:00:00Z",
-   "title": "JOLTS Job Openings"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "",
-   "id": "3189fb04c329",
-   "impact": "medium",
-   "previous": "",
-   "sens": 0,
-   "time": "2026-12-02T08:40:00Z",
-   "title": "ECB President Lagarde Speaks"
-  },
-  {
-   "actual": "",
-   "currency": "EUR",
-   "forecast": "",
-   "id": "240f2b63dd9e",
-   "impact": "medium",
-   "previous": "",
-   "sens": 0,
-   "time": "2026-12-03T09:00:00Z",
-   "title": "ECB President Lagarde Speaks"
-  },
-  {
-   "actual": "",
-   "currency": "USD",
-   "forecast": "54.6",
-   "id": "16efd7b5fe94",
-   "impact": "medium",
-   "previous": "54.5",
-   "sens": 1,
-   "time": "2026-12-03T15:00:00Z",
-   "title": "ISM Services PMI"
   },
   {
    "actual": "",
    "comment": {
-    "at": "2026-11-29T07:38:37Z",
+    "at": "2026-12-06T07:46:17Z",
     "by": "claude",
-    "mesure": "Cette annonce mesure la variation sur un mois du salaire horaire moyen des travailleurs aux États-Unis.",
+    "mesure": "Les prévisions de la Fed (banque centrale américaine) sur la croissance, l'inflation, le chômage et les futurs taux d'intérêt des États-Unis.",
     "model": "claude-opus-5-5",
-    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin), car le prix peut bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes : le marché peut réagir autrement.",
-    "si_inferieur": "Si le chiffre est sous 0.3 %, le dollar a souvent tendance à baisser. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) a souvent tendance à monter aussi.",
-    "si_superieur": "Si le chiffre dépasse 0.3 %, le dollar a souvent tendance à monter, car on craint plus d'inflation (hausse des prix). L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, souvent."
+    "prudence": "Annonce à fort impact à 20h00 (heure du Bénin) : évite de trader de 19h45 à 20h15, les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si la Fed prévoit des taux plus bas ou une économie plus faible (ton « doux »), le dollar a souvent tendance à baisser, l'EUR/USD à monter et l'or à progresser.",
+    "si_superieur": "Pas de chiffre unique ici : le marché réagit au ton. Si la Fed prévoit des taux plus hauts (ton « dur »), le dollar a souvent tendance à monter, l'EUR/USD à baisser et l'or à reculer."
    },
    "currency": "USD",
-   "forecast": "0.3%",
-   "id": "ffacbdf544ea",
+   "forecast": "",
+   "id": "bdaf553f1f46",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "FOMC Economic Projections"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est le communiqué de la Fed (la banque centrale américaine) qui annonce son taux d'intérêt et explique sa vision de l'économie. Pas de chiffre à comparer : le marché réagit surtout au ton du texte.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 19h45 à 20h15 (heure du Bénin) : les prix peuvent bouger très vite et dans tous les sens. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si le ton est plus doux que prévu (baisse des taux évoquée), le dollar a souvent tendance à baisser, l'EUR/USD à monter et l'or (XAU/USD) à grimper.",
+    "si_superieur": "Si le ton est plus ferme que prévu (taux maintenus hauts ou hausse évoquée), le dollar a souvent tendance à monter, l'EUR/USD à baisser et l'or (XAU/USD) à reculer."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "44ab5ea11876",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "FOMC Statement"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est le taux d'intérêt directeur décidé par la Fed (la banque centrale des États-Unis), qui influence le coût de l'argent emprunté dans tout le pays.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 19h45 à 20h15 (heure du Bénin) : les prix peuvent bouger très vite. Le discours de la Fed qui suit compte aussi. Ces effets sont des tendances fréquentes, jamais des certitudes.",
+    "si_inferieur": "Un taux plus bas que 4.25% a tendance à affaiblir le dollar. L'EUR/USD monte souvent et l'or (XAU/USD) a souvent tendance à progresser.",
+    "si_superieur": "Un taux plus haut que 4.25% a tendance à renforcer le dollar. L'EUR/USD baisse souvent et l'or (XAU/USD) a souvent tendance à reculer."
+   },
+   "currency": "USD",
+   "forecast": "4.25%",
+   "id": "da1707f8159a",
+   "impact": "high",
+   "previous": "4.00%",
+   "sens": 1,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "Federal Funds Rate"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est la conférence de presse du président de la Fed (la banque centrale des États-Unis), qui explique ses décisions sur les taux d'intérêt et sa vision de l'économie.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 20h15 à 20h45 (heure du Bénin) : les prix peuvent bouger très vite dans les deux sens. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un ton plus doux (baisses de taux possibles, inquiétude sur l'économie) a tendance à affaiblir l'USD, à faire monter l'EUR/USD et souvent l'or (XAU/USD).",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Un ton ferme (taux hauts plus longtemps) a tendance à renforcer l'USD, à faire baisser l'EUR/USD et souvent l'or (XAU/USD)."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "85389f62afb6",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:30:00Z",
+   "title": "FOMC Press Conference"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "Le CPI mesure l'évolution des prix à la consommation aux États-Unis sur un mois, c'est-à-dire l'inflation (la hausse du coût de la vie).",
+    "model": "claude-opus-5-5",
+    "prudence": "Annonce à fort impact : évite de trader entre 14h15 et 14h45 (heure du Bénin), car les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si le chiffre est sous -0,1 %, le dollar a souvent tendance à s'affaiblir. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) aussi.",
+    "si_superieur": "Si le chiffre dépasse -0,1 %, le dollar a souvent tendance à se renforcer. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il devient plus cher pour les acheteurs hors des États-Unis."
+   },
+   "currency": "USD",
+   "forecast": "-0.1%",
+   "id": "5009118d5f25",
    "impact": "high",
    "previous": "0.4%",
    "sens": 1,
-   "time": "2026-12-04T13:30:00Z",
-   "title": "Average Hourly Earnings m/m"
+   "time": "2026-12-10T13:30:00Z",
+   "title": "CPI m/m"
   },
   {
    "actual": "",
    "comment": {
-    "at": "2026-11-29T07:38:37Z",
+    "at": "2026-12-06T07:46:17Z",
     "by": "claude",
-    "mesure": "Le nombre d'emplois créés aux États-Unis le mois dernier, hors secteur agricole (le fameux « NFP »).",
+    "mesure": "Le CPI mesure la hausse des prix aux États-Unis sur un an, c'est-à-dire l'inflation (combien la vie coûte plus cher qu'il y a 12 mois).",
     "model": "claude-opus-5-5",
-    "prudence": "Annonce très forte : évite de trader de 14h15 à 14h45 (heure du Bénin), car les prix peuvent bouger très vite et dans les deux sens. Ces effets sont des tendances fréquentes, pas des certitudes.",
-    "si_inferieur": "En dessous de 92K, le dollar a souvent tendance à faiblir. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) aussi.",
-    "si_superieur": "Au-dessus de 92K, le dollar a souvent tendance à monter. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il devient plus cher pour ceux qui paient en dollars."
+    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix bougent très vite. Ces effets sont des tendances fréquentes, pas des certitudes : le marché peut réagir autrement.",
+    "si_inferieur": "Le dollar a souvent tendance à baisser, car la banque centrale pourrait assouplir ses taux. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) aussi, souvent.",
+    "si_superieur": "Le dollar a souvent tendance à monter, car la banque centrale pourrait garder des taux élevés. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, souvent."
    },
    "currency": "USD",
-   "forecast": "92K",
-   "id": "7818cbfe2810",
+   "forecast": "3.7%",
+   "id": "3b7aaf8919f7",
    "impact": "high",
-   "previous": "165K",
+   "previous": "3.7%",
    "sens": 1,
-   "time": "2026-12-04T13:30:00Z",
-   "title": "Non-Farm Employment Change"
+   "time": "2026-12-10T13:30:00Z",
+   "title": "CPI y/y"
   },
   {
    "actual": "",
    "comment": {
-    "at": "2026-11-29T07:38:37Z",
+    "at": "2026-12-06T07:46:17Z",
     "by": "claude",
-    "mesure": "Le taux de chômage aux États-Unis : la part des personnes qui cherchent un emploi sans en trouver.",
+    "mesure": "Le Core CPI mesure la hausse des prix aux États-Unis sur un mois, sans l'alimentation ni l'énergie (prix qui bougent beaucoup) : c'est l'inflation « de fond ».",
     "model": "claude-opus-5-5",
-    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger très vite et fortement. Ces effets sont des tendances fréquentes, pas des certitudes : le marché peut réagir autrement.",
-    "si_inferieur": "Moins de chômage a tendance à renforcer le dollar. L'EUR/USD a alors souvent tendance à baisser, et l'or (XAU/USD) aussi.",
-    "si_superieur": "Plus de chômage a tendance à affaiblir le dollar (USD). L'EUR/USD a alors souvent tendance à monter, et l'or (XAU/USD) aussi, car il devient moins cher pour ceux qui paient dans d'autres devises."
+    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger très vite et de façon imprévisible. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "En dessous de 0,2 %, le dollar a souvent tendance à baisser, car une baisse des taux devient plus probable. L'EUR/USD a alors tendance à monter, et l'or aussi.",
+    "si_superieur": "Au-dessus de 0,2 %, le dollar a souvent tendance à monter, car la banque centrale américaine pourrait garder des taux élevés. L'EUR/USD a alors tendance à baisser, et l'or aussi."
    },
    "currency": "USD",
-   "forecast": "4.1%",
-   "id": "1bb541776ab4",
+   "forecast": "0.2%",
+   "id": "31642d54e3f0",
    "impact": "high",
-   "previous": "4.1%",
-   "sens": -1,
-   "time": "2026-12-04T13:30:00Z",
-   "title": "Unemployment Rate"
+   "previous": "0.3%",
+   "sens": 1,
+   "time": "2026-12-10T13:30:00Z",
+   "title": "Core CPI m/m"
   },
   {
    "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "regles",
+    "mesure": "Cette annonce mesure l'inflation des prix à la consommation — version « de base », sans l'alimentation ni l'énergie.",
+    "prudence": "Évite d'ouvrir un trade de 15 min avant à 15 min après l'annonce (14h30, heure du Bénin) : les prix peuvent bouger très vite et le spread s'élargir. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Chiffre plus bas que prévu : plutôt mauvais pour le dollar. L'EUR/USD a tendance à monter et l'or est souvent soutenu.",
+    "si_superieur": "Chiffre plus haut que prévu : plutôt bon pour le dollar. L'EUR/USD a tendance à baisser et l'or est souvent sous pression."
+   },
    "currency": "USD",
-   "forecast": "53.4",
-   "id": "cb2e46f787ea",
-   "impact": "medium",
-   "previous": "51.0",
+   "forecast": "2.9%",
+   "id": "f67464d9605d",
+   "impact": "high",
+   "previous": "2.6%",
    "sens": 1,
-   "time": "2026-12-04T15:00:00Z",
-   "title": "Prelim UoM Consumer Sentiment"
+   "time": "2026-12-10T13:30:00Z",
+   "title": "Core CPI y/y"
   },
   {
    "actual": "",
    "currency": "USD",
    "forecast": "",
-   "id": "567ab4468511",
+   "id": "d022abcfc96a",
    "impact": "medium",
-   "previous": "4.3%",
-   "sens": 1,
-   "time": "2026-12-04T15:00:00Z",
-   "title": "Prelim UoM Inflation Expectations"
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-11T19:00:00Z",
+   "title": "FOMC Member Waller Speaks"
   }
  ],
- "fetchedAt": "2026-12-05T18:07:47Z",
+ "fetchedAt": "2026-12-06T07:46:17Z",
  "impacts": [
   "high",
   "medium"
