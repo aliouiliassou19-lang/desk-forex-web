@@ -1,6 +1,26 @@
 {
- "checkedAt": "2026-12-07T00:20:45Z",
+ "checkedAt": "2026-12-07T13:43:52Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "Ce n'est pas un chiffre : c'est un discours du futur président de la BCE (la banque centrale de la zone euro), qui peut donner des indices sur les taux d'intérêt à venir.",
+    "model": "claude-opus-5-5",
+    "prudence": "Ne trade pas de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger fort et vite pendant un discours. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un ton plus doux (idée de baisser les taux) a tendance à affaiblir l'euro, donc l'EUR/USD baisse souvent ; l'or peut reculer un peu si le dollar se renforce, mais l'effet reste souvent limité.",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Un ton ferme (envie de garder les taux élevés) a tendance à renforcer l'euro, donc l'EUR/USD monte souvent ; l'or réagit peu ou peut légèrement monter si le dollar faiblit."
+   },
+   "currency": "EUR",
+   "forecast": "",
+   "id": "1e0fb1539bff",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-07T13:30:00Z",
+   "title": "ECB President-Designate Hernandez de Cos Speaks"
+  },
   {
    "actual": "",
    "currency": "USD",
