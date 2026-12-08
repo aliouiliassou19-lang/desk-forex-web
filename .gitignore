@@ -8,3 +8,5 @@ outils/desk-forex-mt5*.json
 outils/__pycache__/
 __pycache__/
 app/donnees-locales/
+# Journal V2 : configuration locale du script MT5 -> Supabase (cle d envoi), jamais dans Git
+outils/mt5_sync_config.json
