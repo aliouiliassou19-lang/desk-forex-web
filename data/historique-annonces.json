@@ -1,6 +1,17 @@
 {
- "checkedAt": "2026-12-08T04:28:09Z",
+ "checkedAt": "2026-12-08T18:41:44Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "69b2b6adfac4",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-08T14:30:00Z",
+   "title": "Treasury Sec Bessent Speaks"
+  },
   {
    "actual": "",
    "comment": {
