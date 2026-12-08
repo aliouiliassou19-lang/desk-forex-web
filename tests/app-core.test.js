@@ -43,3 +43,56 @@ test("statuts, biais et zones cles", () => {
   assert.deepEqual(C.keyZones(card).map((z) => z.label), ["B", "D"]);                    // la plus proche au-dessus et en dessous
   assert.deepEqual(C.keyZones({ price: 100, zones: [{ label: "In", low: 99, high: 101 }] }).map((z) => z.label), ["In"]);
 });
+
+test("calendrier, journee a risque, compte a rebours", () => {
+  const T = Date.parse("2026-12-08T09:00:00Z");
+  const cal = C.readCalendar({ fetchedMs: T, ok: true, events: [
+    { timeMs: Date.parse("2026-12-08T13:30:00Z"), currency: "USD", event: "Core PCE", impact: "high" },
+    { timeMs: Date.parse("2026-12-08T09:00:00Z"), currency: "EUR", event: "PMI", impact: "medium" },
+    { timeMs: Date.parse("2026-12-09T07:00:00Z"), currency: "GBP", event: "CPI", impact: "high" },
+    { timeMs: Date.parse("2026-12-08T10:00:00Z"), currency: "JPY", event: "X", impact: "high" },
+    { timeMs: "x", currency: "USD", event: "Y", impact: "high" } ] });
+  assert.deepEqual(cal.events.map((e) => e.event), ["PMI", "Core PCE", "CPI"]);
+  assert.equal(C.todayEvents(cal.events, T).length, 2);
+  const r = C.riskDay(cal.events, T);
+  assert.equal(r.risk, true);
+  assert.equal(r.next.event, "Core PCE");
+  assert.equal(C.riskDay(cal.events, Date.parse("2026-12-10T09:00:00Z")).risk, false);
+  assert.equal(C.countdown(T + 125 * 60000, T), "dans 2 h 05");
+  assert.equal(C.countdown(T + 12 * 60000, T), "dans 12 min");
+  assert.equal(C.countdown(T - 10 * 60000, T), "en cours");
+  assert.equal(C.countdown(T - 40 * 60000, T), "passée");
+  assert.equal(C.dayLabel(Date.parse("2026-12-08T23:30:00Z")), "mercredi 09/12");       // 0 h 30 au Benin
+  assert.deepEqual(C.ccyOf("GBPUSD"), ["GBP", "USD"]);
+  assert.deepEqual(C.ccyOf("XAUUSD"), ["USD"]);
+});
+
+test("briefing d'un actif en 5 lignes au plus", () => {
+  const T = Date.parse("2026-12-08T09:00:00Z");
+  const events = [{ timeMs: Date.parse("2026-12-08T13:30:00Z"), currency: "USD", event: "Core PCE", impact: "high" },
+    { timeMs: Date.parse("2026-12-08T10:00:00Z"), currency: "GBP", event: "BoE", impact: "high" }];
+  const card = { id: "EURUSD", dec: 5, price: 1.1, status: "approche", score: 3, bias: { dir: "up", reason: "BOS haussier en H4 : clôture au-delà du dernier sommet (1,09500)" },
+    zones: [{ label: "Résistance H1", low: 1.105, high: 1.106 }, { label: "Support H4", low: 1.09, high: 1.092 }] };
+  const L = C.briefLines(card, events, T);
+  assert.ok(L.length <= 5);
+  assert.match(L[0].text, /^Haussier en H4 : clôture au-delà du dernier sommet/);
+  assert.equal(L.filter((l) => l.k === "level").length, 2);
+  const news = L.find((l) => l.k === "news");
+  assert.equal(news.danger, true);
+  assert.match(news.text, /14:30 USD Core PCE/);
+  assert.doesNotMatch(news.text, /BoE/);                       // annonce GBP : pas pour l'EUR/USD
+  assert.equal(L[L.length - 1].text, "Scanner : en approche (3/5)");
+  const calm = C.briefLines({ ...card, id: "XAUUSD", bias: null, zones: [] }, [], T);
+  assert.match(calm[0].text, /^Neutre en H4/);
+  assert.match(calm[1].text, /Aucune annonce forte/);
+});
+
+test("lecture de fondamental.json", () => {
+  const f = C.readFondamental({ generatedAt: "2026-12-08T09:00:00Z", day: "2026-12-08", method: "règles simples",
+    biases: [{ id: "USD", name: "Dollar", label: "haussier", dir: "up", score: 2, signals: [], text: "t" }, { id: "OR", name: "Or", label: "neutre", score: "x" }, { nom: "?" }],
+    mood: { label: "neutre" }, sources: [{ name: "BLS", url: "https://api.bls.gov" }], errors: [] });
+  assert.deepEqual(f.currencies.map((b) => b.id), ["USD"]);
+  assert.deepEqual(f.assets.map((b) => [b.id, b.score]), [["OR", 0]]);
+  assert.equal(f.sources.length, 1);
+  assert.equal(C.readFondamental({}), null);
+});

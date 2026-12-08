@@ -18,8 +18,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import donnees as D  # noqa: E402
-import regles as R   # noqa: E402
+import calendrier as CAL   # noqa: E402
+import donnees as D        # noqa: E402
+import fondamental as FON  # noqa: E402
+import regles as R         # noqa: E402
 
 UTC = timezone.utc
 CHART_BARS = 160          # bougies M15 envoyees au graphique de chaque carte
@@ -105,25 +107,40 @@ def build(now_ms, fetched, news, previous=None, assets=D.ASSETS):
             "assets": cards, "alerts": alerts, "errors": errors}
 
 
+def read_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def write_json(path, doc):
+    path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Scanner Desk Forex V2 (lecture seule).")
-    p.add_argument("--out", default="scanner.json")
-    p.add_argument("--previous", default=None, help="scanner.json du passage precedent (alertes du jour)")
-    p.add_argument("--news", default="data/annonces.json")
+    p.add_argument("--out-dir", default="sortie")
+    p.add_argument("--previous-dir", default=None, help="fichiers du passage precedent (branche donnees)")
+    p.add_argument("--news", default=None, help="secours : data/annonces.json du site (USD/EUR) si le calendrier est vide")
     p.add_argument("--now", default=None, help="heure UTC de reference (tests)")
     a = p.parse_args(argv)
     now_ms = int(datetime.fromisoformat(a.now.replace("Z", "+00:00")).timestamp() * 1000) if a.now else int(time.time() * 1000)
-    previous = None
-    if a.previous:
-        try:
-            previous = json.loads(Path(a.previous).read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            previous = None
+    prev_dir = Path(a.previous_dir) if a.previous_dir else None
+    previous = read_json(prev_dir / "scanner.json") if prev_dir else None
+    cal = CAL.update(read_json(prev_dir / "calendrier.json") if prev_dir else None, now_ms)
+    fon = FON.update(read_json(prev_dir / "fondamental.json") if prev_dir else None, now_ms)
+    news = CAL.to_news(cal) or (load_news(a.news) if a.news else [])
     fetched = D.fetch_all(td_key=os.environ.get("TWELVEDATA_API_KEY", ""))
-    doc = build(now_ms, fetched, load_news(a.news), previous)
-    out = Path(a.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    doc = build(now_ms, fetched, news, previous)
+    outd = Path(a.out_dir)
+    outd.mkdir(parents=True, exist_ok=True)
+    out = outd / "scanner.json"
+    write_json(out, doc)
+    write_json(outd / "calendrier.json", cal)
+    write_json(outd / "fondamental.json", fon)
+    print(f"Calendrier : {len(cal['events'])} annonces ({cal.get('source') or 'aucune source'}) | fondamental du {fon['day']}"
+          + (f" | erreurs fondamental : {len(fon['errors'])}" if fon.get("errors") else ""))
     for c in doc["assets"]:
         if c.get("error"):
             print(f"{c['name']:18} ERREUR : {c['error']}")

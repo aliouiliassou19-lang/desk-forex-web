@@ -9,7 +9,7 @@
   <title>Desk Forex</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -20,8 +20,15 @@
   <main id="main">
     <!-- PAGE 1 : AUJOURD'HUI (phase 2) -->
     <section id="page-aujourdhui" class="page" aria-labelledby="t-auj" hidden>
-      <h1 id="t-auj">Aujourd'hui</h1>
-      <div class="card soon"><p>Briefing, annonces du jour et alertes du scanner : arrivent en phase 2.</p></div>
+      <div class="page-head"><h1 id="t-auj">Aujourd'hui</h1><span id="todayDate" class="muted small"></span></div>
+      <div id="riskBox" class="risk off" role="status" aria-live="polite"></div>
+      <h2 class="sec">Annonces fortes du jour</h2>
+      <div id="todayNews" class="card list"></div>
+      <h2 class="sec">Alertes du scanner</h2>
+      <div id="todayAlerts" class="cards"></div>
+      <h2 class="sec">Briefing</h2>
+      <div id="todayBrief" class="cards"></div>
+      <p class="muted small">Briefing tiré des règles du scanner (biais H4, zones clés, annonces). Ce n'est ni un signal ni un conseil : les règles ne sont pas encore testées sur l'historique.</p>
     </section>
 
     <!-- PAGE 2 : SCANNER -->
@@ -42,7 +49,21 @@
     <!-- PAGE 3 : FONDAMENTAL (phase 2) -->
     <section id="page-fondamental" class="page" aria-labelledby="t-fond" hidden>
       <h1 id="t-fond">Fondamental</h1>
-      <div class="card soon"><p>Calendrier sur 7 jours et biais par devise : arrivent en phase 2.</p></div>
+      <div id="fonHead"></div>
+      <h2 class="sec">Devises</h2>
+      <div id="fonCcy" class="cards three"></div>
+      <h2 class="sec">Actifs</h2>
+      <div id="fonAssets" class="cards"></div>
+      <div class="page-head"><h2 class="sec">Calendrier de la semaine</h2><span id="calAge" class="muted small"></span></div>
+      <div class="filters" id="calCcy" role="group" aria-label="Devise">
+        <button type="button" class="chip" data-v="all">Toutes</button><button type="button" class="chip" data-v="USD">USD</button>
+        <button type="button" class="chip" data-v="EUR">EUR</button><button type="button" class="chip" data-v="GBP">GBP</button>
+      </div>
+      <div class="filters" id="calImp" role="group" aria-label="Impact">
+        <button type="button" class="chip" data-v="all">Fort et moyen</button><button type="button" class="chip" data-v="high">Fort seulement</button>
+      </div>
+      <div id="calList" class="card list"></div>
+      <p id="fonSources" class="src"></p>
     </section>
 
     <!-- PAGE 4 : JOURNAL (phase 3) -->
@@ -60,8 +81,11 @@
   </nav>
 
   <script src="vendor/lightweight-charts-4.2.0.js"></script>
-  <script src="core.js?v=1"></script>
-  <script src="app.js?v=1"></script>
-  <script src="scanner.js?v=1"></script>
+  <script src="core.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script src="chart.js?v=2"></script>
+  <script src="scanner.js?v=2"></script>
+  <script src="aujourdhui.js?v=2"></script>
+  <script src="fondamental.js?v=2"></script>
 </body>
 </html>

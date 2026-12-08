@@ -54,5 +54,61 @@
     const inside = zs.find((z) => z.low <= p && p <= z.high);
     return [above, inside, below].filter(Boolean).slice(0, 2);
   }
-  return { NBSP, price, benin, ago, statusOf, biasOf, readScanner, keyZones };
+  // ---------------------------------------------------------------- calendrier, journee a risque, briefing
+  const ASSET_CCY = { EURUSD: ["EUR", "USD"], GBPUSD: ["GBP", "USD"] };      // les autres actifs : USD
+  const ccyOf = (id) => ASSET_CCY[id] || ["USD"];
+  const dayKey = (ms) => new Date(ms + 3600000).toISOString().slice(0, 10);   // jour du Benin
+  const DAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  function dayLabel(ms) {
+    const d = new Date(ms + 3600000);
+    return `${DAYS[d.getUTCDay()]} ${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)}`;
+  }
+  /** calendrier.json -> {fetchedMs, ok, events triees} (lecture prudente). */
+  function readCalendar(doc) {
+    const ev = (doc && Array.isArray(doc.events) ? doc.events : []).filter((e) => e && Number.isFinite(e.timeMs) &&
+      ["USD", "EUR", "GBP"].includes(e.currency) && ["high", "medium"].includes(e.impact) && typeof e.event === "string")
+      .sort((a, b) => a.timeMs - b.timeMs);
+    return { fetchedMs: Number.isFinite(doc && doc.fetchedMs) ? doc.fetchedMs : null, ok: !!(doc && doc.ok), events: ev };
+  }
+  const todayEvents = (events, now) => events.filter((e) => dayKey(e.timeMs) === dayKey(now));
+  /** Journee a risque : au moins une annonce forte aujourd'hui sur USD, EUR ou GBP (devises de tous tes actifs). */
+  function riskDay(events, now) {
+    const strong = todayEvents(events, now).filter((e) => e.impact === "high");
+    return { risk: strong.length > 0, events: strong, next: strong.find((e) => e.timeMs > now - 30 * 60000) || null };
+  }
+  /** "dans 2 h 05", "dans 12 min", "en cours" (30 min apres), "passée". */
+  function countdown(t, now) {
+    const m = Math.round((t - now) / 60000);
+    if (m < -30) return "passée";
+    if (m <= 0) return "en cours";
+    if (m < 60) return `dans ${m} min`;
+    return `dans ${Math.floor(m / 60)} h ${p2(m % 60)}`;
+  }
+  /** Briefing d'un actif en 5 lignes au plus : biais + raison, 2 niveaux cles, annonce dangereuse du jour, statut du setup. */
+  function briefLines(card, events, now) {
+    const lines = [];
+    const [, btxt] = biasOf(card.bias);
+    lines.push({ k: "bias", text: `${btxt.replace(/^\S+\s/, "")} en H4${card.bias && card.bias.reason ? " : " + card.bias.reason.replace(/^\S+ \S+ en H4 : /, "") : ""}` });
+    keyZones(card).forEach((z) => lines.push({ k: "level", text: `${z.label} : ${price(z.low, card.dec)} – ${price(z.high, card.dec)}` }));
+    const ccy = ccyOf(card.id);
+    const danger = todayEvents(events, now).filter((e) => e.impact === "high" && ccy.includes(e.currency));
+    lines.push(danger.length
+      ? { k: "news", danger: true, text: `Annonce dangereuse : ${danger.map((e) => `${benin(e.timeMs)} ${e.currency} ${e.event}`).join(" · ")}` }
+      : { k: "news", text: "Aucune annonce forte aujourd'hui pour cet actif." });
+    const [, stxt] = statusOf(card.status);
+    lines.push({ k: "status", text: `Scanner : ${stxt.toLowerCase()} (${card.score || 0}/5)` });
+    return lines.slice(0, 5);
+  }
+  /** fondamental.json -> {generatedMs, day, currencies, assets, mood, sources, method} ou null. */
+  function readFondamental(doc) {
+    if (!doc || !Array.isArray(doc.biases)) return null;
+    const ok = (b) => b && typeof b.id === "string" && typeof b.name === "string";
+    const all = doc.biases.filter(ok).map((b) => ({ ...b, score: Number.isFinite(b.score) ? b.score : 0, signals: Array.isArray(b.signals) ? b.signals : [] }));
+    return { generatedMs: Date.parse(doc.generatedAt), day: doc.day, currencies: all.filter((b) => ["USD", "EUR", "GBP"].includes(b.id)),
+      assets: all.filter((b) => !["USD", "EUR", "GBP"].includes(b.id)), mood: doc.mood || null, zones: doc.zones || {},
+      sources: Array.isArray(doc.sources) ? doc.sources : [], method: doc.method || "", errors: Array.isArray(doc.errors) ? doc.errors : [] };
+  }
+
+  return { NBSP, price, benin, ago, statusOf, biasOf, readScanner, keyZones,
+    ccyOf, dayKey, dayLabel, readCalendar, todayEvents, riskDay, countdown, briefLines, readFondamental };
 });

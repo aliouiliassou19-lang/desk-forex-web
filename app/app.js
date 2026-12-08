@@ -28,6 +28,16 @@
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
   }
+  // lecture partagee entre les pages (gardee 2 min) ; hors ligne : la derniere lecture reste utilisee
+  const cache = {}, pending = {};
+  async function data(name, maxAgeMs = 2 * 60000) {
+    const c = cache[name];
+    if (c && Date.now() - c.t < maxAgeMs) return c.v;
+    if (pending[name]) return pending[name];
+    pending[name] = getJson(name).then((v) => { cache[name] = { t: Date.now(), v }; return v; })
+      .catch((e) => { if (c) return c.v; throw e; }).finally(() => { delete pending[name]; });
+    return pending[name];
+  }
 
   // ---------------------------------------------------------------- navigation
   const PAGES = ["aujourdhui", "scanner", "fondamental", "journal"];
@@ -55,7 +65,7 @@
   tick();
   setInterval(tick, 15000);
 
-  window.Desk = { el, clear, store, getJson, onShow: (page, fn) => (hooks[page] = hooks[page] || []).push(fn), setSession, LOCAL };
+  window.Desk = { el, clear, store, getJson, data, onShow: (page, fn) => (hooks[page] = hooks[page] || []).push(fn), setSession, LOCAL };
   document.addEventListener("DOMContentLoaded", () => show(location.hash.slice(1) || store.get("page", "scanner")));
 
   // app installable : cache du squelette (sw.js)

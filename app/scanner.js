@@ -3,48 +3,16 @@
  * Les donnees viennent du robot GitHub (scanner.json, regles fixes, aucune IA). Aucun ordre. */
 (function () {
   "use strict";
-  const C = window.Core, D = window.Desk, LWC = window.LightweightCharts;
-  if (!C || !D) return;
+  const C = window.Core, D = window.Desk, G = window.DeskChart;
+  if (!C || !D || !G) return;
   const { el, clear } = D;
   const $ = (id) => document.getElementById(id);
   let data = null, loadedAt = 0, filter = D.store.get("scanFilter", "all");
   const charts = new Map();                                   // id de l'actif -> graphique ouvert
 
-  // ---------------------------------------------------------------- graphique
-  const COLORS = { up: "#22C55E", down: "#EF4444", zone: "#4C8DFF", level: "#93A3BE", entry: "#4C8DFF" };
-  function drawChart(box, card) {
-    if (!LWC || !card.chart.length) { box.append(el("p", { class: "empty" }, "Graphique indisponible.")); return null; }
-    const dec = card.dec;
-    const chart = LWC.createChart(box, {
-      autoSize: true,
-      // logo remplace par la mention TradingView sous le graphique (le logo injecte un style bloque par la CSP du site)
-      layout: { background: { type: "solid", color: "#0E1524" }, textColor: "#93A3BE", fontSize: 11, attributionLogo: false },
-      localization: { locale: "fr-FR", priceFormatter: (p) => C.price(p, dec) },
-      grid: { vertLines: { color: "#18223A" }, horzLines: { color: "#18223A" } },
-      rightPriceScale: { borderColor: "#1F2A40" },
-      timeScale: { borderColor: "#1F2A40", timeVisible: true, secondsVisible: false },
-      crosshair: { mode: 0 },
-    });
-    const s = chart.addCandlestickSeries({
-      upColor: COLORS.up, downColor: COLORS.down, wickUpColor: COLORS.up, wickDownColor: COLORS.down, borderVisible: false,
-      priceFormat: { type: "price", precision: dec, minMove: 1 / 10 ** dec },
-    });
-    // heure du Benin sur l'axe (UTC + 1 h)
-    s.setData(card.chart.map(([t, o, h, l, c]) => ({ time: t + 3600, open: o, high: h, low: l, close: c })));
-    const line = (price, color, title, style) => s.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: !!title, title: title || "" });
-    C.keyZones(card).forEach((z) => {
-      line(z.high, COLORS.zone, z.label, 2);
-      line(z.low, COLORS.zone, "", 2);
-    });
-    (card.levels || []).forEach((lv) => line(lv.p, COLORS.level, lv.label, 3));
-    if (card.alert) {
-      line(card.alert.entry, COLORS.entry, "Entrée", 0);
-      line(card.alert.sl, COLORS.down, "SL", 0);
-      line(card.alert.tp, COLORS.up, "TP", 0);
-    }
-    chart.timeScale().fitContent();
-    return chart;
-  }
+  // ---------------------------------------------------------------- graphique (app/chart.js)
+  const drawChart = (box, card) => G.draw(box, { bars: card.chart, dec: card.dec, zones: C.keyZones(card), levels: card.levels || [],
+    trade: card.alert ? { entry: card.alert.entry, sl: card.alert.sl, tp: card.alert.tp } : null });
   function closeChart(id) {
     const c = charts.get(id);
     if (c) { try { c.remove(); } catch (e) { /* deja ferme */ } charts.delete(id); }
@@ -92,11 +60,8 @@
     if (card.stale && card.time) art.append(el("p", { class: "src" }, `Dernière bougie ${C.ago(card.time, now)} (marché fermé ?).`));
     art.append(el("p", { class: "src" }, "Source : " + card.source));
     const box = el("div", { class: "chart", hidden: true, role: "img", "aria-label": `Graphique M15 de ${card.name} avec les zones` });
-    const legend = el("div", { class: "chart-legend", hidden: true },
-      el("span", {}, el("i", { class: "lg-zone" }), "zones"), el("span", {}, el("i", { class: "lg-level" }), "liquidité"),
-      card.alert ? el("span", {}, el("i", { class: "lg-trade" }), "entrée, SL, TP") : null,
-      el("span", {}, "M15, heure du Bénin · graphique ",
-        el("a", { href: "https://www.tradingview.com/", target: "_blank", rel: "noopener noreferrer" }, "TradingView Lightweight Charts™")));
+    const legend = G.legend(el, !!card.alert);
+    legend.hidden = true;
     const btn = el("button", { class: "chart-btn", type: "button", "aria-expanded": "false" }, "Voir le graphique");
     btn.addEventListener("click", () => {
       const open = box.hidden;
@@ -124,7 +89,7 @@
   }
   async function load() {
     loadedAt = Date.now();
-    try { const d = C.readScanner(await D.getJson("scanner.json")); if (d) data = d; } catch (e) { /* on garde la derniere lecture */ }
+    try { const d = C.readScanner(await D.data("scanner.json")); if (d) data = d; } catch (e) { /* on garde la derniere lecture */ }
     render();
   }
   document.querySelectorAll("#page-scanner .chip").forEach((b) => b.addEventListener("click", () => { filter = b.dataset.f; D.store.set("scanFilter", filter); render(); }));
