@@ -133,3 +133,17 @@ test("connexion : lien e-mail et jeton", () => {
   assert.equal(C.maskEmail("ali@example.com"), "a•••@e•••.com");
   assert.ok(C.SETUPS.length >= 4 && C.TAGS.includes("FOMO"));
 });
+
+test("textes IA : lecture prudente", () => {
+  assert.equal(C.readTextes(null), null);
+  assert.equal(C.readTextes({ schema: 2 }), null);
+  const t = C.readTextes({ schema: 1, model: "claude-haiku-5-5",
+    briefing: { day: "2026-12-09", assets: { XAUUSD: ["Ligne 1", "", 42, "x".repeat(300), "L2", "L3", "L4", "L5", "L6"], EURUSD: [] } },
+    fondamental: { day: "2026-12-09", items: { USD: "Texte du dollar.", OR: 5 } },
+    alerts: { "A-1": ["a", "b", "c", "d"], "A-2": "pas une liste" } });
+  assert.deepEqual(t.briefing.assets.XAUUSD, ["Ligne 1", "L2", "L3", "L4", "L5"]);
+  assert.equal(t.briefing.assets.EURUSD, undefined);
+  assert.deepEqual(t.fondamental.items, { USD: "Texte du dollar." });
+  assert.deepEqual(t.alerts, { "A-1": ["a", "b", "c"] });
+  assert.equal(C.modelName(t.model), "Claude Haiku");
+});

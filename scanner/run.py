@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import calendrier as CAL   # noqa: E402
 import donnees as D        # noqa: E402
 import fondamental as FON  # noqa: E402
+import ia as IA            # noqa: E402
 import regles as R         # noqa: E402
 
 UTC = timezone.utc
@@ -139,6 +140,11 @@ def main(argv=None):
     write_json(out, doc)
     write_json(outd / "calendrier.json", cal)
     write_json(outd / "fondamental.json", fon)
+    txt = IA.update(read_json(prev_dir / "textes.json") if prev_dir else None, now_ms, doc, cal, fon)
+    write_json(outd / "textes.json", txt)
+    u = txt["usage"]
+    print(f"Textes IA ({IA.MODEL}) : {u['calls']} appel(s) ce mois, {u['usd']:.4f} $ / {IA.BUDGET_USD:.2f} $"
+          + (f" | {' ; '.join(txt['errors'])}" if txt["errors"] else ""))
     print(f"Calendrier : {len(cal['events'])} annonces ({cal.get('source') or 'aucune source'}) | fondamental du {fon['day']}"
           + (f" | erreurs fondamental : {len(fon['errors'])}" if fon.get("errors") else ""))
     for c in doc["assets"]:

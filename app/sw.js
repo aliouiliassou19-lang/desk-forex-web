@@ -1,7 +1,7 @@
 /* Desk Forex V2 : service worker. Garde le squelette de l'app pour l'ouvrir sans reseau ;
  * les donnees (scanner, annonces) viennent toujours du reseau. */
-const CACHE = "desk-forex-v2-3";
-const SHELL = ["./", "index.html", "style.css?v=3", "core.js?v=3", "app.js?v=3", "chart.js?v=3", "scanner.js?v=3", "aujourdhui.js?v=3", "fondamental.js?v=3", "journal.js?v=3",
+const CACHE = "desk-forex-v2-4";
+const SHELL = ["./", "index.html", "style.css?v=4", "core.js?v=4", "app.js?v=4", "chart.js?v=4", "scanner.js?v=4", "aujourdhui.js?v=4", "fondamental.js?v=4", "journal.js?v=4",
   "vendor/lightweight-charts-4.2.0.js", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
