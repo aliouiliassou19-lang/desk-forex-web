@@ -196,3 +196,8 @@ b.down, td.down, small.down { color: var(--down-text); }
 .jr-shot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .jr-img { display: block; width: 100%; max-height: 420px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); margin-top: 6px; background: var(--surface2); }
 .jr-save { margin-left: auto; padding-top: 6px; }
+
+/* textes IA (phase 4) */
+.ai-box { display: grid; gap: 6px; background: var(--surface2); border-radius: 10px; padding: 10px 12px; }
+.ai-tag { display: block; color: var(--muted); font-size: 0.75rem; }
+.ai-tag::before { content: "✦ "; color: var(--accent); }

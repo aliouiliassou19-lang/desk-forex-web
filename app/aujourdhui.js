@@ -7,7 +7,7 @@
   if (!C || !D || !G) return;
   const { el, clear } = D;
   const $ = (id) => document.getElementById(id);
-  let scan = null, cal = null, loadedAt = 0;
+  let scan = null, cal = null, txt = null, loadedAt = 0;
   const charts = new Map();
 
   function renderRisk(now) {
@@ -52,6 +52,8 @@
         el("div", { class: "tp" }, el("small", {}, "TP"), el("b", {}, f(a.tp))),
         el("div", {}, el("small", {}, "RR"), el("b", {}, String(a.rr).replace(".", ",")))),
       el("ul", { class: "crit" }, (a.criteria || []).map((c) => el("li", { class: "ok" }, c))),
+      txt && txt.alerts[a.id] ? el("div", { class: "ai-box" }, el("ol", { class: "brief" }, txt.alerts[a.id].map((l) => el("li", {}, l))),
+        el("small", { class: "ai-tag" }, `Explication rédigée par ${C.modelName(txt.model)} à partir des règles`)) : null,
       el("p", { class: "src" }, "Ce que les règles ont détecté, pas un ordre : vérifie sur ton graphique MT5."));
     const box = el("div", { class: "chart", hidden: true, role: "img", "aria-label": `Capture de l'alerte ${a.name}` });
     const leg = G.legend(el, true); leg.hidden = true;
@@ -92,11 +94,14 @@
     if (!scan) return;
     scan.cards.filter((c) => !c.error).forEach((card) => {
       const [bcls, btxt] = C.biasOf(card.bias);
+      const ai = txt && txt.briefing.day === C.dayKey(now) ? txt.briefing.assets[card.id] : null;
       box.append(el("article", { class: "card brief-card" },
         el("div", { class: "asset-head" }, el("div", {}, el("div", { class: "asset-name" }, card.name), el("div", { class: "brief-price mono" }, C.price(card.price, card.dec))),
           el("span", { class: "pill " + bcls }, btxt)),
-        el("ol", { class: "brief" }, C.briefLines(card, cal ? cal.events : [], now).map((l) =>
-          el("li", { class: l.k + (l.danger ? " danger" : "") }, l.text)))));
+        ai ? el("ol", { class: "brief" }, ai.map((l) => el("li", {}, l)))
+          : el("ol", { class: "brief" }, C.briefLines(card, cal ? cal.events : [], now).map((l) =>
+            el("li", { class: l.k + (l.danger ? " danger" : "") }, l.text))),
+        ai ? el("small", { class: "ai-tag" }, `Rédigé par ${C.modelName(txt.model)} à partir des règles`) : null));
     });
   }
 
@@ -107,7 +112,8 @@
   }
   async function load() {
     loadedAt = Date.now();
-    const [s, c] = await Promise.allSettled([D.data("scanner.json"), D.data("calendrier.json", 10 * 60000)]);
+    const [s, c, t] = await Promise.allSettled([D.data("scanner.json"), D.data("calendrier.json", 10 * 60000), D.data("textes.json")]);
+    if (t.status === "fulfilled") txt = C.readTextes(t.value) || txt;
     if (s.status === "fulfilled") scan = C.readScanner(s.value) || scan;
     if (c.status === "fulfilled") cal = C.readCalendar(c.value);
     render();

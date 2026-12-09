@@ -6,18 +6,20 @@
   if (!C || !D) return;
   const { el, clear } = D;
   const $ = (id) => document.getElementById(id);
-  let fon = null, cal = null, loadedAt = 0;
+  let fon = null, cal = null, txt = null, loadedAt = 0;
   let ccy = D.store.get("calCcy", "all"), imp = D.store.get("calImp", "all");
   const pct = (p) => (p && Number.isFinite(p.value) ? `${C.price(p.value, 2).replace(/,?0+$/, "").replace(/,$/, "")} %` : "–");
   const monthOf = (p) => (p && p.date ? p.date.slice(0, 7).split("-").reverse().join("/") : "");
   const dateOf = (p) => (p && p.date ? (p.date.length >= 10 ? p.date.slice(0, 10).split("-").reverse().join("/") : monthOf(p)) : "");
 
+  const aiText = (b) => (txt && fon && txt.fondamental.day === fon.day ? txt.fondamental.items[b.id] : null);
   function biasCard(b, zone) {
     const [cls] = C.biasOf({ dir: b.dir });
     const art = el("article", { class: "card bias-card" },
       el("div", { class: "asset-head" }, el("span", { class: "asset-name" }, b.name),
         el("span", { class: "pill " + cls }, b.label.charAt(0).toUpperCase() + b.label.slice(1))),
-      el("p", { class: "bias-text" }, b.text));
+      el("p", { class: "bias-text" }, aiText(b) || b.text));
+    if (aiText(b)) art.append(el("small", { class: "ai-tag" }, `Rédigé par ${C.modelName(txt.model)} à partir des chiffres et du biais des règles`));
     if (zone) {
       art.append(el("div", { class: "figs" },
         el("div", {}, el("small", {}, "Taux directeur"), el("b", {}, pct(zone.rate)), el("small", {}, dateOf(zone.rate))),
@@ -69,7 +71,8 @@
   function render() { renderBiases(); renderCalendar(); }
   async function load() {
     loadedAt = Date.now();
-    const [f, c] = await Promise.allSettled([D.data("fondamental.json", 30 * 60000), D.data("calendrier.json", 10 * 60000)]);
+    const [f, c, t] = await Promise.allSettled([D.data("fondamental.json", 30 * 60000), D.data("calendrier.json", 10 * 60000), D.data("textes.json")]);
+    if (t.status === "fulfilled") txt = C.readTextes(t.value) || txt;
     if (f.status === "fulfilled") fon = C.readFondamental(f.value) || fon;
     if (c.status === "fulfilled") cal = C.readCalendar(c.value);
     render();

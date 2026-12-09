@@ -1,4 +1,5 @@
-# Scanner Desk Forex V2 (lecture seule, regles fixes, aucune IA).
+# Scanner Desk Forex V2 (lecture seule, regles fixes). Phase 4 : textes reformules par Claude Haiku
+# (briefing, biais fondamental, 3 lignes par alerte) ; l'IA ne decide rien. Budget plafonne dans scanner/ia.py.
 # Lance toutes les 15 min pendant les sessions par cron-job.org (bouton « Run workflow » via l'API GitHub),
 # avec un passage de secours chaque heure si cron-job.org ne repond pas (GitHub peut retarder ces passages).
 # Resultat : scanner.json sur la branche « donnees » (un seul commit, remplace a chaque passage),
@@ -35,6 +36,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Bibliotheque Claude (textes IA)
+        run: python -m pip install --disable-pip-version-check "anthropic==2.12.0"
+
       - name: Tests du scanner
         run: python -m unittest discover -s scanner -p "test_*.py"
 
@@ -44,14 +48,15 @@ jobs:
           git fetch -q --depth=1 origin main
           git show origin/main:data/annonces.json > /tmp/annonces.json || echo '{}' > /tmp/annonces.json
           if git fetch -q --depth=1 origin donnees; then
-            for f in scanner.json calendrier.json fondamental.json; do
+            for f in scanner.json calendrier.json fondamental.json textes.json; do
               git show "FETCH_HEAD:$f" > "precedent/$f" 2>/dev/null || rm -f "precedent/$f"
             done
           fi
 
-      - name: Passage du scanner (calendrier toutes les 3 h, fondamental une fois par jour)
+      - name: Passage du scanner (calendrier toutes les 3 h, fondamental une fois par jour, textes IA)
         env:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scanner/run.py --out-dir sortie --previous-dir precedent --news /tmp/annonces.json
 
       - name: Publier sur la branche donnees
@@ -62,6 +67,6 @@ jobs:
           git init -q -b donnees
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scanner.json calendrier.json fondamental.json
+          git add scanner.json calendrier.json fondamental.json textes.json
           git commit -q -m "Scanner : $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" donnees

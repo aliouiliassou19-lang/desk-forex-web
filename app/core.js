@@ -109,6 +109,20 @@
       sources: Array.isArray(doc.sources) ? doc.sources : [], method: doc.method || "", errors: Array.isArray(doc.errors) ? doc.errors : [] };
   }
 
+  /** textes.json (phase 4, textes IA) -> textes verifies, ou null. Le site garde le texte des regles si un texte manque. */
+  function readTextes(doc) {
+    if (!doc || doc.schema !== 1) return null;
+    const str = (s, max) => (typeof s === "string" && s.trim() && s.length <= max ? s.trim() : null);
+    const lines = (l, max, n) => (Array.isArray(l) ? l.map((s) => str(s, max)).filter(Boolean).slice(0, n) : []);
+    const map = (o, fn) => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, v]) => [k, fn(v)]).filter(([, v]) => v && v.length));
+    const b = doc.briefing || {}, f = doc.fondamental || {};
+    return { model: typeof doc.model === "string" ? doc.model : "IA",
+      briefing: { day: b.day || null, assets: map(b.assets, (l) => lines(l, 200, 5)) },
+      fondamental: { day: f.day || null, items: map(f.items, (t) => str(t, 400)) },
+      alerts: map(doc.alerts, (l) => lines(l, 220, 3)) };
+  }
+  const modelName = (m) => (/haiku/i.test(m || "") ? "Claude Haiku" : "IA");
+
   // ---------------------------------------------------------------- journal (Supabase)
   const SETUPS = ["Prise de liquidité + CHoCH", "Retour sur zone", "Cassure", "Range", "Autre"];
   const TAGS = ["Aucune erreur", "Entrée trop tôt", "Entrée en retard", "Stop déplacé", "Sortie trop tôt", "FOMO",
@@ -155,5 +169,5 @@
 
   return { NBSP, price, benin, ago, statusOf, biasOf, readScanner, keyZones,
     SETUPS, TAGS, net, journalStats, parseAuthHash, jwtPayload, maskEmail,
-    ccyOf, dayKey, dayLabel, readCalendar, todayEvents, riskDay, countdown, briefLines, readFondamental };
+    ccyOf, dayKey, dayLabel, readCalendar, todayEvents, riskDay, countdown, briefLines, readFondamental, readTextes, modelName };
 });
