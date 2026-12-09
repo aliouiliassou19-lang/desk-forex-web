@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://rnyjqppmzvrtyteonzlu.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="theme-color" content="#0A0F1A">
   <meta name="description" content="Desk de trading intraday éducatif : scanner à règles fixes, annonces, fondamental et journal. Aucun ordre.">
   <title>Desk Forex</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -69,7 +69,7 @@
     <!-- PAGE 4 : JOURNAL (phase 3) -->
     <section id="page-journal" class="page" aria-labelledby="t-jour" hidden>
       <h1 id="t-jour">Journal</h1>
-      <div class="card soon"><p>Import automatique de tes trades MT5 et statistiques : arrivent en phase 3.</p></div>
+      <div id="journalBox"></div>
     </section>
   </main>
 
@@ -81,11 +81,12 @@
   </nav>
 
   <script src="vendor/lightweight-charts-4.2.0.js"></script>
-  <script src="core.js?v=2"></script>
-  <script src="app.js?v=2"></script>
-  <script src="chart.js?v=2"></script>
-  <script src="scanner.js?v=2"></script>
-  <script src="aujourdhui.js?v=2"></script>
-  <script src="fondamental.js?v=2"></script>
+  <script src="core.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="chart.js?v=3"></script>
+  <script src="scanner.js?v=3"></script>
+  <script src="aujourdhui.js?v=3"></script>
+  <script src="fondamental.js?v=3"></script>
+  <script src="journal.js?v=3"></script>
 </body>
 </html>

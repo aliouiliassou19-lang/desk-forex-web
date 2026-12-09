@@ -96,3 +96,40 @@ test("lecture de fondamental.json", () => {
   assert.equal(f.sources.length, 1);
   assert.equal(C.readFondamental({}), null);
 });
+
+test("journal : statistiques, hors plan, a completer", () => {
+  const t = (o) => Object.assign({ profit: 0, commission: 0, swap: 0, r_multiple: null, setup: null, plan_ok: null, tag: null, symbol: "EURUSDm", session: "Londres" }, o);
+  const list = [
+    t({ profit: 30, r_multiple: 2, setup: "Retour sur zone", plan_ok: true, tag: "Aucune erreur" }),
+    t({ profit: -15, commission: 1, r_multiple: -1, setup: "Retour sur zone", plan_ok: true, tag: "Aucune erreur" }),
+    t({ profit: -40, r_multiple: -1, setup: "Cassure", plan_ok: false, tag: "FOMO", symbol: "XAUUSDm", session: "New York" }),
+    t({ profit: 10, r_multiple: null }),
+  ];
+  const s = C.journalStats(list);
+  assert.equal(s.all.n, 4);
+  assert.equal(s.all.nR, 3);
+  assert.equal(s.all.winRate, 0.5);
+  assert.ok(Math.abs(s.all.expR - 0) < 1e-9);                  // (2 - 1 - 1) / 3
+  assert.equal(s.all.pnl, -16);                                 // 30 - 16 - 40 + 10
+  const zone = s.bySetup.find((g) => g.key === "Retour sur zone");
+  assert.deepEqual([zone.n, zone.expR, zone.winRate], [2, 0.5, 0.5]);
+  assert.equal(s.bySetup.find((g) => g.key === "Non renseigné").n, 1);
+  assert.deepEqual(s.byAsset.map((g) => g.key).sort(), ["EURUSD", "XAUUSD"]);
+  assert.deepEqual([s.offPlan.n, s.offPlan.totalR, s.offPlan.pnl], [1, -1, -40]);
+  assert.equal(s.inPlan.expR, 0.5);
+  assert.equal(s.todo, 1);
+  assert.equal(C.journalStats([]).all.winRate, null);
+});
+
+test("connexion : lien e-mail et jeton", () => {
+  const payload = Buffer.from(JSON.stringify({ sub: "abc-123", email: "ali@example.com" })).toString("base64").replace(/=+$/, "");
+  const jwt = `x.${payload}.y`;
+  const s = C.parseAuthHash(`#access_token=${jwt}&expires_in=3600&refresh_token=r1&token_type=bearer&type=magiclink`);
+  assert.equal(s.refresh_token, "r1");
+  assert.ok(s.expires_at > Date.now() / 1000);
+  assert.equal(C.parseAuthHash("#journal"), null);
+  assert.equal(C.jwtPayload(s.access_token).sub, "abc-123");
+  assert.equal(C.jwtPayload("pas-un-jeton"), null);
+  assert.equal(C.maskEmail("ali@example.com"), "a•••@e•••.com");
+  assert.ok(C.SETUPS.length >= 4 && C.TAGS.includes("FOMO"));
+});

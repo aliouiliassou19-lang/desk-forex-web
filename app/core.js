@@ -109,6 +109,51 @@
       sources: Array.isArray(doc.sources) ? doc.sources : [], method: doc.method || "", errors: Array.isArray(doc.errors) ? doc.errors : [] };
   }
 
+  // ---------------------------------------------------------------- journal (Supabase)
+  const SETUPS = ["Prise de liquidité + CHoCH", "Retour sur zone", "Cassure", "Range", "Autre"];
+  const TAGS = ["Aucune erreur", "Entrée trop tôt", "Entrée en retard", "Stop déplacé", "Sortie trop tôt", "FOMO",
+    "Vengeance après une perte", "Peur", "Taille trop grosse", "Sans setup"];
+  const net = (t) => (+t.profit || 0) - (+t.commission || 0) + (+t.swap || 0);
+  /** Un groupe de trades -> {n, nR, winRate, expR, totalR, pnl}. Les trades sans stop ne comptent pas dans les R. */
+  function group(list) {
+    const rs = list.map((t) => t.r_multiple).filter((r) => r !== null && r !== undefined && Number.isFinite(+r)).map(Number);
+    const wins = list.filter((t) => net(t) > 0).length;
+    return { n: list.length, nR: rs.length, winRate: list.length ? wins / list.length : null,
+      expR: rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : null, totalR: rs.reduce((a, b) => a + b, 0),
+      pnl: Math.round(list.reduce((a, t) => a + net(t), 0) * 100) / 100 };
+  }
+  function by(list, keyFn) {
+    const m = new Map();
+    list.forEach((t) => { const k = keyFn(t) || "Non renseigné"; if (!m.has(k)) m.set(k, []); m.get(k).push(t); });
+    return [...m.entries()].map(([key, l]) => ({ key, ...group(l) })).sort((a, b) => b.n - a.n);
+  }
+  /** Statistiques du journal : global, par setup, actif, session, et cout des trades hors plan. */
+  function journalStats(trades) {
+    const list = (trades || []).filter((t) => t && Number.isFinite(+t.profit));
+    const off = list.filter((t) => t.plan_ok === false), inPlan = list.filter((t) => t.plan_ok === true);
+    return { all: group(list), bySetup: by(list, (t) => t.setup), byAsset: by(list, (t) => String(t.symbol || "").replace(/m$/, "")),
+      bySession: by(list, (t) => t.session), offPlan: group(off), inPlan: group(inPlan),
+      todo: list.filter((t) => !t.setup || t.plan_ok === null || t.plan_ok === undefined || !t.tag).length };
+  }
+  /** Lien de connexion Supabase : #access_token=...&refresh_token=...&expires_in=... -> session ou null. */
+  function parseAuthHash(hash) {
+    const h = String(hash || "").replace(/^#/, "");
+    if (!/access_token=/.test(h)) return null;
+    const q = new URLSearchParams(h);
+    const at = q.get("access_token"), rt = q.get("refresh_token"), exp = +q.get("expires_in") || 3600;
+    return at && rt ? { access_token: at, refresh_token: rt, expires_at: Math.floor(Date.now() / 1000) + exp } : null;
+  }
+  /** Contenu d'un jeton JWT (sans verifier la signature : seulement pour lire l'id et l'e-mail affiches). */
+  function jwtPayload(token) {
+    try {
+      const b = String(token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const s = typeof atob === "function" ? atob(b + "===".slice((b.length + 3) % 4)) : Buffer.from(b, "base64").toString("binary");
+      return JSON.parse(decodeURIComponent(escape(s)));
+    } catch (e) { return null; }
+  }
+  const maskEmail = (e) => String(e || "").replace(/^(.)[^@]*(@.).*(\..*)$/, "$1•••$2•••$3");
+
   return { NBSP, price, benin, ago, statusOf, biasOf, readScanner, keyZones,
+    SETUPS, TAGS, net, journalStats, parseAuthHash, jwtPayload, maskEmail,
     ccyOf, dayKey, dayLabel, readCalendar, todayEvents, riskDay, countdown, briefLines, readFondamental };
 });
