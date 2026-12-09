@@ -1,6 +1,97 @@
 {
- "checkedAt": "2026-12-08T18:41:44Z",
+ "checkedAt": "2026-12-09T21:16:42Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est la conférence de presse du président de la Fed (la banque centrale des États-Unis), qui explique ses décisions sur les taux d'intérêt et sa vision de l'économie.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 20h15 à 20h45 (heure du Bénin) : les prix peuvent bouger très vite dans les deux sens. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un ton plus doux (baisses de taux possibles, inquiétude sur l'économie) a tendance à affaiblir l'USD, à faire monter l'EUR/USD et souvent l'or (XAU/USD).",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Un ton ferme (taux hauts plus longtemps) a tendance à renforcer l'USD, à faire baisser l'EUR/USD et souvent l'or (XAU/USD)."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "85389f62afb6",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:30:00Z",
+   "title": "FOMC Press Conference"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est le taux d'intérêt directeur décidé par la Fed (la banque centrale des États-Unis), qui influence le coût de l'argent emprunté dans tout le pays.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 19h45 à 20h15 (heure du Bénin) : les prix peuvent bouger très vite. Le discours de la Fed qui suit compte aussi. Ces effets sont des tendances fréquentes, jamais des certitudes.",
+    "si_inferieur": "Un taux plus bas que 4.25% a tendance à affaiblir le dollar. L'EUR/USD monte souvent et l'or (XAU/USD) a souvent tendance à progresser.",
+    "si_superieur": "Un taux plus haut que 4.25% a tendance à renforcer le dollar. L'EUR/USD baisse souvent et l'or (XAU/USD) a souvent tendance à reculer."
+   },
+   "currency": "USD",
+   "forecast": "4.25%",
+   "id": "da1707f8159a",
+   "impact": "high",
+   "previous": "4.00%",
+   "sens": 1,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "Federal Funds Rate"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "C'est le communiqué de la Fed (la banque centrale américaine) qui annonce son taux d'intérêt et explique sa vision de l'économie. Pas de chiffre à comparer : le marché réagit surtout au ton du texte.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 19h45 à 20h15 (heure du Bénin) : les prix peuvent bouger très vite et dans tous les sens. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si le ton est plus doux que prévu (baisse des taux évoquée), le dollar a souvent tendance à baisser, l'EUR/USD à monter et l'or (XAU/USD) à grimper.",
+    "si_superieur": "Si le ton est plus ferme que prévu (taux maintenus hauts ou hausse évoquée), le dollar a souvent tendance à monter, l'EUR/USD à baisser et l'or (XAU/USD) à reculer."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "44ab5ea11876",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "FOMC Statement"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-06T07:46:17Z",
+    "by": "claude",
+    "mesure": "Les prévisions de la Fed (banque centrale américaine) sur la croissance, l'inflation, le chômage et les futurs taux d'intérêt des États-Unis.",
+    "model": "claude-opus-5-5",
+    "prudence": "Annonce à fort impact à 20h00 (heure du Bénin) : évite de trader de 19h45 à 20h15, les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si la Fed prévoit des taux plus bas ou une économie plus faible (ton « doux »), le dollar a souvent tendance à baisser, l'EUR/USD à monter et l'or à progresser.",
+    "si_superieur": "Pas de chiffre unique ici : le marché réagit au ton. Si la Fed prévoit des taux plus hauts (ton « dur »), le dollar a souvent tendance à monter, l'EUR/USD à baisser et l'or à reculer."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "bdaf553f1f46",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T19:00:00Z",
+   "title": "FOMC Economic Projections"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "d250b668ec09",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-09T09:10:00Z",
+   "title": "ECB President Lagarde Speaks"
+  },
   {
    "actual": "",
    "currency": "USD",
