@@ -1,177 +1,137 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-09T19:32:19Z",
- "day": "2026-12-09",
+ "generatedAt": "2026-12-10T21:30:37Z",
+ "day": "2026-12-10",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2997,
-  "output": 1015
+  "input": 1459,
+  "output": 455
  },
- "costUsd": 0.0323,
- "errors": [],
+ "costUsd": 0.0149,
+ "errors": [
+  "EUR/USD : Twelve Data 4h : You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait for the next minute or consider switching "
+ ],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3732.00857,
+   "price": 3687.99957,
    "dec": 2,
-   "candleTime": "2026-12-09T19:00:00Z",
-   "trendDir": "flat",
+   "candleTime": "2026-12-10T21:00:00Z",
+   "trendDir": "mixed",
    "atr": {
     "unite": "$",
-    "H4": 32.15,
-    "H1": 19.57
+    "H4": 42.37,
+    "H1": 23.61
    },
    "resistances": [
     {
-     "price": 3736.97956,
-     "label": "Creux H4 09/12"
+     "price": 3689.084,
+     "label": "Sommet D1 23/11"
     },
     {
-     "price": 3746.9243099999994,
-     "label": "Pivot S1"
+     "price": 3700,
+     "label": "Chiffre rond"
     },
     {
-     "price": 3747.70024,
-     "label": "Creux H4 07/12"
+     "price": 3706.732465,
+     "label": "Fibo 50 %"
     }
    ],
    "supports": [
     {
-     "price": 3731.7062780230885,
-     "label": "EMA20 D1"
+     "price": 3686.38241,
+     "label": "Plus bas 24 h"
     },
     {
-     "price": 3731.0764299999996,
-     "label": "Pivot S2"
+     "price": 3674.77064398,
+     "label": "Fibo 38.2 %"
     },
     {
-     "price": 3723.01561366,
-     "label": "Fibo 61.8 %"
+     "price": 3644.907453333333,
+     "label": "Pivot S1"
     }
    ],
    "news": [
     {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "Federal Funds Rate",
+     "event": "Core CPI m/m",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Economic Projections",
+     "event": "Core CPI y/y",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Statement",
+     "event": "CPI m/m",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:30:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Press Conference",
+     "event": "CPI y/y",
      "impact": "high"
     }
    ],
    "rules": {
-    "trend": "Tendance : neutre en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 736,98 (Creux H4 09/12, à 50 pips) · support 3 731,71 (EMA20 D1, à 3 pips) · prix 3 732,01.",
-    "news": "Annonces fortes aujourd'hui : 20:00 USD Federal Funds Rate · 20:00 USD FOMC Economic Projections · 20:00 USD FOMC Statement · 20:30 USD FOMC Press Conference (pas de nouvelle position 15 min avant et après)."
+    "trend": "Tendance : mixte (H4 neutre, H1 baissière) : prudence, pas de direction claire.",
+    "levels": "Niveaux clés : résistance 3 689,08 (Sommet D1 23/11, à 11 pips) · support 3 686,38 (Plus bas 24 h, à 16 pips) · prix 3 688,00.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core CPI m/m · 14:30 USD Core CPI y/y · 14:30 USD CPI m/m · 14:30 USD CPI y/y (pas de nouvelle position 15 min avant et après)."
    },
    "ai": {
-    "tendance": "L'or (XAU/USD), à 3732,01 $, n'a pas de direction claire : la tendance est neutre en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Le marché évolue plutôt en range, c'est-à-dire qu'il oscille entre deux zones.",
-    "niveaux": "Résistance (plafond) la plus proche : 3736,98 $, puis 3746,92 $. Support (plancher) le plus proche : 3731,71 $, puis 3723,02 $. L'ATR (mouvement moyen d'une bougie) est d'environ 19,57 $ en H1 et 32,15 $ en H4.",
-    "annonces": "Grosse journée pour le dollar (USD) : à 20h00 (heure du Bénin), décision de taux de la Fed, prévisions et communiqué du FOMC. À 20h30, conférence de presse du FOMC. Toutes ces annonces ont un impact fort.",
-    "scenarios": "Si le prix casse 3736,98 $, il pourrait aller vers 3746,92 $. S'il passe sous 3731,08 $, il pourrait descendre vers 3723,02 $. S'il rebondit sur 3731,71 $, il pourrait revenir tester 3736,98 $.",
-    "prudence": "Évite de trader de 19h45 à 20h45 : les annonces de la Fed peuvent faire bouger l'or très vite. Limite toujours ton risque. Ces scénarios servent seulement à apprendre, ce ne sont pas des conseils. Pas de nouveau trade 15 min avant et après une annonce forte."
+    "tendance": "En H4 (bougies de 4 heures), l'or est neutre, sans direction claire. En H1 (bougies d'1 heure), il est plutôt baissier. Le prix est vers 3688 $.",
+    "niveaux": "Résistance (plafond) la plus proche : 3689,08 $, puis 3700 $. Support (plancher) le plus proche : 3686,38 $, puis 3674,77 $. L'ATR (mouvement moyen) est d'environ 42,37 $ en H4 et 23,61 $ en H1.",
+    "annonces": "Annonces fortes sur le dollar à 14h30 (heure du Bénin) : inflation américaine (CPI et Core CPI, mensuels et annuels). L'or pourrait bouger brusquement à ce moment-là.",
+    "scenarios": "Si le prix casse 3686,38 $ vers le bas, il pourrait aller vers 3674,77 $, voire 3644,91 $. S'il rebondit et dépasse 3689,08 $, il pourrait monter vers 3700 $, puis 3706,73 $.",
+    "prudence": "Évite de trader 15 min avant et après 14h30 : l'inflation US peut secouer l'or. Limite ton risque sur chaque opération. Ce ne sont que des scénarios éducatifs, pas des certitudes."
    }
   },
   {
    "pair": "EUR/USD",
-   "price": 1.08264,
-   "dec": 5,
-   "candleTime": "2026-12-09T19:00:00Z",
-   "trendDir": "mixed",
-   "atr": {
-    "unite": "pips",
-    "H4": 22,
-    "H1": 13
-   },
-   "resistances": [
-    {
-     "price": 1.08353,
-     "label": "Sommet H4 05/12"
-    },
-    {
-     "price": 1.08362,
-     "label": "Creux H4 08/12"
-    },
-    {
-     "price": 1.0837533333333333,
-     "label": "Pivot S1"
-    }
-   ],
-   "supports": [
-    {
-     "price": 1.08245,
-     "label": "Creux H4 05/12"
-    },
-    {
-     "price": 1.08147,
-     "label": "Plus bas 24 h"
-    },
-    {
-     "price": 1.08116,
-     "label": "Creux H4 06/12"
-    }
-   ],
+   "price": null,
+   "dec": null,
+   "candleTime": null,
+   "trendDir": null,
+   "atr": null,
+   "resistances": [],
+   "supports": [],
    "news": [
     {
-     "time": "2026-12-09T09:10:00Z",
-     "currency": "EUR",
-     "event": "ECB President Lagarde Speaks",
-     "impact": "medium"
-    },
-    {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "Federal Funds Rate",
+     "event": "Core CPI m/m",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Economic Projections",
+     "event": "Core CPI y/y",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:00:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Statement",
+     "event": "CPI m/m",
      "impact": "high"
     },
     {
-     "time": "2026-12-09T19:30:00Z",
+     "time": "2026-12-10T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Press Conference",
+     "event": "CPI y/y",
      "impact": "high"
     }
    ],
    "rules": {
-    "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 1,08353 (Sommet H4 05/12, à 9 pips) · support 1,08245 (Creux H4 05/12, à 2 pips) · prix 1,08264.",
-    "news": "Annonces fortes aujourd'hui : 20:00 USD Federal Funds Rate · 20:00 USD FOMC Economic Projections · 20:00 USD FOMC Statement · 20:30 USD FOMC Press Conference (pas de nouvelle position 15 min avant et après)."
+    "trend": null,
+    "levels": null,
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core CPI m/m · 14:30 USD Core CPI y/y · 14:30 USD CPI m/m · 14:30 USD CPI y/y (pas de nouvelle position 15 min avant et après)."
    },
-   "ai": {
-    "tendance": "En H4 (bougies de 4 heures), l'EUR/USD est baissier : le prix a plutôt tendance à descendre. En H1 (bougies d'1 heure), il est neutre, sans direction claire pour l'instant.",
-    "niveaux": "Prix actuel : 1,08264. Résistance (plafond) la plus proche : 1,08353. Support (plancher) le plus proche : 1,08245. L'ATR (mouvement moyen d'une bougie) est d'environ 22 pips en H4 et 13 pips en H1.",
-    "annonces": "10h10 : discours de Lagarde, présidente de la BCE (impact moyen). 20h00 : taux de la Fed, projections et communiqué du FOMC (impact fort). 20h30 : conférence de presse du FOMC (impact fort). Heures du Bénin.",
-    "scenarios": "Si le prix casse le support de 1,08245, il pourrait descendre vers 1,08147, voire 1,08116. S'il rebondit sur 1,08245, il pourrait remonter vers 1,08353, puis 1,08375 si ce niveau cède.",
-    "prudence": "Évite de trader 15 min avant et après les annonces fortes de 20h00 et 20h30 : le prix peut bouger très vite. Limite toujours ton risque. Ce ne sont que des scénarios éducatifs, pas des conseils ni des promesses."
-   }
+   "ai": null
   }
  ]
 }
