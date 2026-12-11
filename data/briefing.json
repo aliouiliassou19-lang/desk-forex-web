@@ -1,137 +1,135 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-10T21:30:37Z",
- "day": "2026-12-10",
+ "generatedAt": "2026-12-11T22:32:33Z",
+ "day": "2026-12-11",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 1459,
-  "output": 455
+  "input": 2596,
+  "output": 878
  },
- "costUsd": 0.0149,
- "errors": [
-  "EUR/USD : Twelve Data 4h : You have run out of API credits for the current minute. 9 API credits were used, with the current limit being 8. Wait for the next minute or consider switching "
- ],
+ "costUsd": 0.0279,
+ "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3687.99957,
+   "price": 3729.08464,
    "dec": 2,
-   "candleTime": "2026-12-10T21:00:00Z",
+   "candleTime": "2026-12-11T22:00:00Z",
    "trendDir": "mixed",
    "atr": {
     "unite": "$",
-    "H4": 42.37,
-    "H1": 23.61
+    "H4": 42.26,
+    "H1": 17.75
    },
    "resistances": [
     {
-     "price": 3689.084,
-     "label": "Sommet D1 23/11"
+     "price": 3731.921741838266,
+     "label": "EMA20 D1"
     },
     {
-     "price": 3700,
-     "label": "Chiffre rond"
+     "price": 3735.1743645782753,
+     "label": "EMA20 H4"
     },
     {
-     "price": 3706.732465,
-     "label": "Fibo 50 %"
+     "price": 3736.97956,
+     "label": "Creux H4 09/12"
     }
    ],
    "supports": [
     {
-     "price": 3686.38241,
+     "price": 3720.33084,
+     "label": "Creux H4 09/12"
+    },
+    {
+     "price": 3715.0969679794202,
+     "label": "EMA20 H1"
+    },
+    {
+     "price": 3701.0520866666666,
+     "label": "Pivot P"
+    }
+   ],
+   "news": [
+    {
+     "time": "2026-12-11T19:00:00Z",
+     "currency": "USD",
+     "event": "FOMC Member Waller Speaks",
+     "impact": "medium"
+    }
+   ],
+   "rules": {
+    "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
+    "levels": "Niveaux clés : résistance 3 731,92 (EMA20 D1, à 28 pips) · support 3 720,33 (Creux H4 09/12, à 88 pips) · prix 3 729,08.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+   },
+   "ai": {
+    "tendance": "En H4 (bougies de 4 heures), l'or est en baisse ; en H1 (bougies d'1 heure), il hésite sans direction claire. Le prix est autour de 3729,08 $.",
+    "niveaux": "Résistance (plafond) proche : 3731,92 $, puis 3735,17 $. Support (plancher) proche : 3720,33 $, puis 3715,1 $. L'ATR (mouvement moyen d'une bougie) est d'environ 17,75 $ en H1 et 42,26 $ en H4.",
+    "annonces": "À 20:00 (heure du Bénin) : discours de Waller, membre de la Fed (banque centrale américaine), impact moyen sur l'USD. Ça peut faire bouger l'or.",
+    "scenarios": "Si le prix casse 3720,33 $, il pourrait aller vers 3715,1 $, voire 3701,05 $. S'il rebondit sur ce support et dépasse 3731,92 $, il pourrait remonter vers 3735,17 $ puis 3736,98 $.",
+    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste prudent autour de 20:00. Limite toujours ton risque. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
+   }
+  },
+  {
+   "pair": "EUR/USD",
+   "price": 1.07847,
+   "dec": 5,
+   "candleTime": "2026-12-11T22:00:00Z",
+   "trendDir": "down",
+   "atr": {
+    "unite": "pips",
+    "H4": 29,
+    "H1": 13
+   },
+   "resistances": [
+    {
+     "price": 1.07904,
+     "label": "Creux D1 04/12"
+    },
+    {
+     "price": 1.0793660078341496,
+     "label": "EMA20 H1"
+    },
+    {
+     "price": 1.0795666666666666,
+     "label": "Pivot P"
+    }
+   ],
+   "supports": [
+    {
+     "price": 1.07596,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 3674.77064398,
-     "label": "Fibo 38.2 %"
+     "price": 1.0755,
+     "label": "Creux H4 10/12"
     },
     {
-     "price": 3644.907453333333,
+     "price": 1.0741933333333331,
      "label": "Pivot S1"
     }
    ],
    "news": [
     {
-     "time": "2026-12-10T13:30:00Z",
+     "time": "2026-12-11T19:00:00Z",
      "currency": "USD",
-     "event": "Core CPI m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "Core CPI y/y",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "CPI m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "CPI y/y",
-     "impact": "high"
+     "event": "FOMC Member Waller Speaks",
+     "impact": "medium"
     }
    ],
    "rules": {
-    "trend": "Tendance : mixte (H4 neutre, H1 baissière) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 3 689,08 (Sommet D1 23/11, à 11 pips) · support 3 686,38 (Plus bas 24 h, à 16 pips) · prix 3 688,00.",
-    "news": "Annonces fortes aujourd'hui : 14:30 USD Core CPI m/m · 14:30 USD Core CPI y/y · 14:30 USD CPI m/m · 14:30 USD CPI y/y (pas de nouvelle position 15 min avant et après)."
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 1,07904 (Creux D1 04/12, à 6 pips) · support 1,07596 (Plus bas 24 h, à 25 pips) · prix 1,07847.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "En H4 (bougies de 4 heures), l'or est neutre, sans direction claire. En H1 (bougies d'1 heure), il est plutôt baissier. Le prix est vers 3688 $.",
-    "niveaux": "Résistance (plafond) la plus proche : 3689,08 $, puis 3700 $. Support (plancher) le plus proche : 3686,38 $, puis 3674,77 $. L'ATR (mouvement moyen) est d'environ 42,37 $ en H4 et 23,61 $ en H1.",
-    "annonces": "Annonces fortes sur le dollar à 14h30 (heure du Bénin) : inflation américaine (CPI et Core CPI, mensuels et annuels). L'or pourrait bouger brusquement à ce moment-là.",
-    "scenarios": "Si le prix casse 3686,38 $ vers le bas, il pourrait aller vers 3674,77 $, voire 3644,91 $. S'il rebondit et dépasse 3689,08 $, il pourrait monter vers 3700 $, puis 3706,73 $.",
-    "prudence": "Évite de trader 15 min avant et après 14h30 : l'inflation US peut secouer l'or. Limite ton risque sur chaque opération. Ce ne sont que des scénarios éducatifs, pas des certitudes."
+    "tendance": "La tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure) : le prix a plutôt tendance à descendre en ce moment, autour de 1,07847.",
+    "niveaux": "Résistance (plafond) la plus proche : 1,07904. Support (plancher) le plus proche : 1,07596. L'ATR (mouvement moyen d'une bougie) est d'environ 29 pips en H4 et 13 pips en H1.",
+    "annonces": "Une annonce pour l'USD : discours de Waller, membre de la Fed (banque centrale américaine), à 20:00 heure du Bénin. Impact moyen : le prix pourrait bouger un peu plus autour de cette heure.",
+    "scenarios": "Si le prix casse 1,07596 vers le bas, il pourrait aller vers 1,0755, puis 1,07419. S'il remonte et dépasse 1,07904, il pourrait aller tester 1,07937, puis 1,07957.",
+    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste attentif vers 20:00. Limite toujours ton risque. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
    }
-  },
-  {
-   "pair": "EUR/USD",
-   "price": null,
-   "dec": null,
-   "candleTime": null,
-   "trendDir": null,
-   "atr": null,
-   "resistances": [],
-   "supports": [],
-   "news": [
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "Core CPI m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "Core CPI y/y",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "CPI m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-10T13:30:00Z",
-     "currency": "USD",
-     "event": "CPI y/y",
-     "impact": "high"
-    }
-   ],
-   "rules": {
-    "trend": null,
-    "levels": null,
-    "news": "Annonces fortes aujourd'hui : 14:30 USD Core CPI m/m · 14:30 USD Core CPI y/y · 14:30 USD CPI m/m · 14:30 USD CPI y/y (pas de nouvelle position 15 min avant et après)."
-   },
-   "ai": null
   }
  ]
 }
