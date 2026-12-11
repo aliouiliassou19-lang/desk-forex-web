@@ -1,6 +1,17 @@
 {
- "checkedAt": "2026-12-11T05:57:32Z",
+ "checkedAt": "2026-12-11T23:41:16Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "d022abcfc96a",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-11T19:00:00Z",
+   "title": "FOMC Member Waller Speaks"
+  },
   {
    "actual": "",
    "comment": {

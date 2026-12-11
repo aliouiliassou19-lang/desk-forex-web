@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T05:57:32Z",
+ "checkedAt": "2026-12-11T23:41:16Z",
  "currencies": [
   "USD",
   "EUR"
@@ -220,7 +220,7 @@
    "title": "FOMC Member Waller Speaks"
   }
  ],
- "fetchedAt": "2026-12-11T05:57:32Z",
+ "fetchedAt": "2026-12-11T23:41:16Z",
  "impacts": [
   "high",
   "medium"
