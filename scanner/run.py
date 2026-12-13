@@ -23,6 +23,7 @@ import donnees as D        # noqa: E402
 import fondamental as FON  # noqa: E402
 import ia as IA            # noqa: E402
 import regles as R         # noqa: E402
+import tjr as TJ           # noqa: E402
 
 UTC = timezone.utc
 CHART_BARS = 160          # bougies M15 envoyees au graphique de chaque carte
@@ -75,6 +76,8 @@ def build(now_ms, fetched, news, previous=None, assets=D.ASSETS):
         bars = got["bars"]
         card = R.analyse(a, bars, now_ms, news)
         card.update(base)
+        tj = TJ.live(bars, now_ms, a["id"], a.get("crypto", False))          # modele TJR (non valide, demo)
+        card["tjr"] = {"state": tj["state"], "stats": TJ.stats_txt(a["id"]), "alert": None}
         rd = lambda x: None if x is None else round(x, a["dec"])  # noqa: E731
         card["price"] = rd(card.get("price"))
         card["zones"] = [round_zone(z, a["dec"]) for z in card.get("zones", [])]
@@ -96,6 +99,19 @@ def build(now_ms, fetched, news, previous=None, assets=D.ASSETS):
                                "criteria": [c["label"] for c in card["criteria"] if c["ok"]],
                                "zone": round_zone(card["setup"]["zone"], a["dec"]), "sweep": card["setup"]["sweep"],
                                "bias": card["bias"]["reason"], "chart": compact(bars[-SNAPSHOT_BARS:], a["dec"])})
+        al = tj["alert"]
+        if al:
+            z = {"label": "FVG", "low": rd(al["zone"]["low"]), "high": rd(al["zone"]["high"])}
+            tja = {"id": f"{a['id']}-tjr-{al['setup_t']}", "strategy": TJ.NOM, "dir": al["dir"], "session": al["kz"],
+                   "score": None, "entry": rd(al["entry"]), "sl": rd(al["sl"]), "tp": rd(al["tp"]), "rr": al["rr"],
+                   "tp_label": al["tp_label"], "t": now_ms, "setup_t": al["setup_t"], "expires": al["expires"],
+                   "exitBy": al["exit_by"], "order": al["order"], "reasons": al["reasons"], "level": rd(al["level"]),
+                   "stats": al["stats"]}
+            card["tjr"]["alert"] = tja
+            new_alerts.append({**tja, "asset": a["id"], "name": a["name"], "dec": a["dec"], "criteria": al["reasons"],
+                               "zone": z, "sweep": {"level": tja["level"], "label": "niveau pris (sweep)"},
+                               "bias": (card.get("bias") or {}).get("reason", ""),
+                               "chart": compact(bars[-SNAPSHOT_BARS:], a["dec"])})
         cards.append(card)
     # alertes du jour (heure du Benin) : celles deja vues + les nouvelles, sans doublon
     today = benin_day(now_ms)
@@ -153,6 +169,7 @@ def main(argv=None):
         else:
             bias = (c.get("bias") or {}).get("label", "?")
             print(f"{c['name']:18} biais {bias:9} statut {c['status']:9} score {c['score']}/5" + (" ALERTE" if c.get("alert") else "")
+                  + f" | TJR : {(c.get('tjr') or {}).get('state', '?')}" + (" ALERTE TJR" if (c.get("tjr") or {}).get("alert") else "")
                   + (f" (bloqué : {c['blocked']})" if c.get("blocked") else ""))
     print(f"Alertes du jour : {len(doc['alerts'])} | session : {doc['session'] or 'aucune'} | fichier : {out} ({out.stat().st_size // 1024} Ko)")
     return doc

@@ -178,7 +178,7 @@ def alert_request(alerts, cal):
                 if e.get("currency") in CCY.get(a["asset"], ("USD",))]
         z, sw = a.get("zone") or {}, a.get("sweep") or {}
         blocks.append(
-            f"[{a['id']}] {a['name']} | sens des règles : {'hausse' if a['dir'] == 'up' else 'baisse'} | score {a['score']}/5\n"
+            f"[{a['id']}] {a['name']} | sens des règles : {'hausse' if a['dir'] == 'up' else 'baisse'} | " + (f"stratégie {a['strategy']}" if a.get("strategy") == "TJR" else f"score {a['score']}/5") + "\n"
             f"- biais H4 : {a.get('bias', '')}\n"
             f"- liquidité prise : {sw.get('label', '?')} ({fr(sw.get('level'), d)})\n"
             f"- zone H1 : {z.get('label', '?')} {fr(z.get('low'), d)} – {fr(z.get('high'), d)}\n"

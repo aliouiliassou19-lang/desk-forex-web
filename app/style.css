@@ -70,10 +70,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px 16px calc(var(--tabbar) 
 .zones span:last-child { font-variant-numeric: tabular-nums; }
 
 /* bloc alerte */
-.trade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: var(--surface2); border-radius: 10px; padding: 12px; }
+.trade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 8px; background: var(--surface2); border-radius: 10px; padding: 12px; }
 .trade div { display: grid; gap: 2px; min-width: 0; }
 .trade small { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; }
-.trade b { font-size: 1.0625rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.trade b { font-size: clamp(0.875rem, 4vw, 1.0625rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .trade .sl b { color: var(--down-text); }
 .trade .tp b { color: var(--up-text); }
 .blocked { margin: 0; color: var(--warn-text); font-size: 0.9375rem; }
