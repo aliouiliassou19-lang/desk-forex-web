@@ -57,6 +57,15 @@
     } else if (card.blocked) {
       art.append(el("p", { class: "blocked" }, "Setup détecté, mais pas d'alerte : " + card.blocked + "."));
     }
+    if (card.tjr) {
+      const t = card.tjr, a = t.alert;
+      art.append(el("p", { class: "small" }, el("b", {}, "TJR : "), a ? `ordre limite ${a.dir === "up" ? "à l'achat" : "à la vente"} · ${a.session}` : t.state));
+      if (a) {
+        art.append(trade({ alert: a, dec: card.dec }),
+          el("p", { class: "src" }, `Ordre valable jusqu'à ${C.benin(a.expires)} · sortie forcée à ${C.benin(a.exitBy)} (heure du Bénin).`));
+      }
+      art.append(el("p", { class: "src" }, t.stats));
+    }
     if (card.stale && card.time) art.append(el("p", { class: "src" }, `Dernière bougie ${C.ago(card.time, now)} (marché fermé ?).`));
     art.append(el("p", { class: "src" }, "Source : " + card.source));
     const box = el("div", { class: "chart", hidden: true, role: "img", "aria-label": `Graphique M15 de ${card.name} avec les zones` });

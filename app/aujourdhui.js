@@ -45,7 +45,7 @@
       el("div", { class: "asset-head" },
         el("div", {}, el("div", { class: "asset-name" }, a.name), el("small", { class: "muted" }, `${C.benin(a.t)} · ${a.session || ""}`)),
         el("div", { class: "asset-pills" }, el("span", { class: "pill " + (up ? "up" : "down") }, up ? "▲ À l'achat" : "▼ À la vente"),
-          el("span", { class: "pill ok" }, `${a.score}/5`))),
+          el("span", { class: "pill ok" }, a.strategy === "TJR" ? "TJR" : `${a.score}/5`))),
       el("div", { class: "trade" },
         el("div", {}, el("small", {}, "Entrée"), el("b", {}, f(a.entry))),
         el("div", { class: "sl" }, el("small", {}, "SL"), el("b", {}, f(a.sl))),
@@ -54,6 +54,9 @@
       el("ul", { class: "crit" }, (a.criteria || []).map((c) => el("li", { class: "ok" }, c))),
       txt && txt.alerts[a.id] ? el("div", { class: "ai-box" }, el("ol", { class: "brief" }, txt.alerts[a.id].map((l) => el("li", {}, l))),
         el("small", { class: "ai-tag" }, `Explication rédigée par ${C.modelName(txt.model)} à partir des règles`)) : null,
+      a.strategy === "TJR" ? el("p", { class: "small" }, el("b", {}, "Ordre limite"),
+        ` à l'entrée, valable jusqu'à ${C.benin(a.expires)} · sortie forcée à ${C.benin(a.exitBy)} (heure du Bénin).`) : null,
+      a.stats ? el("p", { class: "blocked" }, a.stats) : null,
       el("p", { class: "src" }, "Ce que les règles ont détecté, pas un ordre : vérifie sur ton graphique MT5."));
     const box = el("div", { class: "chart", hidden: true, role: "img", "aria-label": `Capture de l'alerte ${a.name}` });
     const leg = G.legend(el, true); leg.hidden = true;
