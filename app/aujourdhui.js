@@ -102,7 +102,8 @@
       box.append(el("article", { class: "card brief-card" },
         el("div", { class: "asset-head" }, el("div", {}, el("div", { class: "asset-name" }, card.name), el("div", { class: "brief-price mono" }, C.price(card.price, card.dec))),
           biasPill),
-        ai ? el("ol", { class: "brief" }, ai.map((l) => el("li", {}, l)))
+        ai ? el("ol", { class: "brief" }, ai.map((l) => el("li", {}, l)),
+          C.briefLines(card, [], now).filter((l) => l.k === "status").map((l) => el("li", { class: "status" }, l.text)))
           : el("ol", { class: "brief" }, C.briefLines(card, cal ? cal.events : [], now).map((l) =>
             el("li", { class: l.k + (l.danger ? " danger" : "") }, l.text))),
         ai ? el("small", { class: "ai-tag" }, `Rédigé par ${C.modelName(txt.model)} à partir des règles`) : null));
