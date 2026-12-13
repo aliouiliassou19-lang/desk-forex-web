@@ -53,10 +53,11 @@ jobs:
             done
           fi
 
-      - name: Passage du scanner (calendrier toutes les 3 h, fondamental une fois par jour, textes IA)
+      - name: Passage du scanner (calendrier toutes les 3 h, fondamental une fois par jour, textes IA, notifications)
         env:
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}          # sujet ntfy secret : notification de chaque nouveau setup TJR
         run: python scanner/run.py --out-dir sortie --previous-dir precedent --news /tmp/annonces.json
 
       - name: Publier sur la branche donnees
