@@ -1,4 +1,4 @@
-/* Desk Forex V2 : page Scanner. Une carte par actif : biais H4, zones cles, statut du setup, score,
+/* Desk Forex V2 : page Scanner. Une carte par actif : modele TJR en M15 (etapes, niveaux de liquidite), statut,
  * proposition chiffree (entree, SL, TP) et graphique M15 avec les zones (lightweight-charts, TradingView).
  * Les donnees viennent du robot GitHub (scanner.json, regles fixes, aucune IA). Aucun ordre. */
 (function () {
@@ -38,12 +38,13 @@
     art.append(
       el("div", { class: "asset-head" },
         el("div", {}, el("div", { class: "asset-name" }, card.name), el("div", { class: "asset-price mono" }, C.price(card.price, card.dec))),
-        el("div", { class: "asset-pills" }, el("span", { class: "pill " + bcls }, btxt), el("span", { class: "pill " + scls }, stxt))),
-      el("p", { class: "reason" }, card.bias ? card.bias.reason : ""));
+        el("div", { class: "asset-pills" }, card.bias ? el("span", { class: "pill " + bcls }, btxt) : null, el("span", { class: "pill " + scls }, stxt))),
+      ...(card.bias ? [el("p", { class: "reason" }, card.bias.reason)] : []));
     if (card.criteria && card.criteria.length) {
       const dots = el("span", { class: "score-dots", "aria-hidden": "true" });
-      for (let i = 0; i < 5; i++) dots.append(el("i", { class: i < card.score ? "on" : "" }));
-      art.append(el("div", { class: "score" }, dots, el("b", {}, `${card.score}/5`), el("span", { class: "muted small" }, "confluence")),
+      const n = card.criteria.length;
+      for (let i = 0; i < n; i++) dots.append(el("i", { class: i < card.score ? "on" : "" }));
+      art.append(el("div", { class: "score" }, dots, el("b", {}, `${card.score}/${n}`), el("span", { class: "muted small" }, card.tjr ? "étapes TJR" : "confluence")),
         el("ul", { class: "crit" }, card.criteria.map((c) => el("li", { class: c.ok ? "ok" : "" }, c.label))));
     }
     const kz = C.keyZones(card);

@@ -9,7 +9,7 @@
   <title>Desk Forex</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -28,7 +28,7 @@
       <div id="todayAlerts" class="cards"></div>
       <h2 class="sec">Briefing</h2>
       <div id="todayBrief" class="cards"></div>
-      <p class="muted small">Briefing tiré des règles du scanner (biais H4, zones clés, annonces), mis en phrases par l'IA quand elle est disponible : l'IA reformule, elle ne décide rien. Ce n'est ni un signal ni un conseil : les règles ne sont pas encore testées sur l'historique.</p>
+      <p class="muted small">Briefing tiré du scanner TJR en M15 (niveaux de liquidité du jour, annonces, état du setup), mis en phrases par l'IA quand elle est disponible : l'IA reformule, elle ne décide rien. Ce n'est ni un signal ni un conseil : la stratégie TJR a été testée sur 5 ans et <b>n'est pas validée</b> (démo uniquement).</p>
     </section>
 
     <!-- PAGE 2 : SCANNER -->
@@ -37,7 +37,7 @@
         <h1 id="t-scan">Scanner</h1>
         <span id="scanAge" class="muted small" role="status"></span>
       </div>
-      <p class="muted small">Règles fixes (biais H4, zones H1, déclencheur M15) : <b>non encore testées sur l'historique</b>. Ce n'est ni un signal ni un conseil : vérifie toujours sur ton graphique MT5.</p>
+      <p class="muted small">Modèle TJR, bougies M15 uniquement (sweep, cassure de structure, FVG, ordre limite) : testé sur 5 ans, <b>non validé</b>, démo uniquement. Ce n'est ni un signal ni un conseil : vérifie toujours sur ton graphique MT5.</p>
       <div class="filters" role="group" aria-label="Filtrer les actifs">
         <button type="button" class="chip active" data-f="all">Tous</button>
         <button type="button" class="chip" data-f="valide">Setup valide</button>
@@ -81,12 +81,12 @@
   </nav>
 
   <script src="vendor/lightweight-charts-4.2.0.js"></script>
-  <script src="core.js?v=5"></script>
-  <script src="app.js?v=5"></script>
-  <script src="chart.js?v=5"></script>
-  <script src="scanner.js?v=5"></script>
-  <script src="aujourdhui.js?v=5"></script>
-  <script src="fondamental.js?v=5"></script>
-  <script src="journal.js?v=5"></script>
+  <script src="core.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="chart.js?v=6"></script>
+  <script src="scanner.js?v=6"></script>
+  <script src="aujourdhui.js?v=6"></script>
+  <script src="fondamental.js?v=6"></script>
+  <script src="journal.js?v=6"></script>
 </body>
 </html>
