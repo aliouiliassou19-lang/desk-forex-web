@@ -2,7 +2,8 @@
 
 1. Telecharge les bougies M15 des 7 actifs (donnees.py).
 2. Applique le modele TJR (tjr.py) sur les bougies M15 uniquement : sweep, cassure de structure, FVG, ordre limite.
-3. Ecrit scanner.json : une carte par actif (avec les bougies du graphique) et les alertes du jour
+3. Envoie une notification ntfy pour chaque nouveau setup valide (notif.py, si le secret NTFY_TOPIC existe).
+4. Ecrit scanner.json : une carte par actif (avec les bougies du graphique) et les alertes du jour
    (chaque alerte garde sa propre « capture » : bougies, zones, entree, SL et TP au moment de l'alerte).
 Aucune IA, aucun ordre. Usage :
   python scanner/run.py --out sortie/scanner.json --previous ancien/scanner.json --news data/annonces.json
@@ -22,6 +23,7 @@ import calendrier as CAL   # noqa: E402
 import donnees as D        # noqa: E402
 import fondamental as FON  # noqa: E402
 import ia as IA            # noqa: E402
+import notif as NO         # noqa: E402
 import regles as R         # noqa: E402
 import tjr as TJ           # noqa: E402
 
@@ -141,6 +143,11 @@ def main(argv=None):
     write_json(outd / "fondamental.json", fon)
     txt = IA.update(read_json(prev_dir / "textes.json") if prev_dir else None, now_ms, doc, cal, fon)
     write_json(outd / "textes.json", txt)
+    sujet = os.environ.get("NTFY_TOPIC", "").strip()
+    neuves = NO.nouvelles(previous, doc)
+    n, errs = NO.envoyer(neuves, sujet)
+    print(f"Notifications ntfy : {'sujet non configuré' if not sujet else f'{n} envoyée(s) sur {len(neuves)} nouvelle(s) alerte(s)'}"
+          + (f" | erreurs : {' ; '.join(errs)}" if errs else ""))
     u = txt["usage"]
     print(f"Textes IA ({IA.MODEL}) : {u['calls']} appel(s) ce mois, {u['usd']:.4f} $ / {IA.BUDGET_USD:.2f} $"
           + (f" | {' ; '.join(txt['errors'])}" if txt["errors"] else ""))
