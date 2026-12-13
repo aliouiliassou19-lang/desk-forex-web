@@ -82,7 +82,8 @@ def key_zones(card):
 
 
 CCY = {"EURUSD": ("EUR", "USD"), "GBPUSD": ("GBP", "USD")}
-FUND_OF = {"XAUUSD": "OR", "XAGUSD": "OR", "USOIL": "PETROLE", "BTCUSD": "BTC", "NAS100": "NASDAQ"}
+FUND_OF = {"XAUUSD": "OR", "XAGUSD": None, "USOIL": "PETROLE", "BTCUSD": "BTC", "NAS100": "NASDAQ"}  # argent : pas de biais propre
+BRIEF_VERSION = 2          # changer ce numero fait reecrire le briefing du jour (ex. apres un changement de strategie)
 
 
 def day_news(cal, day):
@@ -101,18 +102,18 @@ def brief_request(scan, cal, fon, day):
         d = c.get("dec", 2)
         ccys = CCY.get(c["id"], ("USD",))
         ev = [f"{benin(e['timeMs']):%H:%M} {e['currency']} {e['event']}" for e in news if e.get("currency") in ccys]
-        fb = biases.get(FUND_OF.get(c["id"], "")) or biases.get(ccys[0])
+        fb = biases.get(FUND_OF[c["id"]]) if c["id"] in FUND_OF else biases.get(ccys[0])
         niv = [f"{lv['label']} {fr(lv['p'], d)}" for lv in c.get("levels") or []]
         blocks.append(
             f"[{c['id']}] {c['name']} | prix {fr(c['price'], d)}\n"
             f"- niveaux de liquidité du jour (M15) : {' ; '.join(niv) or 'aucun'}\n"
-            f"- annonces fortes du jour : {' ; '.join(ev) or 'aucune'}\n"
-            f"- scanner TJR (M15) : {(c.get('tjr') or {}).get('state', '?')}"
+            f"- annonces fortes du jour : {' ; '.join(ev) or 'aucune'}"
             + (f"\n- fondamental (règles) : {fb['name']} {fb['label']}" if fb else ""))
     ids = [c["id"] for c in cards]
     prompt = ("Briefing du jour pour chaque actif ci-dessous : 3 à 5 lignes courtes (une idée par ligne, 140 caractères "
               "au plus), dans cet ordre : les niveaux de liquidité du jour qu'un sweep pourrait prendre, les annonces dangereuses, "
-              "ce que le scanner TJR attend avant une alerte (sweep, cassure de structure M15, FVG). Reprends les niveaux exacts.\n\n" + "\n\n".join(blocks))
+              "ce que le scanner TJR attend avant une alerte (sweep d'un de ces niveaux, cassure de structure M15, FVG). "
+              "Ne donne PAS l'état actuel du scanner : il change toutes les 15 min et s'affiche à part. Reprends les niveaux exacts.\n\n" + "\n\n".join(blocks))
     schema = {"type": "object", "additionalProperties": False, "required": ["assets"],
               "properties": {"assets": {"type": "array", "items": {
                   "type": "object", "additionalProperties": False, "required": ["id", "lines"],
@@ -249,7 +250,7 @@ def update(previous, now_ms, scan, cal, fon, client=None):
            "tries": {k: v for k, v in (prev.get("tries") or {}).items() if isinstance(v, dict) and v.get("day") == today},
            "errors": []}
     todo = []
-    if doc["briefing"].get("day") != today and benin(now_ms).hour >= BRIEF_FROM_H:
+    if (doc["briefing"].get("day") != today or doc["briefing"].get("v") != BRIEF_VERSION) and benin(now_ms).hour >= BRIEF_FROM_H:
         todo.append(("briefing", brief_request(scan, cal, fon, today)))
     if fon and fon.get("day") and doc["fondamental"].get("day") != fon["day"]:
         todo.append(("fondamental", fund_request(fon)))
@@ -277,7 +278,7 @@ def update(previous, now_ms, scan, cal, fon, client=None):
         if err:
             doc["errors"].append(f"{kind} : {err}")
         if kind == "briefing" and out:
-            doc["briefing"] = {"day": today, "at": doc["generatedAt"], "assets": out}
+            doc["briefing"] = {"day": today, "v": BRIEF_VERSION, "at": doc["generatedAt"], "assets": out}
         elif kind == "fondamental" and out:
             doc["fondamental"] = {"day": fon["day"], "at": doc["generatedAt"], "items": out}
         elif kind == "alerts":

@@ -56,6 +56,27 @@ GOOD = {
 
 
 class Textes(unittest.TestCase):
+    def test_silver_has_no_gold_bias(self):
+        scan = {"assets": [{"id": "XAGUSD", "name": "Argent (XAG/USD)", "dec": 3, "price": 47.7, "levels": []},
+                           {"id": "XAUUSD", "name": "Or (XAU/USD)", "dec": 2, "price": 3770.5, "levels": []}], "alerts": []}
+        prompt = I.brief_request(scan, CAL, FON, "2026-12-09")["messages"][0]["content"] if isinstance(
+            I.brief_request(scan, CAL, FON, "2026-12-09"), dict) else str(I.brief_request(scan, CAL, FON, "2026-12-09"))
+        bloc_argent = prompt.split("[XAGUSD]")[1].split("[XAUUSD]")[0]
+        self.assertNotIn("Or baissier", bloc_argent)                       # l'argent ne reprend plus le biais de l'or
+        self.assertNotIn("Dollar", bloc_argent)
+        self.assertIn("Or baissier", prompt.split("[XAUUSD]")[1])
+
+    def test_old_briefing_version_is_rewritten(self):
+        c = FakeClient(GOOD)
+        doc = I.update(None, NOW, SCAN, CAL, FON, client=c)
+        old = json.loads(json.dumps(doc))
+        old["briefing"].pop("v")                                           # briefing ecrit avant le changement de strategie
+        old["tries"] = {}
+        c2 = FakeClient(GOOD)
+        doc2 = I.update(old, NOW + 15 * 60000, SCAN, CAL, FON, client=c2)
+        self.assertEqual(len(c2.calls), 1)
+        self.assertEqual(doc2["briefing"]["v"], I.BRIEF_VERSION)
+
     def test_three_texts_once(self):
         c = FakeClient(GOOD)
         doc = I.update(None, NOW, SCAN, CAL, FON, client=c)
@@ -69,7 +90,7 @@ class Textes(unittest.TestCase):
         self.assertEqual(doc["errors"], [])
         # le prompt contient les faits des regles, pas d'autre source
         self.assertIn("Bas Asie 3 754,80", c.calls[0]["messages"][0]["content"])
-        self.assertIn("scanner TJR (M15) : en attente d'un sweep", c.calls[0]["messages"][0]["content"])
+        self.assertNotIn("en attente d'un sweep", c.calls[0]["messages"][0]["content"])  # etat du scanner : pas fige dans le briefing
         self.assertIn("CPI y/y", c.calls[0]["messages"][0]["content"])
         # passage suivant : rien a refaire, aucun appel
         c2 = FakeClient(GOOD)

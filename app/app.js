@@ -69,5 +69,8 @@
   document.addEventListener("DOMContentLoaded", () => show(location.hash.slice(1) || store.get("page", "scanner")));
 
   // app installable : cache du squelette (sw.js)
-  if ("serviceWorker" in navigator && !LOCAL) navigator.serviceWorker.register("sw.js").catch(() => { /* facultatif */ });
+  // facultatif (mode hors ligne). Le navigateur integre de l'app Claude refuse les service workers :
+  // on ne tente pas l'enregistrement, pour ne pas laisser d'erreur « unknown error » dans la console.
+  const NO_SW = /\bClaude\/\d/.test(navigator.userAgent);
+  if ("serviceWorker" in navigator && !LOCAL && !NO_SW) navigator.serviceWorker.register("sw.js").catch(() => { /* facultatif */ });
 })();
