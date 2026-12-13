@@ -87,6 +87,17 @@ test("briefing d'un actif en 5 lignes au plus", () => {
   assert.match(calm[1].text, /Aucune annonce forte/);
 });
 
+test("briefing d'une carte TJR (M15) : niveaux du jour et etat du setup, sans biais H4", () => {
+  const T = Date.parse("2026-12-08T09:00:00Z");
+  const card = { id: "XAUUSD", dec: 2, price: 3770.5, status: "approche", score: 1, bias: null, zones: [],
+    levels: [{ p: 3754.8, label: "Bas Asie" }, { p: 3790, label: "Haut Asie" }],
+    tjr: { state: "sweep du bas du range d'Asie (Londres), en attente de la cassure de structure" } };
+  const L = C.briefLines(card, [], T);
+  assert.ok(!L.some((l) => l.k === "bias"));
+  assert.match(L.find((l) => l.k === "level").text, /^Liquidité du jour : Bas Asie 3\u00a0754,80 · Haut Asie 3\u00a0790,00$|^Liquidité du jour : Bas Asie/);
+  assert.equal(L[L.length - 1].text, "TJR (M15) : sweep du bas du range d'Asie (Londres), en attente de la cassure de structure");
+});
+
 test("lecture de fondamental.json", () => {
   const f = C.readFondamental({ generatedAt: "2026-12-08T09:00:00Z", day: "2026-12-08", method: "règles simples",
     biases: [{ id: "USD", name: "Dollar", label: "haussier", dir: "up", score: 2, signals: [], text: "t" }, { id: "OR", name: "Or", label: "neutre", score: "x" }, { nom: "?" }],

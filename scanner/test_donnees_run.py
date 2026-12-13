@@ -72,21 +72,38 @@ class Run(unittest.TestCase):
         out["XAGUSD"] = {"bars": [], "error": "HTTP 503", "source": "yahoo"}
         return out
 
-    def test_cards_alerts_and_snapshot(self):
-        news = [{"timeMs": self.NOW + 10 * 60000, "currency": "GBP", "event": "BoE", "impact": "high"}]
-        doc = RUN.build(self.NOW, self.fetched(), news)
+    def test_cards_tjr_only(self):
+        doc = RUN.build(self.NOW, self.fetched(), [])
         self.assertEqual(len(doc["assets"]), 7)
         by = {c["id"]: c for c in doc["assets"]}
         self.assertEqual(by["XAGUSD"]["error"], "HTTP 503")
-        self.assertIsNone(by["GBPUSD"]["alert"])                            # annonce BoE : GBP/USD bloque
-        self.assertIsNotNone(by["EURUSD"]["alert"])
-        self.assertEqual(len(by["EURUSD"]["chart"]), RUN.CHART_BARS)
-        self.assertEqual(len(doc["alerts"]), 5)                             # 7 actifs - argent (erreur) - GBP (annonce)
-        al = doc["alerts"][0]
-        self.assertEqual(len(al["chart"]), RUN.SNAPSHOT_BARS)
-        self.assertTrue({"entry", "sl", "tp", "rr", "zone", "criteria", "bias"} <= set(al))
+        eur = by["EURUSD"]
+        self.assertIsNone(eur["bias"])                                      # plus de biais H4 ni de zones H1
+        self.assertEqual(eur["zones"], [])
+        self.assertIsNone(eur["alert"])                                     # les anciennes regles n'envoient plus rien
+        self.assertEqual(len(eur["criteria"]), 4)                           # les 4 etapes TJR
+        self.assertIn(eur["status"], ("rien", "approche", "valide"))
+        self.assertIn("NON validée", eur["tjr"]["stats"])
+        self.assertEqual(len(eur["chart"]), RUN.CHART_BARS)
+        self.assertTrue(all(a.get("strategy") == "TJR" for a in doc["alerts"]))
         self.assertEqual(doc["day"], "2026-11-30")
-        self.assertIn("non encore testées", doc["rules"])
+        self.assertIn("TJR", doc["rules"])
+
+    def test_tjr_alert_in_build(self):
+        import test_tjr as TT
+        bars, t = TT.scenario()
+        now = t + 4 * 15 * 60000 + 60000
+        assets = [a for a in D.ASSETS if a["id"] == "EURUSD"]
+        doc = RUN.build(now, {"EURUSD": {"bars": bars, "error": None, "source": "twelvedata"}}, [], assets=assets)
+        card = doc["assets"][0]
+        self.assertEqual(card["status"], "valide")
+        self.assertEqual(card["score"], 4)
+        self.assertEqual(len(doc["alerts"]), 1)
+        al = doc["alerts"][0]
+        self.assertEqual((al["strategy"], al["dir"], al["entry"]), ("TJR", "up", 100.3))
+        self.assertEqual(len(al["chart"]), RUN.SNAPSHOT_BARS)
+        self.assertTrue({"entry", "sl", "tp", "rr", "zone", "criteria", "stats", "expires", "exitBy"} <= set(al))
+        self.assertTrue(any(lv["label"] == "Bas Asie" for lv in card["levels"]))
 
     def test_alerts_of_the_day_are_kept_without_duplicates(self):
         first = RUN.build(self.NOW, self.fetched(), [])

@@ -88,15 +88,18 @@
   function briefLines(card, events, now) {
     const lines = [];
     const [, btxt] = biasOf(card.bias);
-    lines.push({ k: "bias", text: `${btxt.replace(/^\S+\s/, "")} en H4${card.bias && card.bias.reason ? " : " + card.bias.reason.replace(/^\S+ \S+ en H4 : /, "") : ""}` });
+    if (card.bias || !card.tjr) lines.push({ k: "bias", text: `${btxt.replace(/^\S+\s/, "")} en H4${card.bias && card.bias.reason ? " : " + card.bias.reason.replace(/^\S+ \S+ en H4 : /, "") : ""}` });
     keyZones(card).forEach((z) => lines.push({ k: "level", text: `${z.label} : ${price(z.low, card.dec)} – ${price(z.high, card.dec)}` }));
+    if (card.tjr && Array.isArray(card.levels) && card.levels.length) {
+      lines.push({ k: "level", text: "Liquidité du jour : " + card.levels.map((lv) => `${lv.label} ${price(lv.p, card.dec)}`).join(" · ") });
+    }
     const ccy = ccyOf(card.id);
     const danger = todayEvents(events, now).filter((e) => e.impact === "high" && ccy.includes(e.currency));
     lines.push(danger.length
       ? { k: "news", danger: true, text: `Annonce dangereuse : ${danger.map((e) => `${benin(e.timeMs)} ${e.currency} ${e.event}`).join(" · ")}` }
       : { k: "news", text: "Aucune annonce forte aujourd'hui pour cet actif." });
     const [, stxt] = statusOf(card.status);
-    lines.push({ k: "status", text: `Scanner : ${stxt.toLowerCase()} (${card.score || 0}/5)` });
+    lines.push({ k: "status", text: card.tjr ? `TJR (M15) : ${card.tjr.state}` : `Scanner : ${stxt.toLowerCase()} (${card.score || 0}/5)` });
     return lines.slice(0, 5);
   }
   /** fondamental.json -> {generatedMs, day, currencies, assets, mood, sources, method} ou null. */

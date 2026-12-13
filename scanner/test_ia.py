@@ -13,7 +13,8 @@ T_ALERT = NOW - 30 * 60000
 SCAN = {"assets": [
     {"id": "XAUUSD", "name": "Or (XAU/USD)", "dec": 2, "price": 3770.5, "status": "approche", "score": 2, "blocked": None,
      "bias": {"dir": "up", "label": "haussier", "reason": "CHoCH haussier en H4"},
-     "zones": [{"label": "Support H1", "low": 3754.8, "high": 3759.2}, {"label": "FVG H1", "low": 3780.0, "high": 3790.0}]},
+     "levels": [{"label": "Bas Asie", "p": 3754.8}, {"label": "Haut Asie", "p": 3790.0}],
+     "tjr": {"state": "en attente d'un sweep"}},
     {"id": "EURUSD", "name": "EUR/USD", "error": "aucune bougie"}],
     "alerts": [{"id": "XAUUSD-1", "asset": "XAUUSD", "name": "Or (XAU/USD)", "dec": 2, "dir": "up", "score": 5, "t": T_ALERT,
                 "entry": 3760.0, "sl": 3750.0, "tp": 3790.0, "rr": 3.0, "tp_label": "Haut du range asiatique",
@@ -67,7 +68,8 @@ class Textes(unittest.TestCase):
         self.assertAlmostEqual(doc["usage"]["usd"], 3 * (1000 * 0.10 + 400 * 0.50) / 1e6, places=6)
         self.assertEqual(doc["errors"], [])
         # le prompt contient les faits des regles, pas d'autre source
-        self.assertIn("3 754,80 – 3 759,20", c.calls[0]["messages"][0]["content"])
+        self.assertIn("Bas Asie 3 754,80", c.calls[0]["messages"][0]["content"])
+        self.assertIn("scanner TJR (M15) : en attente d'un sweep", c.calls[0]["messages"][0]["content"])
         self.assertIn("CPI y/y", c.calls[0]["messages"][0]["content"])
         # passage suivant : rien a refaire, aucun appel
         c2 = FakeClient(GOOD)

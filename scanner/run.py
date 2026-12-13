@@ -1,7 +1,7 @@
 """Desk Forex V2 : passage du scanner (lance par .github/workflows/scanner.yml toutes les 15 min pendant les sessions).
 
 1. Telecharge les bougies M15 des 7 actifs (donnees.py).
-2. Applique les regles fixes (regles.py) : biais H4, zones H1/H4, setup M15, score, filtres annonces/sessions.
+2. Applique le modele TJR (tjr.py) sur les bougies M15 uniquement : sweep, cassure de structure, FVG, ordre limite.
 3. Ecrit scanner.json : une carte par actif (avec les bougies du graphique) et les alertes du jour
    (chaque alerte garde sa propre « capture » : bougies, zones, entree, SL et TP au moment de l'alerte).
 Aucune IA, aucun ordre. Usage :
@@ -74,31 +74,14 @@ def build(now_ms, fetched, news, previous=None, assets=D.ASSETS):
             cards.append({**base, "error": got["error"] or "aucune bougie", "status": "rien", "score": 0})
             continue
         bars = got["bars"]
-        card = R.analyse(a, bars, now_ms, news)
-        card.update(base)
-        tj = TJ.live(bars, now_ms, a["id"], a.get("crypto", False))          # modele TJR (non valide, demo)
-        card["tjr"] = {"state": tj["state"], "stats": TJ.stats_txt(a["id"]), "alert": None}
+        tj = TJ.live(bars, now_ms, a["id"], a.get("crypto", False))          # modele TJR, M15 uniquement (non valide, demo)
         rd = lambda x: None if x is None else round(x, a["dec"])  # noqa: E731
-        card["price"] = rd(card.get("price"))
-        card["zones"] = [round_zone(z, a["dec"]) for z in card.get("zones", [])]
-        card["levels"] = [{**lv, "p": rd(lv["p"])} for lv in card.get("levels", [])]
-        if card.get("alert"):
-            card["alert"].update({k: rd(card["alert"][k]) for k in ("entry", "sl", "tp")})
-        s = card.get("setup") or {}
-        if s.get("sweep"):
-            s["sweep"] = {**s["sweep"], "level": rd(s["sweep"]["level"]), "extreme": rd(s["sweep"]["extreme"])}
-        if s.get("choch"):
-            s["choch"] = {**s["choch"], "level": rd(s["choch"]["level"])}
-        if s.get("zone"):
-            s["zone"] = round_zone(s["zone"], a["dec"])
-        card["chart"] = compact(bars[-CHART_BARS:], a["dec"])
-        card["stale"] = now_ms - bars[-1]["t"] > 3 * 3600000          # aucune bougie depuis 3 h (marche ferme ?)
-        if card.get("alert"):
-            al = card["alert"]
-            new_alerts.append({**al, "asset": a["id"], "name": a["name"], "dec": a["dec"],
-                               "criteria": [c["label"] for c in card["criteria"] if c["ok"]],
-                               "zone": round_zone(card["setup"]["zone"], a["dec"]), "sweep": card["setup"]["sweep"],
-                               "bias": card["bias"]["reason"], "chart": compact(bars[-SNAPSHOT_BARS:], a["dec"])})
+        card = {**base, "price": rd(bars[-1]["c"]), "time": bars[-1]["t"], "alert": None, "blocked": None, "bias": None,
+                "zones": [], "status": "valide" if tj["alert"] else ("approche" if tj["stage"] >= 1 else "rien"),
+                "score": tj["stage"], "criteria": tj["steps"], "levels": [{**lv, "p": rd(lv["p"])} for lv in tj["levels"]],
+                "tjr": {"state": tj["state"], "stats": TJ.stats_txt(a["id"]), "alert": None},
+                "chart": compact(bars[-CHART_BARS:], a["dec"]),
+                "stale": now_ms - bars[-1]["t"] > 3 * 3600000}                # aucune bougie depuis 3 h (marche ferme ?)
         al = tj["alert"]
         if al:
             z = {"label": "FVG", "low": rd(al["zone"]["low"]), "high": rd(al["zone"]["high"])}
@@ -120,7 +103,7 @@ def build(now_ms, fetched, news, previous=None, assets=D.ASSETS):
     alerts = kept + [x for x in new_alerts if x["id"] not in ids]
     alerts.sort(key=lambda x: x["t"], reverse=True)
     return {"schema": SCHEMA, "generatedAt": iso(now_ms), "day": today, "session": R.session_at(now_ms),
-            "rules": "règles fixes non encore testées sur l'historique (backtest en phase 5)",
+            "rules": "modèle TJR seul, bougies M15 : règles figées, testées sur 5 ans, NON validées (démo uniquement)",
             "assets": cards, "alerts": alerts, "errors": errors}
 
 
@@ -167,10 +150,8 @@ def main(argv=None):
         if c.get("error"):
             print(f"{c['name']:18} ERREUR : {c['error']}")
         else:
-            bias = (c.get("bias") or {}).get("label", "?")
-            print(f"{c['name']:18} biais {bias:9} statut {c['status']:9} score {c['score']}/5" + (" ALERTE" if c.get("alert") else "")
-                  + f" | TJR : {(c.get('tjr') or {}).get('state', '?')}" + (" ALERTE TJR" if (c.get("tjr") or {}).get("alert") else "")
-                  + (f" (bloqué : {c['blocked']})" if c.get("blocked") else ""))
+            print(f"{c['name']:18} statut {c['status']:9} étapes {c['score']}/4 | TJR : {c['tjr']['state']}"
+                  + (" ALERTE TJR" if c["tjr"]["alert"] else ""))
     print(f"Alertes du jour : {len(doc['alerts'])} | session : {doc['session'] or 'aucune'} | fichier : {out} ({out.stat().st_size // 1024} Ko)")
     return doc
 

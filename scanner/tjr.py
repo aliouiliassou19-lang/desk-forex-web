@@ -103,6 +103,19 @@ def _levels(D, i):
     return niv_h, niv_l
 
 
+COURTS = {"PDH": "Haut veille", "PDL": "Bas veille", "AsieH": "Haut Asie", "AsieL": "Bas Asie",
+          "LonH": "Haut Londres", "LonL": "Bas Londres"}
+ETAPES = ("Sweep d'un niveau de liquidité", "Cassure de structure (M15)", "FVG laissé par le mouvement",
+          "Ordre limite placé sur le FVG")
+
+
+def niveaux(closed, crypto=False):
+    """Niveaux de liquidite connus a la derniere bougie cloturee (pour le graphique et le briefing)."""
+    D = _prepare(closed, crypto)
+    niv_h, niv_l = _levels(D, len(closed) - 1)
+    return [{"p": v, "label": COURTS[nm]} for nm, v in niv_h + niv_l if v is not None]
+
+
 NOMS = {"PDH": "plus haut de la veille", "PDL": "plus bas de la veille", "AsieH": "haut du range d'Asie",
         "AsieL": "bas du range d'Asie", "LonH": "haut du range de Londres", "LonL": "bas du range de Londres"}
 
@@ -196,7 +209,8 @@ def live(bars, now_ms, asset_id="", crypto=False, jours=6):
     closed = [b for b in bars if b["t"] + M15 <= now_ms]
     closed = [b for b in closed if b["t"] >= closed[-1]["t"] - jours * DAY] if closed else []
     if len(closed) < 200:
-        return {"state": "historique insuffisant", "alert": None}
+        return {"state": "historique insuffisant", "alert": None, "stage": 0,
+                "steps": [{"label": e, "ok": False} for e in ETAPES], "levels": []}
     ordres, etat = simulate(closed, crypto)
     last = len(closed) - 1
     if etat is None:
@@ -207,9 +221,12 @@ def live(bars, now_ms, asset_id="", crypto=False, jours=6):
         state = "ordre limite en attente sur le FVG"
     else:
         state = "trade théorique en cours"
+    stage = 0 if etat is None else (1 if etat["k"] == "sweep" else 4)
+    extra = {"stage": stage, "steps": [{"label": e, "ok": k < stage} for k, e in enumerate(ETAPES)],
+             "levels": niveaux(closed, crypto)}
     od = ordres[-1] if ordres else None
     if not od or od["etat"] != "en attente" or not (etat and etat["k"] == "ordre") or last > od["exp_i"]:
-        return {"state": state, "alert": None}
+        return {"state": state, "alert": None, **extra}
     up = od["dir"] == "up"
     jour0 = od["t"] - od["t"] % DAY
     expire = min(closed[od["i"]]["t"] + (MAX_ATTENTE + 1) * M15, jour0 + SORTIE_MIN * 60000)
@@ -222,4 +239,4 @@ def live(bars, now_ms, asset_id="", crypto=False, jours=6):
                          f"FVG laissé par le mouvement : ordre limite au bord {'haut' if up else 'bas'} du FVG",
                          "SL derrière la mèche du sweep, TP à 2R, break-even à +1R, sortie forcée à 18 h (Bénin)"],
              "stats": stats_txt(asset_id)}
-    return {"state": state, "alert": alert}
+    return {"state": state, "alert": alert, **extra}

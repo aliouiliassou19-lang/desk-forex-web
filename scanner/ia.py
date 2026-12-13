@@ -102,20 +102,17 @@ def brief_request(scan, cal, fon, day):
         ccys = CCY.get(c["id"], ("USD",))
         ev = [f"{benin(e['timeMs']):%H:%M} {e['currency']} {e['event']}" for e in news if e.get("currency") in ccys]
         fb = biases.get(FUND_OF.get(c["id"], "")) or biases.get(ccys[0])
-        zones = [f"{z['label']} {fr(z['low'], d)} – {fr(z['high'], d)}" for z in key_zones(c)]
-        b = c.get("bias") or {}
+        niv = [f"{lv['label']} {fr(lv['p'], d)}" for lv in c.get("levels") or []]
         blocks.append(
             f"[{c['id']}] {c['name']} | prix {fr(c['price'], d)}\n"
-            f"- biais H4 (règles) : {b.get('label', 'neutre')} ; {b.get('reason', '')}\n"
-            f"- zones clés : {' ; '.join(zones) or 'aucune'}\n"
+            f"- niveaux de liquidité du jour (M15) : {' ; '.join(niv) or 'aucun'}\n"
             f"- annonces fortes du jour : {' ; '.join(ev) or 'aucune'}\n"
-            f"- scanner : {c.get('status', 'rien')} ({c.get('score', 0)}/5)"
-            + (f" ; bloqué : {c['blocked']}" if c.get("blocked") else "")
+            f"- scanner TJR (M15) : {(c.get('tjr') or {}).get('state', '?')}"
             + (f"\n- fondamental (règles) : {fb['name']} {fb['label']}" if fb else ""))
     ids = [c["id"] for c in cards]
     prompt = ("Briefing du jour pour chaque actif ci-dessous : 3 à 5 lignes courtes (une idée par ligne, 140 caractères "
-              "au plus), dans cet ordre : le biais H4, les zones à surveiller, les annonces dangereuses, ce que le scanner "
-              "attend avant une alerte. Reprends les niveaux exacts.\n\n" + "\n\n".join(blocks))
+              "au plus), dans cet ordre : les niveaux de liquidité du jour qu'un sweep pourrait prendre, les annonces dangereuses, "
+              "ce que le scanner TJR attend avant une alerte (sweep, cassure de structure M15, FVG). Reprends les niveaux exacts.\n\n" + "\n\n".join(blocks))
     schema = {"type": "object", "additionalProperties": False, "required": ["assets"],
               "properties": {"assets": {"type": "array", "items": {
                   "type": "object", "additionalProperties": False, "required": ["id", "lines"],
@@ -179,9 +176,8 @@ def alert_request(alerts, cal):
         z, sw = a.get("zone") or {}, a.get("sweep") or {}
         blocks.append(
             f"[{a['id']}] {a['name']} | sens des règles : {'hausse' if a['dir'] == 'up' else 'baisse'} | " + (f"stratégie {a['strategy']}" if a.get("strategy") == "TJR" else f"score {a['score']}/5") + "\n"
-            f"- biais H4 : {a.get('bias', '')}\n"
             f"- liquidité prise : {sw.get('label', '?')} ({fr(sw.get('level'), d)})\n"
-            f"- zone H1 : {z.get('label', '?')} {fr(z.get('low'), d)} – {fr(z.get('high'), d)}\n"
+            f"- zone M15 : {z.get('label', '?')} {fr(z.get('low'), d)} – {fr(z.get('high'), d)}\n"
             f"- plan des règles : entrée {fr(a['entry'], d)}, stop {fr(a['sl'], d)}, objectif {fr(a['tp'], d)} "
             f"({a.get('tp_label', '')}), RR {a['rr']}\n- annonces fortes du jour : {' ; '.join(news) or 'aucune'}")
     ids = [a["id"] for a in alerts]

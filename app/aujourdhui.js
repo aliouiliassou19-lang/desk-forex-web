@@ -97,10 +97,11 @@
     if (!scan) return;
     scan.cards.filter((c) => !c.error).forEach((card) => {
       const [bcls, btxt] = C.biasOf(card.bias);
+      const biasPill = card.bias ? el("span", { class: "pill " + bcls }, btxt) : el("span", { class: "pill off" }, "TJR M15");
       const ai = txt && txt.briefing.day === C.dayKey(now) ? txt.briefing.assets[card.id] : null;
       box.append(el("article", { class: "card brief-card" },
         el("div", { class: "asset-head" }, el("div", {}, el("div", { class: "asset-name" }, card.name), el("div", { class: "brief-price mono" }, C.price(card.price, card.dec))),
-          el("span", { class: "pill " + bcls }, btxt)),
+          biasPill),
         ai ? el("ol", { class: "brief" }, ai.map((l) => el("li", {}, l)))
           : el("ol", { class: "brief" }, C.briefLines(card, cal ? cal.events : [], now).map((l) =>
             el("li", { class: l.k + (l.danger ? " danger" : "") }, l.text))),
