@@ -1,134 +1,146 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-11T22:32:33Z",
- "day": "2026-12-11",
+ "generatedAt": "2026-12-14T23:42:00Z",
+ "day": "2026-12-15",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2596,
-  "output": 878
+  "input": 2708,
+  "output": 1018
  },
- "costUsd": 0.0279,
+ "costUsd": 0.0312,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3729.08464,
+   "price": 3657.74436,
    "dec": 2,
-   "candleTime": "2026-12-11T22:00:00Z",
-   "trendDir": "mixed",
+   "candleTime": "2026-12-14T23:00:00Z",
+   "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 42.26,
-    "H1": 17.75
+    "H4": 22.72,
+    "H1": 11.86
    },
    "resistances": [
     {
-     "price": 3731.921741838266,
-     "label": "EMA20 D1"
+     "price": 3681.5326575323497,
+     "label": "EMA20 H1"
     },
     {
-     "price": 3735.1743645782753,
-     "label": "EMA20 H4"
+     "price": 3689.084,
+     "label": "Sommet D1 23/11"
     },
     {
-     "price": 3736.97956,
-     "label": "Creux H4 09/12"
+     "price": 3689.2565799999998,
+     "label": "Pivot P"
     }
    ],
    "supports": [
     {
-     "price": 3720.33084,
-     "label": "Creux H4 09/12"
+     "price": 3654.13173,
+     "label": "Plus bas 24 h"
     },
     {
-     "price": 3715.0969679794202,
-     "label": "EMA20 H1"
+     "price": 3642.58915,
+     "label": "Creux D1 11/12"
     },
     {
-     "price": 3701.0520866666666,
-     "label": "Pivot P"
+     "price": 3642.58915,
+     "label": "Creux H4 11/12"
     }
    ],
    "news": [
     {
-     "time": "2026-12-11T19:00:00Z",
+     "time": "2026-12-15T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Member Waller Speaks",
-     "impact": "medium"
+     "event": "Core PPI m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-15T13:30:00Z",
+     "currency": "USD",
+     "event": "PPI m/m",
+     "impact": "high"
     }
    ],
    "rules": {
-    "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 3 731,92 (EMA20 D1, à 28 pips) · support 3 720,33 (Creux H4 09/12, à 88 pips) · prix 3 729,08.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 3 681,53 (EMA20 H1, à 238 pips) · support 3 654,13 (Plus bas 24 h, à 36 pips) · prix 3 657,74.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PPI m/m · 14:30 USD PPI m/m (pas de nouvelle position 15 min avant et après)."
    },
    "ai": {
-    "tendance": "En H4 (bougies de 4 heures), l'or est en baisse ; en H1 (bougies d'1 heure), il hésite sans direction claire. Le prix est autour de 3729,08 $.",
-    "niveaux": "Résistance (plafond) proche : 3731,92 $, puis 3735,17 $. Support (plancher) proche : 3720,33 $, puis 3715,1 $. L'ATR (mouvement moyen d'une bougie) est d'environ 17,75 $ en H1 et 42,26 $ en H4.",
-    "annonces": "À 20:00 (heure du Bénin) : discours de Waller, membre de la Fed (banque centrale américaine), impact moyen sur l'USD. Ça peut faire bouger l'or.",
-    "scenarios": "Si le prix casse 3720,33 $, il pourrait aller vers 3715,1 $, voire 3701,05 $. S'il rebondit sur ce support et dépasse 3731,92 $, il pourrait remonter vers 3735,17 $ puis 3736,98 $.",
-    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste prudent autour de 20:00. Limite toujours ton risque. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
+    "tendance": "L'or (XAU/USD), autour de 3 657,74 $, est en baisse en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Attention : sur la journée, le prix évolue plutôt dans une zone sans direction claire (range).",
+    "niveaux": "Résistance (plafond) la plus proche : 3 681,53 $. Support (plancher) le plus proche : 3 654,13 $, puis 3 642,59 $. L'ATR (mouvement moyen d'une bougie) est d'environ 11,86 $ en H1 et 22,72 $ en H4.",
+    "annonces": "Deux annonces fortes pour le dollar à 14h30 (heure du Bénin) : le PPI et le Core PPI m/m, qui mesurent l'évolution des prix à la production aux États-Unis. Elles peuvent faire bouger l'or brusquement.",
+    "scenarios": "Si le prix casse 3 654,13 $, il pourrait descendre vers 3 642,59 $. S'il rebondit sur ce plancher, il pourrait remonter vers 3 681,53 $, voire vers 3 689 $ si ce plafond cède.",
+    "prudence": "Évite de trader de 14h15 à 14h45, autour des annonces fortes. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
    }
   },
   {
    "pair": "EUR/USD",
-   "price": 1.07847,
+   "price": 1.07431,
    "dec": 5,
-   "candleTime": "2026-12-11T22:00:00Z",
+   "candleTime": "2026-12-14T23:00:00Z",
    "trendDir": "down",
    "atr": {
     "unite": "pips",
-    "H4": 29,
-    "H1": 13
+    "H4": 18,
+    "H1": 8
    },
    "resistances": [
     {
-     "price": 1.07904,
-     "label": "Creux D1 04/12"
-    },
-    {
-     "price": 1.0793660078341496,
+     "price": 1.07540918414563,
      "label": "EMA20 H1"
-    },
-    {
-     "price": 1.0795666666666666,
-     "label": "Pivot P"
-    }
-   ],
-   "supports": [
-    {
-     "price": 1.07596,
-     "label": "Plus bas 24 h"
     },
     {
      "price": 1.0755,
      "label": "Creux H4 10/12"
     },
     {
-     "price": 1.0741933333333331,
+     "price": 1.0757966666666665,
+     "label": "Pivot P"
+    }
+   ],
+   "supports": [
+    {
+     "price": 1.07377,
+     "label": "Plus bas 24 h"
+    },
+    {
+     "price": 1.072243333333333,
      "label": "Pivot S1"
+    },
+    {
+     "price": 1.0702166666666664,
+     "label": "Pivot S2"
     }
    ],
    "news": [
     {
-     "time": "2026-12-11T19:00:00Z",
+     "time": "2026-12-15T13:30:00Z",
      "currency": "USD",
-     "event": "FOMC Member Waller Speaks",
-     "impact": "medium"
+     "event": "Core PPI m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-15T13:30:00Z",
+     "currency": "USD",
+     "event": "PPI m/m",
+     "impact": "high"
     }
    ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,07904 (Creux D1 04/12, à 6 pips) · support 1,07596 (Plus bas 24 h, à 25 pips) · prix 1,07847.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "levels": "Niveaux clés : résistance 1,07541 (EMA20 H1, à 11 pips) · support 1,07377 (Plus bas 24 h, à 5 pips) · prix 1,07431.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PPI m/m · 14:30 USD PPI m/m (pas de nouvelle position 15 min avant et après)."
    },
    "ai": {
-    "tendance": "La tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure) : le prix a plutôt tendance à descendre en ce moment, autour de 1,07847.",
-    "niveaux": "Résistance (plafond) la plus proche : 1,07904. Support (plancher) le plus proche : 1,07596. L'ATR (mouvement moyen d'une bougie) est d'environ 29 pips en H4 et 13 pips en H1.",
-    "annonces": "Une annonce pour l'USD : discours de Waller, membre de la Fed (banque centrale américaine), à 20:00 heure du Bénin. Impact moyen : le prix pourrait bouger un peu plus autour de cette heure.",
-    "scenarios": "Si le prix casse 1,07596 vers le bas, il pourrait aller vers 1,0755, puis 1,07419. S'il remonte et dépasse 1,07904, il pourrait aller tester 1,07937, puis 1,07957.",
-    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste attentif vers 20:00. Limite toujours ton risque. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
+    "tendance": "L'EUR/USD baisse en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure), et aussi en journalier. Prix actuel : 1,07431. Le RSI H4 à 28 indique une baisse déjà très forte (survente).",
+    "niveaux": "Résistance (plafond) la plus proche : 1,07541 (moyenne mobile EMA20 H1), puis 1,0755 et 1,0758. Support (plancher) le plus proche : 1,07377 (plus bas 24 h), puis 1,07224. L'ATR, mouvement moyen d'une bougie, est d'environ 18 pips en H4 et 8 pips en H1.",
+    "annonces": "Deux annonces à fort impact sur l'USD à 14:30 (heure du Bénin) : Core PPI m/m et PPI m/m (évolution des prix à la production aux États-Unis). Le prix peut bouger brusquement à ce moment-là.",
+    "scenarios": "Si le prix casse 1,07377, il pourrait descendre vers 1,07224, voire 1,07022. S'il rebondit sur 1,07377 (la survente aide parfois un rebond), il pourrait remonter vers 1,07541, puis 1,0758.",
+    "prudence": "Évite de trader de 14:15 à 14:45, autour des annonces PPI. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
    }
   }
  ]
