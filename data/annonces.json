@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T14:24:49Z",
+ "checkedAt": "2026-12-15T12:04:40Z",
  "currencies": [
   "USD",
   "EUR"
@@ -38,7 +38,7 @@
     "si_superieur": "Un chiffre au-dessus de -0,2 % a tendance à renforcer le dollar, car il fait craindre plus d'inflation. L'EUR/USD a alors souvent tendance à baisser, et l'or (XAU/USD) aussi."
    },
    "currency": "USD",
-   "forecast": "-0.2%",
+   "forecast": "-0.1%",
    "id": "bebf3798853b",
    "impact": "high",
    "previous": "0.3%",
@@ -49,7 +49,7 @@
   {
    "actual": "",
    "currency": "EUR",
-   "forecast": "48.0",
+   "forecast": "47.9",
    "id": "c11b4431a4d9",
    "impact": "medium",
    "previous": "47.9",
@@ -82,7 +82,7 @@
   {
    "actual": "",
    "currency": "EUR",
-   "forecast": "54.7",
+   "forecast": "54.6",
    "id": "c397840dba0f",
    "impact": "medium",
    "previous": "54.0",
@@ -184,7 +184,7 @@
   {
    "actual": "",
    "currency": "USD",
-   "forecast": "11.8",
+   "forecast": "12.3",
    "id": "2478e75b72c2",
    "impact": "medium",
    "previous": "6.3",
@@ -246,7 +246,7 @@
    "title": "Revised UoM Inflation Expectations"
   }
  ],
- "fetchedAt": "2026-12-14T14:24:49Z",
+ "fetchedAt": "2026-12-15T12:04:40Z",
  "impacts": [
   "high",
   "medium"
