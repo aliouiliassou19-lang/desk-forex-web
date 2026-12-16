@@ -1,6 +1,46 @@
 {
- "checkedAt": "2026-12-15T12:04:40Z",
+ "checkedAt": "2026-12-16T05:59:37Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "Le PPI mesure l'évolution sur un mois des prix payés aux producteurs américains (les usines, les entreprises), un signe avancé de l'inflation.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader entre 14h15 et 14h45 (heure du Bénin) : les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes : le marché peut réagir autrement.",
+    "si_inferieur": "Un chiffre en dessous de -0,2 % a tendance à affaiblir le dollar. L'EUR/USD a alors souvent tendance à monter, et l'or (XAU/USD) aussi.",
+    "si_superieur": "Un chiffre au-dessus de -0,2 % a tendance à renforcer le dollar, car il fait craindre plus d'inflation. L'EUR/USD a alors souvent tendance à baisser, et l'or (XAU/USD) aussi."
+   },
+   "currency": "USD",
+   "forecast": "-0.1%",
+   "id": "bebf3798853b",
+   "impact": "high",
+   "previous": "0.3%",
+   "sens": 1,
+   "time": "2026-12-15T13:30:00Z",
+   "title": "PPI m/m"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "Le Core PPI mesure l'évolution sur un mois des prix payés aux producteurs américains, sans l'énergie ni l'alimentation (prix qui bougent beaucoup). C'est un signal précoce de l'inflation, c'est-à-dire la hausse générale des prix.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger très vite et de façon imprévisible. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "En dessous de 0,2 %, le dollar a souvent tendance à faiblir. L'EUR/USD a alors tendance à monter, et l'or aussi, souvent.",
+    "si_superieur": "Au-dessus de 0,2 %, le dollar a souvent tendance à monter, car les taux pourraient rester élevés. L'EUR/USD a alors tendance à baisser, et l'or aussi, souvent."
+   },
+   "currency": "USD",
+   "forecast": "0.2%",
+   "id": "af949b395092",
+   "impact": "high",
+   "previous": "0.3%",
+   "sens": 1,
+   "time": "2026-12-15T13:30:00Z",
+   "title": "Core PPI m/m"
+  },
   {
    "actual": "",
    "currency": "USD",
