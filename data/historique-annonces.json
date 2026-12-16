@@ -1,6 +1,90 @@
 {
- "checkedAt": "2026-12-16T05:59:37Z",
+ "checkedAt": "2026-12-16T17:22:23Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "Les ventes au détail mesurent l'évolution, sur un mois, de ce que les Américains achètent dans les magasins et en ligne : c'est un indicateur de la santé de la consommation aux États-Unis.",
+    "model": "claude-opus-5-5",
+    "prudence": "Annonce à fort impact à 14h30 (heure du Bénin) : évite de trader de 14h15 à 14h45, car les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes : le marché peut réagir autrement.",
+    "si_inferieur": "Si le chiffre est sous 0.0 %, le dollar a souvent tendance à s'affaiblir. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) aussi, car un dollar plus faible le soutient souvent.",
+    "si_superieur": "Si le chiffre dépasse 0.0 %, le dollar (USD) a souvent tendance à se renforcer. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il devient plus cher pour les autres devises."
+   },
+   "currency": "USD",
+   "forecast": "0.0%",
+   "id": "edb82ec34a3a",
+   "impact": "high",
+   "previous": "0.2%",
+   "sens": 1,
+   "time": "2026-12-16T13:30:00Z",
+   "title": "Retail Sales m/m"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "Elle mesure l'évolution sur un mois des ventes dans les magasins aux États-Unis, sans les voitures (ventes « de base »), donc la force des achats des ménages.",
+    "model": "claude-opus-5-5",
+    "prudence": "Annonce à fort impact à 14h30 (heure du Bénin) : évite de trader de 14h15 à 14h45, les prix peuvent bouger très vite. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "En dessous de -0,1 %, le dollar a souvent tendance à baisser. L'EUR/USD a alors tendance à monter, et l'or (XAU/USD) aussi.",
+    "si_superieur": "Au-dessus de -0,1 %, le dollar (USD) a souvent tendance à monter. L'EUR/USD a alors tendance à baisser, et l'or (XAU/USD) aussi, car il est coté en dollars."
+   },
+   "currency": "USD",
+   "forecast": "-0.1%",
+   "id": "c96f51fde001",
+   "impact": "high",
+   "previous": "0.6%",
+   "sens": 1,
+   "time": "2026-12-16T13:30:00Z",
+   "title": "Core Retail Sales m/m"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "54.6",
+   "id": "c397840dba0f",
+   "impact": "medium",
+   "previous": "54.0",
+   "sens": 1,
+   "time": "2026-12-16T08:30:00Z",
+   "title": "German Flash Services PMI"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "54.8",
+   "id": "c92fdc8f661c",
+   "impact": "medium",
+   "previous": "55.0",
+   "sens": 1,
+   "time": "2026-12-16T08:30:00Z",
+   "title": "German Flash Manufacturing PMI"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "48.1",
+   "id": "da4a844fd23c",
+   "impact": "medium",
+   "previous": "46.6",
+   "sens": 1,
+   "time": "2026-12-16T08:15:00Z",
+   "title": "French Flash Services PMI"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "47.9",
+   "id": "c11b4431a4d9",
+   "impact": "medium",
+   "previous": "47.9",
+   "sens": 1,
+   "time": "2026-12-16T08:15:00Z",
+   "title": "French Flash Manufacturing PMI"
+  },
   {
    "actual": "",
    "comment": {
