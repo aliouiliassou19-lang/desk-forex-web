@@ -1,6 +1,57 @@
 {
- "checkedAt": "2026-12-17T06:12:02Z",
+ "checkedAt": "2026-12-17T13:21:48Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "C'est le communiqué de la Banque centrale européenne (BCE) qui explique sa politique sur les taux d'intérêt et sa vision de l'économie de la zone euro.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 14h00 à 14h30 (heure du Bénin), soit 15 min avant et après l'annonce de 14h15 : les prix bougent très vite. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Si la BCE paraît plus douce (baisse des taux envisagée), l'euro a souvent tendance à baisser, l'EUR/USD aussi, et l'or peut reculer un peu si le dollar se renforce.",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Si la BCE paraît ferme (taux élevés ou en hausse), l'euro a souvent tendance à monter, l'EUR/USD aussi, et l'or peut légèrement monter car le dollar faiblit."
+   },
+   "currency": "EUR",
+   "forecast": "",
+   "id": "5c21a85fcff2",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-17T13:15:00Z",
+   "title": "Monetary Policy Statement"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "C'est le taux d'intérêt principal de la Banque centrale européenne (BCE), le prix auquel elle prête de l'argent aux banques de la zone euro.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite d'ouvrir un trade de 15 min avant à 15 min après l'annonce (14h15, heure du Bénin) : les prix peuvent bouger très vite et le spread s'élargir. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un taux plus bas que prévu a tendance à affaiblir l'euro. L'EUR/USD baisse souvent, et l'or (XAU/USD) peut monter un peu, car garder de l'or devient moins pénalisant.",
+    "si_superieur": "Un taux plus haut que prévu a tendance à renforcer l'euro. L'EUR/USD monte souvent, et l'or (XAU/USD) peut baisser légèrement, car l'or ne rapporte pas d'intérêts."
+   },
+   "currency": "EUR",
+   "forecast": "2.90%",
+   "id": "73a8f0ae2202",
+   "impact": "high",
+   "previous": "2.65%",
+   "sens": 1,
+   "time": "2026-12-17T13:15:00Z",
+   "title": "Main Refinancing Rate"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "f2325f91ff4f",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-17T11:15:00Z",
+   "title": "EU Economic Summit"
+  },
   {
    "actual": "",
    "comment": {
