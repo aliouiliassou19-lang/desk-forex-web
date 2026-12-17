@@ -1,6 +1,37 @@
 {
- "checkedAt": "2026-12-17T13:21:48Z",
+ "checkedAt": "2026-12-17T19:46:55Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-13T05:59:29Z",
+    "by": "claude",
+    "mesure": "C'est la conférence de presse de la Banque centrale européenne (BCE), qui explique ses décisions sur les taux d'intérêt et sa vision de l'économie de la zone euro.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 14h30 à 15h00 (heure du Bénin) : les prix peuvent bouger très vite dans les deux sens pendant le discours. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Un ton « doux » (envie de baisser les taux, inquiétude sur l'économie) a tendance à affaiblir l'euro, donc à faire souvent baisser l'EUR/USD. L'or peut être soutenu si les taux attendus baissent, mais l'effet reste variable.",
+    "si_superieur": "Pas de chiffre ici : le marché réagit au ton. Un ton « ferme » (taux élevés plus longtemps) a tendance à renforcer l'euro, donc à faire souvent monter l'EUR/USD. L'or réagit peu, ou baisse légèrement si l'euro attire les capitaux."
+   },
+   "currency": "EUR",
+   "forecast": "",
+   "id": "eb27e82b9a42",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-17T13:45:00Z",
+   "title": "ECB Press Conference"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "12.3",
+   "id": "2478e75b72c2",
+   "impact": "medium",
+   "previous": "6.3",
+   "sens": 0,
+   "time": "2026-12-17T13:30:00Z",
+   "title": "Philly Fed Manufacturing Index"
+  },
   {
    "actual": "",
    "comment": {
