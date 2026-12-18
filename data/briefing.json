@@ -1,158 +1,152 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-17T11:58:56Z",
- "day": "2026-12-17",
+ "generatedAt": "2026-12-18T11:41:45Z",
+ "day": "2026-12-18",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2834,
-  "output": 1052
+  "input": 2785,
+  "output": 995
  },
- "costUsd": 0.0324,
+ "costUsd": 0.031,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3678.1518,
+   "price": 3650.36154,
    "dec": 2,
-   "candleTime": "2026-12-17T11:00:00Z",
-   "trendDir": "mixed",
+   "candleTime": "2026-12-18T11:00:00Z",
+   "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 26.35,
-    "H1": 13.24
+    "H4": 28.33,
+    "H1": 12.76
    },
    "resistances": [
     {
-     "price": 3680.8158949999997,
-     "label": "Fibo 50 %"
+     "price": 3654.13173,
+     "label": "Creux H4 14/12"
     },
     {
-     "price": 3682.2789272094496,
-     "label": "EMA20 H4"
+     "price": 3664.2548266666668,
+     "label": "Pivot S1"
     },
     {
-     "price": 3688.09117,
-     "label": "Plus haut 24 h"
+     "price": 3666.53439944,
+     "label": "Fibo 23.6 %"
     }
    ],
    "supports": [
     {
-     "price": 3670.8355323545443,
-     "label": "EMA20 H1"
+     "price": 3643.65094,
+     "label": "Plus bas 24 h"
     },
     {
-     "price": 3665.0218085799997,
-     "label": "Fibo 38.2 %"
+     "price": 3642.58915,
+     "label": "Creux H4 11/12"
     },
     {
-     "price": 3654.507713333333,
-     "label": "Pivot P"
+     "price": 3641.44995,
+     "label": "Creux D1 11/12"
     }
    ],
    "news": [
     {
-     "time": "2026-12-17T13:30:00Z",
+     "time": "2026-12-18T15:00:00Z",
      "currency": "USD",
-     "event": "Philly Fed Manufacturing Index",
+     "event": "Revised UoM Consumer Sentiment",
+     "impact": "medium"
+    },
+    {
+     "time": "2026-12-18T15:00:00Z",
+     "currency": "USD",
+     "event": "Revised UoM Inflation Expectations",
      "impact": "medium"
     }
    ],
    "rules": {
-    "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 3 680,82 (Fibo 50 %, à 27 pips) · support 3 670,84 (EMA20 H1, à 73 pips) · prix 3 678,15.",
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 3 654,13 (Creux H4 14/12, à 38 pips) · support 3 643,65 (Plus bas 24 h, à 67 pips) · prix 3 650,36.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "Pour l'or (XAU/USD, à 3678,15 $), la tendance est baissière en H4 (bougies de 4 heures) et neutre en H1 (bougies d'1 heure) : pas de direction claire à court terme. Le marché du jour ressemble plutôt à un « range » (prix qui oscille sans vraie direction).",
-    "niveaux": "Résistance proche (plafond) : 3680,82 $, puis 3682,28 $. Support proche (plancher) : 3670,84 $, puis 3665,02 $. L'ATR (mouvement moyen d'une bougie) est d'environ 26,35 $ en H4 et 13,24 $ en H1.",
-    "annonces": "Une annonce pour le dollar (USD) aujourd'hui : le Philly Fed Manufacturing Index (activité industrielle de la région de Philadelphie) à 14h30, heure du Bénin. Impact moyen : le prix de l'or pourrait bouger davantage autour de cette heure.",
-    "scenarios": "Si le prix casse 3680,82 $, il pourrait monter vers 3682,28 $, voire 3688,09 $. S'il casse 3670,84 $ vers le bas, il pourrait descendre vers 3665,02 $, puis 3654,51 $. S'il rebondit sur 3670,84 $, il pourrait rester dans sa zone actuelle.",
-    "prudence": "Évite de trader 15 min avant et après une annonce forte ; celle de 14h30 est d'impact moyen, mais reste prudent. Ne risque qu'une petite partie de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
+    "tendance": "Sur l'or (XAU/USD), la tendance est baissière en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Attention : sur la journée, le marché ressemble plutôt à un range, c'est-à-dire qu'il oscille sans vraie direction.",
+    "niveaux": "Prix actuel : 3650,36 $. Résistance (plafond) la plus proche : 3654,13 $. Support (plancher) le plus proche : 3643,65 $. L'ATR (mouvement moyen d'une bougie) est d'environ 28,33 $ en H4 et 12,76 $ en H1.",
+    "annonces": "Deux annonces USD d'impact moyen à 16:00 (heure du Bénin) : le sentiment des consommateurs de l'Université du Michigan (révisé) et les anticipations d'inflation des consommateurs (révisées). Le prix pourrait bouger plus vite à ce moment.",
+    "scenarios": "Si le prix casse 3643,65 $, il pourrait aller vers 3642,59 $ puis 3641,45 $. S'il rebondit sur ce support et dépasse 3654,13 $, il pourrait remonter vers 3664,25 $, voire 3666,53 $.",
+    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste prudent autour de 16:00. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes."
    }
   },
   {
    "pair": "EUR/USD",
-   "price": 1.07026,
+   "price": 1.0716,
    "dec": 5,
-   "candleTime": "2026-12-17T11:00:00Z",
+   "candleTime": "2026-12-18T11:00:00Z",
    "trendDir": "mixed",
    "atr": {
     "unite": "pips",
     "H4": 22,
-    "H1": 10
+    "H1": 11
    },
    "resistances": [
     {
-     "price": 1.07128,
-     "label": "Plus haut 24 h"
+     "price": 1.0721512243273297,
+     "label": "EMA20 H1"
     },
     {
-     "price": 1.0717778,
-     "label": "Fibo 23.6 %"
-    },
-    {
-     "price": 1.0721791667147693,
+     "price": 1.0721671609918184,
      "label": "EMA20 H4"
+    },
+    {
+     "price": 1.07235,
+     "label": "Creux H4 15/12"
     }
    ],
    "supports": [
+    {
+     "price": 1.07065,
+     "label": "Pivot P"
+    },
     {
      "price": 1.07,
      "label": "Chiffre rond"
     },
     {
-     "price": 1.0690494399129422,
-     "label": "EMA20 H1"
-    },
-    {
-     "price": 1.06622,
-     "label": "Creux H4 16/12"
+     "price": 1.06855,
+     "label": "Pivot S1"
     }
    ],
    "news": [
     {
-     "time": "2026-12-17T11:15:00Z",
+     "time": "2026-12-18T11:15:00Z",
      "currency": "EUR",
      "event": "EU Economic Summit",
      "impact": "medium"
     },
     {
-     "time": "2026-12-17T13:15:00Z",
-     "currency": "EUR",
-     "event": "Main Refinancing Rate",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-17T13:15:00Z",
-     "currency": "EUR",
-     "event": "Monetary Policy Statement",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-17T13:30:00Z",
+     "time": "2026-12-18T15:00:00Z",
      "currency": "USD",
-     "event": "Philly Fed Manufacturing Index",
+     "event": "Revised UoM Consumer Sentiment",
      "impact": "medium"
     },
     {
-     "time": "2026-12-17T13:45:00Z",
-     "currency": "EUR",
-     "event": "ECB Press Conference",
-     "impact": "high"
+     "time": "2026-12-18T15:00:00Z",
+     "currency": "USD",
+     "event": "Revised UoM Inflation Expectations",
+     "impact": "medium"
     }
    ],
    "rules": {
     "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 1,07128 (Plus haut 24 h, à 10 pips) · support 1,07000 (Chiffre rond, à 3 pips) · prix 1,07026.",
-    "news": "Annonces fortes aujourd'hui : 14:15 EUR Main Refinancing Rate · 14:15 EUR Monetary Policy Statement · 14:45 EUR ECB Press Conference (pas de nouvelle position 15 min avant et après)."
+    "levels": "Niveaux clés : résistance 1,07215 (EMA20 H1, à 6 pips) · support 1,07065 (Pivot P, à 10 pips) · prix 1,07160.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "En H4 (bougies de 4 heures), la tendance est baissière : le prix descend. En H1 (bougies d'1 heure), elle est neutre : pas de direction claire pour l'instant.",
-    "niveaux": "Résistance (plafond) la plus proche : 1,07128 (plus haut 24 h). Support (plancher) le plus proche : 1,07000 (chiffre rond). L'ATR, le mouvement moyen d'une bougie, est d'environ 22 pips en H4 et 10 pips en H1.",
-    "annonces": "Journée chargée pour l'EUR : sommet UE à 12h15 (moyen), taux et déclaration de la BCE à 14h15 (fort), indice Philly Fed USD à 14h30 (moyen), conférence de presse BCE à 14h45 (fort). Heures du Bénin.",
-    "scenarios": "Si le prix casse 1,07000, il pourrait aller vers 1,06905, puis 1,06622. S'il rebondit sur 1,07000 et dépasse 1,07128, il pourrait monter vers 1,07178, voire 1,07218.",
-    "prudence": "Avec la BCE, évite de trader de 14h00 à 15h00 environ (15 min avant et après chaque annonce forte). Limite toujours ton risque. Ce ne sont que des scénarios possibles, pas des certitudes."
+    "tendance": "En H4, la tendance est baissière : le prix descend plutôt depuis plusieurs heures. En H1, elle est neutre : pas de direction claire pour le moment. Le prix est autour de 1,0716.",
+    "niveaux": "Résistance (plafond) la plus proche : 1,07215, puis 1,07235. Support (plancher) le plus proche : 1,07065, puis 1,0700. L'ATR (mouvement moyen d'une bougie) est d'environ 22 pips en H4 et 11 pips en H1.",
+    "annonces": "12h15 (heure du Bénin) : sommet économique européen (EUR, impact moyen). 16h00 : sentiment des consommateurs et attentes d'inflation de l'Université du Michigan (USD, impact moyen).",
+    "scenarios": "Si le prix casse 1,07065 vers le bas, il pourrait aller vers 1,0700, voire 1,06855. S'il rebondit sur 1,07065, il pourrait remonter vers 1,07215 ; s'il dépasse 1,07235, la baisse pourrait perdre de sa force.",
+    "prudence": "Évite de trader 15 minutes avant et après une annonce forte, et sois prudent autour de 16h00. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des conseils."
    }
   }
  ]
