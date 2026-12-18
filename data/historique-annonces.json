@@ -1,6 +1,39 @@
 {
- "checkedAt": "2026-12-18T09:47:53Z",
+ "checkedAt": "2026-12-18T17:44:41Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "61b061623b02",
+   "impact": "medium",
+   "previous": "3.5%",
+   "sens": 1,
+   "time": "2026-12-18T15:00:00Z",
+   "title": "Revised UoM Inflation Expectations"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "55.8",
+   "id": "7c690fc56e4f",
+   "impact": "medium",
+   "previous": "55.7",
+   "sens": 1,
+   "time": "2026-12-18T15:00:00Z",
+   "title": "Revised UoM Consumer Sentiment"
+  },
+  {
+   "actual": "",
+   "currency": "EUR",
+   "forecast": "",
+   "id": "f79d35ac998e",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-18T11:15:00Z",
+   "title": "EU Economic Summit"
+  },
   {
    "actual": "",
    "comment": {
