@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-19T12:26:11Z",
+ "checkedAt": "2026-12-20T05:14:47Z",
  "currencies": [
   "USD",
   "EUR"
@@ -246,7 +246,7 @@
    "title": "Revised UoM Inflation Expectations"
   }
  ],
- "fetchedAt": "2026-12-19T12:26:11Z",
+ "fetchedAt": "2026-12-20T05:14:47Z",
  "impacts": [
   "high",
   "medium"
