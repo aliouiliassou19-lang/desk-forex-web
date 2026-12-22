@@ -1,120 +1,134 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-21T13:39:56Z",
- "day": "2026-12-21",
+ "generatedAt": "2026-12-22T13:03:24Z",
+ "day": "2026-12-22",
  "source": "claude",
  "model": "claude-opus-5-5",
  "usage": {
-  "input": 2474,
-  "output": 855
+  "input": 2600,
+  "output": 947
  },
- "costUsd": 0.027,
+ "costUsd": 0.0293,
  "errors": [],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3637.61723,
+   "price": 3573.85646,
    "dec": 2,
-   "candleTime": "2026-12-21T13:00:00Z",
+   "candleTime": "2026-12-22T13:00:00Z",
    "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 15.63,
-    "H1": 8.94
+    "H4": 18.48,
+    "H1": 11.87
    },
    "resistances": [
     {
-     "price": 3641.44995,
-     "label": "Creux D1 11/12"
+     "price": 3593.29599,
+     "label": "Pivot S1"
     },
     {
-     "price": 3645.47997284,
-     "label": "Fibo 23.6 %"
+     "price": 3600,
+     "label": "Chiffre rond"
     },
     {
-     "price": 3651.1099212747854,
+     "price": 3602.348207041209,
      "label": "EMA20 H1"
     }
    ],
    "supports": [
     {
-     "price": 3634.24916,
+     "price": 3570.46714,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 3628.53579,
-     "label": "Creux H4 18/12"
+     "price": 3566.56592,
+     "label": "Pivot S2"
     },
     {
-     "price": 3613.8918,
-     "label": "Creux D1 16/12"
+     "price": 3500,
+     "label": "Chiffre rond"
     }
    ],
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-22T15:00:00Z",
+     "currency": "USD",
+     "event": "CB Consumer Confidence",
+     "impact": "medium"
+    }
+   ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 641,45 (Creux D1 11/12, à 38 pips) · support 3 634,25 (Plus bas 24 h, à 34 pips) · prix 3 637,62.",
+    "levels": "Niveaux clés : résistance 3 593,30 (Pivot S1, à 194 pips) · support 3 570,47 (Plus bas 24 h, à 34 pips) · prix 3 573,86.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "L'or (XAU/USD), à 3637,62 $, est en baisse en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Attention : sur la journée, le prix tourne plutôt en rond (range, sans vraie direction).",
-    "niveaux": "Résistance (plafond) la plus proche : 3641,45 $, puis 3645,48 $. Support (plancher) le plus proche : 3634,25 $, puis 3628,54 $. L'ATR (mouvement moyen) est d'environ 15,63 $ par bougie H4 et 8,94 $ par bougie H1.",
-    "annonces": "Aucune annonce économique prévue aujourd'hui pour l'or (XAU/USD), heure du Bénin.",
-    "scenarios": "Si le prix casse 3634,25 $, il pourrait descendre vers 3628,54 $, voire 3613,89 $. S'il rebondit sur 3634,25 $ et passe 3641,45 $, il pourrait remonter vers 3645,48 $, puis 3651,11 $.",
-    "prudence": "Ce ne sont que des scénarios, pas des certitudes. Les jours d'annonce forte, évite de trader 15 min avant et après. Limite toujours ton risque à une petite part de ton capital : l'or bouge vite."
+    "tendance": "L'or (XAU/USD), à 3 573,86 $, est en baisse en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Le RSI H4 est à 23 : le prix a beaucoup baissé, un rebond reste possible.",
+    "niveaux": "Résistance (plafond) la plus proche : 3 593,30 $, puis 3 600 $. Support (plancher) le plus proche : 3 570,47 $, puis 3 566,57 $. L'ATR (mouvement moyen) est d'environ 18,48 $ par bougie H4 et 11,87 $ par bougie H1.",
+    "annonces": "Aujourd'hui à 16h00 (heure du Bénin) : confiance des consommateurs américains (CB Consumer Confidence), impact moyen sur le dollar. Le prix de l'or peut bouger à ce moment-là.",
+    "scenarios": "Si le prix casse 3 570,47 $ puis 3 566,57 $, il pourrait descendre plus loin, vers 3 500 $ à terme. S'il rebondit sur 3 570,47 $, il pourrait remonter vers 3 593,30 $, voire 3 600 $.",
+    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste attentif vers 16h00. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
    }
   },
   {
    "pair": "EUR/USD",
-   "price": 1.06993,
+   "price": 1.06905,
    "dec": 5,
-   "candleTime": "2026-12-21T13:00:00Z",
+   "candleTime": "2026-12-22T13:00:00Z",
    "trendDir": "flat",
    "atr": {
     "unite": "pips",
-    "H4": 19,
-    "H1": 12
+    "H4": 20,
+    "H1": 11
    },
    "resistances": [
     {
-     "price": 1.07,
-     "label": "Chiffre rond"
+     "price": 1.0692466666666667,
+     "label": "Pivot P"
     },
     {
-     "price": 1.0711,
-     "label": "Plus haut 24 h"
-    },
-    {
-     "price": 1.07128884,
-     "label": "Fibo 23.6 %"
-    }
-   ],
-   "supports": [
-    {
-     "price": 1.06987,
-     "label": "Pivot R1"
+     "price": 1.0695388611144954,
+     "label": "EMA20 H1"
     },
     {
      "price": 1.0697,
      "label": "Sommet H4 20/12"
-    },
-    {
-     "price": 1.0688394652684803,
-     "label": "EMA20 H1"
     }
    ],
-   "news": [],
+   "supports": [
+    {
+     "price": 1.06769,
+     "label": "Sommet H4 19/12"
+    },
+    {
+     "price": 1.06741,
+     "label": "Plus bas 24 h"
+    },
+    {
+     "price": 1.0666733333333334,
+     "label": "Pivot S1"
+    }
+   ],
+   "news": [
+    {
+     "time": "2026-12-22T15:00:00Z",
+     "currency": "USD",
+     "event": "CB Consumer Confidence",
+     "impact": "medium"
+    }
+   ],
    "rules": {
     "trend": "Tendance : neutre en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,07000 (Chiffre rond, à 1 pips) · support 1,06987 (Pivot R1, à 1 pips) · prix 1,06993.",
+    "levels": "Niveaux clés : résistance 1,06925 (Pivot P, à 2 pips) · support 1,06769 (Sommet H4 19/12, à 14 pips) · prix 1,06905.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": {
-    "tendance": "En H4 et en H1, la tendance est neutre : le prix hésite sans direction claire. En journalier (D1), elle reste plutôt baissière.",
-    "niveaux": "Résistance proche : 1,07 (chiffre rond), puis 1,0711. Support proche : 1,06987, puis 1,0697. L'ATR (mouvement moyen d'une bougie) est de 19 pips en H4 et 12 pips en H1 : des mouvements plutôt calmes.",
-    "annonces": "Aucune annonce économique importante n'est prévue aujourd'hui pour l'EUR/USD.",
-    "scenarios": "Si le prix casse 1,07, il pourrait aller vers 1,0711, voire 1,07129. S'il passe sous 1,0697, il pourrait descendre vers 1,06884. Le prix est collé à ces niveaux, donc il pourrait aussi rester coincé entre eux.",
-    "prudence": "Ce ne sont que des scénarios, pas des certitudes. Évite de trader 15 min avant et après une annonce forte, et limite toujours ton risque à une petite part de ton capital. Le marché reste imprévisible."
+    "tendance": "En H4 et en H1, la tendance est neutre : le prix hésite sans direction claire. En journalier (D1), le fond reste plutôt baissier.",
+    "niveaux": "Résistance la plus proche : 1,06925 (point pivot), puis 1,06954. Support le plus proche : 1,06769, puis 1,06741. L'ATR (mouvement moyen d'une bougie) est d'environ 20 pips en H4 et 11 pips en H1.",
+    "annonces": "Une annonce aujourd'hui pour l'USD : la confiance des consommateurs américains (CB Consumer Confidence) à 16h00, heure du Bénin, impact moyen. Le prix pourrait bouger davantage autour de cette heure.",
+    "scenarios": "Si le prix casse 1,06925, il pourrait monter vers 1,06954 puis 1,0697. S'il échoue sous 1,06925 et redescend, il pourrait aller vers 1,06769, voire 1,06741 si ce support cède.",
+    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste prudent à 16h00. Limite toujours ton risque sur chaque trade. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
    }
   }
  ]
