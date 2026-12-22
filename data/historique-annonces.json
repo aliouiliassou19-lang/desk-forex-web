@@ -1,6 +1,17 @@
 {
- "checkedAt": "2026-12-22T02:42:59Z",
+ "checkedAt": "2026-12-22T19:26:43Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "101.6",
+   "id": "e4c41dd72c14",
+   "impact": "medium",
+   "previous": "103.3",
+   "sens": 1,
+   "time": "2026-12-22T15:00:00Z",
+   "title": "CB Consumer Confidence"
+  },
   {
    "actual": "",
    "currency": "USD",
