@@ -1,6 +1,57 @@
 {
- "checkedAt": "2026-12-23T10:20:23Z",
+ "checkedAt": "2026-12-23T19:05:57Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-20T12:32:21Z",
+    "by": "claude",
+    "mesure": "Le PIB final mesure la croissance de toute l'économie américaine sur un trimestre, comparée au trimestre précédent (q/q = trimestre sur trimestre).",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger très vite. C'est un chiffre « final », souvent proche des estimations, donc la réaction peut être faible. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Une croissance plus faible que prévu a tendance à affaiblir le dollar. L'EUR/USD monte alors souvent, et l'or (XAU/USD) a tendance à progresser.",
+    "si_superieur": "Une croissance plus forte que prévu a tendance à renforcer le dollar. L'EUR/USD baisse alors souvent, et l'or (XAU/USD) a tendance à reculer aussi."
+   },
+   "currency": "USD",
+   "forecast": "4.3%",
+   "id": "80ddae393686",
+   "impact": "high",
+   "previous": "4.3%",
+   "sens": 1,
+   "time": "2026-12-23T13:30:00Z",
+   "title": "Final GDP q/q"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "1.9%",
+   "id": "b845f4fc2a00",
+   "impact": "medium",
+   "previous": "1.9%",
+   "sens": 1,
+   "time": "2026-12-23T13:30:00Z",
+   "title": "Final GDP Price Index q/q"
+  },
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-20T12:32:21Z",
+    "by": "claude",
+    "mesure": "Il mesure l'évolution sur un mois des prix payés par les consommateurs américains, sans l'alimentation ni l'énergie (trop instables). C'est l'indicateur d'inflation préféré de la Fed, la banque centrale des États-Unis.",
+    "model": "claude-opus-5-5",
+    "prudence": "Évite de trader de 14h15 à 14h45 (heure du Bénin) : les prix peuvent bouger très vite et de façon imprévisible. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "En dessous de 0,2 %, le dollar a souvent tendance à baisser, car la Fed pourrait baisser ses taux plus tôt. L'EUR/USD a alors tendance à monter et l'or (XAU/USD) aussi, souvent.",
+    "si_superieur": "Au-dessus de 0,2 %, le dollar a souvent tendance à monter, car la Fed pourrait garder ses taux élevés. L'EUR/USD a alors tendance à baisser et l'or (XAU/USD) aussi, souvent."
+   },
+   "currency": "USD",
+   "forecast": "0.2%",
+   "id": "fb6a562079a3",
+   "impact": "high",
+   "previous": "0.3%",
+   "sens": 1,
+   "time": "2026-12-23T13:30:00Z",
+   "title": "Core PCE Price Index m/m"
+  },
   {
    "actual": "",
    "currency": "USD",
