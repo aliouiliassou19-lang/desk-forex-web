@@ -1,135 +1,150 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-22T13:03:24Z",
- "day": "2026-12-22",
- "source": "claude",
- "model": "claude-opus-5-5",
+ "generatedAt": "2026-12-23T12:47:14Z",
+ "day": "2026-12-23",
+ "source": "regles",
+ "model": null,
  "usage": {
-  "input": 2600,
-  "output": 947
+  "input": 0,
+  "output": 0
  },
- "costUsd": 0.0293,
- "errors": [],
+ "costUsd": 0,
+ "errors": [
+  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiJgXXJ8g9kDRtdgALzJD\"}), briefing automatique gardé",
+  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiJgXXvqEU46jhVFxKtng\"}), briefing automatique gardé"
+ ],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3573.85646,
+   "price": 3600.28606,
    "dec": 2,
-   "candleTime": "2026-12-22T13:00:00Z",
+   "candleTime": "2026-12-23T12:00:00Z",
    "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 18.48,
-    "H1": 11.87
+    "H4": 19.33,
+    "H1": 11.2
    },
    "resistances": [
     {
-     "price": 3593.29599,
-     "label": "Pivot S1"
+     "price": 3601.697053072559,
+     "label": "EMA20 H1"
     },
+    {
+     "price": 3613.8918,
+     "label": "Creux D1 16/12"
+    },
+    {
+     "price": 3613.8918,
+     "label": "Creux H4 16/12"
+    }
+   ],
+   "supports": [
     {
      "price": 3600,
      "label": "Chiffre rond"
     },
     {
-     "price": 3602.348207041209,
-     "label": "EMA20 H1"
-    }
-   ],
-   "supports": [
-    {
-     "price": 3570.46714,
-     "label": "Plus bas 24 h"
+     "price": 3597.9600633333334,
+     "label": "Pivot P"
     },
     {
-     "price": 3566.56592,
-     "label": "Pivot S2"
-    },
-    {
-     "price": 3500,
-     "label": "Chiffre rond"
+     "price": 3567.60532,
+     "label": "Creux H4 22/12"
     }
    ],
    "news": [
     {
-     "time": "2026-12-22T15:00:00Z",
+     "time": "2026-12-23T13:30:00Z",
      "currency": "USD",
-     "event": "CB Consumer Confidence",
+     "event": "Core PCE Price Index m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-23T13:30:00Z",
+     "currency": "USD",
+     "event": "Final GDP Price Index q/q",
      "impact": "medium"
+    },
+    {
+     "time": "2026-12-23T13:30:00Z",
+     "currency": "USD",
+     "event": "Final GDP q/q",
+     "impact": "high"
     }
    ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 593,30 (Pivot S1, à 194 pips) · support 3 570,47 (Plus bas 24 h, à 34 pips) · prix 3 573,86.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "levels": "Niveaux clés : résistance 3 601,70 (EMA20 H1, à 14 pips) · support 3 600,00 (Chiffre rond, à 3 pips) · prix 3 600,29.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PCE Price Index m/m · 14:30 USD Final GDP q/q (pas de nouvelle position 15 min avant et après)."
    },
-   "ai": {
-    "tendance": "L'or (XAU/USD), à 3 573,86 $, est en baisse en H4 (bougies de 4 heures) comme en H1 (bougies d'1 heure). Le RSI H4 est à 23 : le prix a beaucoup baissé, un rebond reste possible.",
-    "niveaux": "Résistance (plafond) la plus proche : 3 593,30 $, puis 3 600 $. Support (plancher) le plus proche : 3 570,47 $, puis 3 566,57 $. L'ATR (mouvement moyen) est d'environ 18,48 $ par bougie H4 et 11,87 $ par bougie H1.",
-    "annonces": "Aujourd'hui à 16h00 (heure du Bénin) : confiance des consommateurs américains (CB Consumer Confidence), impact moyen sur le dollar. Le prix de l'or peut bouger à ce moment-là.",
-    "scenarios": "Si le prix casse 3 570,47 $ puis 3 566,57 $, il pourrait descendre plus loin, vers 3 500 $ à terme. S'il rebondit sur 3 570,47 $, il pourrait remonter vers 3 593,30 $, voire 3 600 $.",
-    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste attentif vers 16h00. Limite toujours ton risque à une petite part de ton capital. Ce ne sont que des scénarios éducatifs, pas des certitudes ni des conseils."
-   }
+   "ai": null
   },
   {
    "pair": "EUR/USD",
-   "price": 1.06905,
+   "price": 1.06779,
    "dec": 5,
-   "candleTime": "2026-12-22T13:00:00Z",
-   "trendDir": "flat",
+   "candleTime": "2026-12-23T12:00:00Z",
+   "trendDir": "down",
    "atr": {
     "unite": "pips",
-    "H4": 20,
+    "H4": 21,
     "H1": 11
    },
    "resistances": [
     {
-     "price": 1.0692466666666667,
-     "label": "Pivot P"
+     "price": 1.0680099999999997,
+     "label": "Pivot S1"
     },
     {
-     "price": 1.0695388611144954,
+     "price": 1.0688016327361864,
      "label": "EMA20 H1"
     },
     {
-     "price": 1.0697,
-     "label": "Sommet H4 20/12"
+     "price": 1.0689954571420044,
+     "label": "EMA20 H4"
     }
    ],
    "supports": [
     {
-     "price": 1.06769,
-     "label": "Sommet H4 19/12"
+     "price": 1.06741,
+     "label": "Creux H4 22/12"
     },
     {
-     "price": 1.06741,
+     "price": 1.06716,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 1.0666733333333334,
-     "label": "Pivot S1"
+     "price": 1.0664,
+     "label": "Creux H4 19/12"
     }
    ],
    "news": [
     {
-     "time": "2026-12-22T15:00:00Z",
+     "time": "2026-12-23T13:30:00Z",
      "currency": "USD",
-     "event": "CB Consumer Confidence",
+     "event": "Core PCE Price Index m/m",
+     "impact": "high"
+    },
+    {
+     "time": "2026-12-23T13:30:00Z",
+     "currency": "USD",
+     "event": "Final GDP Price Index q/q",
      "impact": "medium"
+    },
+    {
+     "time": "2026-12-23T13:30:00Z",
+     "currency": "USD",
+     "event": "Final GDP q/q",
+     "impact": "high"
     }
    ],
    "rules": {
-    "trend": "Tendance : neutre en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,06925 (Pivot P, à 2 pips) · support 1,06769 (Sommet H4 19/12, à 14 pips) · prix 1,06905.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 1,06801 (Pivot S1, à 2 pips) · support 1,06741 (Creux H4 22/12, à 4 pips) · prix 1,06779.",
+    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PCE Price Index m/m · 14:30 USD Final GDP q/q (pas de nouvelle position 15 min avant et après)."
    },
-   "ai": {
-    "tendance": "En H4 et en H1, la tendance est neutre : le prix hésite sans direction claire. En journalier (D1), le fond reste plutôt baissier.",
-    "niveaux": "Résistance la plus proche : 1,06925 (point pivot), puis 1,06954. Support le plus proche : 1,06769, puis 1,06741. L'ATR (mouvement moyen d'une bougie) est d'environ 20 pips en H4 et 11 pips en H1.",
-    "annonces": "Une annonce aujourd'hui pour l'USD : la confiance des consommateurs américains (CB Consumer Confidence) à 16h00, heure du Bénin, impact moyen. Le prix pourrait bouger davantage autour de cette heure.",
-    "scenarios": "Si le prix casse 1,06925, il pourrait monter vers 1,06954 puis 1,0697. S'il échoue sous 1,06925 et redescend, il pourrait aller vers 1,06769, voire 1,06741 si ce support cède.",
-    "prudence": "Évite de trader 15 min avant et après une annonce forte, et reste prudent à 16h00. Limite toujours ton risque sur chaque trade. Ce ne sont que des scénarios possibles, pas des certitudes ni des conseils."
-   }
+   "ai": null
   }
  ]
 }
