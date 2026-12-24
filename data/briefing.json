@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-23T12:47:14Z",
- "day": "2026-12-23",
+ "generatedAt": "2026-12-24T12:52:45Z",
+ "day": "2026-12-24",
  "source": "regles",
  "model": null,
  "usage": {
@@ -10,139 +10,101 @@
  },
  "costUsd": 0,
  "errors": [
-  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiJgXXJ8g9kDRtdgALzJD\"}), briefing automatique gardé",
-  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiJgXXvqEU46jhVFxKtng\"}), briefing automatique gardé"
+  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiLakssJuxC3nEATdannW\"}), briefing automatique gardé",
+  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiLaku1mMyanFvN4CWfej\"}), briefing automatique gardé"
  ],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3600.28606,
+   "price": 3636.97229,
    "dec": 2,
-   "candleTime": "2026-12-23T12:00:00Z",
-   "trendDir": "down",
+   "candleTime": "2026-12-24T12:00:00Z",
+   "trendDir": "flat",
    "atr": {
     "unite": "$",
-    "H4": 19.33,
-    "H1": 11.2
+    "H4": 22.11,
+    "H1": 11.24
    },
    "resistances": [
     {
-     "price": 3601.697053072559,
-     "label": "EMA20 H1"
+     "price": 3641.2855233333325,
+     "label": "Pivot R2"
     },
     {
-     "price": 3613.8918,
-     "label": "Creux D1 16/12"
+     "price": 3663.22078,
+     "label": "Plus haut 24 h"
     },
     {
-     "price": 3613.8918,
-     "label": "Creux H4 16/12"
+     "price": 3677.96118016,
+     "label": "Fibo 38.2 %"
     }
    ],
    "supports": [
     {
-     "price": 3600,
-     "label": "Chiffre rond"
+     "price": 3636.22154968,
+     "label": "Fibo 23.6 %"
     },
     {
-     "price": 3597.9600633333334,
-     "label": "Pivot P"
+     "price": 3633.9407446971236,
+     "label": "EMA20 H1"
     },
     {
-     "price": 3567.60532,
-     "label": "Creux H4 22/12"
+     "price": 3628.53579,
+     "label": "Creux H4 18/12"
     }
    ],
-   "news": [
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Core PCE Price Index m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Final GDP Price Index q/q",
-     "impact": "medium"
-    },
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Final GDP q/q",
-     "impact": "high"
-    }
-   ],
+   "news": [],
    "rules": {
-    "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 601,70 (EMA20 H1, à 14 pips) · support 3 600,00 (Chiffre rond, à 3 pips) · prix 3 600,29.",
-    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PCE Price Index m/m · 14:30 USD Final GDP q/q (pas de nouvelle position 15 min avant et après)."
+    "trend": "Tendance : neutre en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 3 641,29 (Pivot R2, à 43 pips) · support 3 636,22 (Fibo 23.6 %, à 8 pips) · prix 3 636,97.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": null
   },
   {
    "pair": "EUR/USD",
-   "price": 1.06779,
+   "price": 1.06928,
    "dec": 5,
-   "candleTime": "2026-12-23T12:00:00Z",
-   "trendDir": "down",
+   "candleTime": "2026-12-24T12:00:00Z",
+   "trendDir": "flat",
    "atr": {
     "unite": "pips",
-    "H4": 21,
-    "H1": 11
+    "H4": 20,
+    "H1": 10
    },
    "resistances": [
     {
-     "price": 1.0680099999999997,
-     "label": "Pivot S1"
+     "price": 1.07,
+     "label": "Chiffre rond"
     },
     {
-     "price": 1.0688016327361864,
-     "label": "EMA20 H1"
+     "price": 1.07071,
+     "label": "Sommet H4 23/12"
     },
     {
-     "price": 1.0689954571420044,
-     "label": "EMA20 H4"
+     "price": 1.07071,
+     "label": "Plus haut 24 h"
     }
    ],
    "supports": [
     {
-     "price": 1.06741,
-     "label": "Creux H4 22/12"
+     "price": 1.0691566666666665,
+     "label": "Pivot P"
     },
     {
-     "price": 1.06716,
-     "label": "Plus bas 24 h"
+     "price": 1.068756893802452,
+     "label": "EMA20 H4"
     },
     {
-     "price": 1.0664,
-     "label": "Creux H4 19/12"
+     "price": 1.0684017769473786,
+     "label": "EMA20 H1"
     }
    ],
-   "news": [
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Core PCE Price Index m/m",
-     "impact": "high"
-    },
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Final GDP Price Index q/q",
-     "impact": "medium"
-    },
-    {
-     "time": "2026-12-23T13:30:00Z",
-     "currency": "USD",
-     "event": "Final GDP q/q",
-     "impact": "high"
-    }
-   ],
+   "news": [],
    "rules": {
-    "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,06801 (Pivot S1, à 2 pips) · support 1,06741 (Creux H4 22/12, à 4 pips) · prix 1,06779.",
-    "news": "Annonces fortes aujourd'hui : 14:30 USD Core PCE Price Index m/m · 14:30 USD Final GDP q/q (pas de nouvelle position 15 min avant et après)."
+    "trend": "Tendance : neutre en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 1,07000 (Chiffre rond, à 7 pips) · support 1,06916 (Pivot P, à 1 pips) · prix 1,06928.",
+    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": null
   }
