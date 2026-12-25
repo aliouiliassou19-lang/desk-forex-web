@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-24T12:52:45Z",
- "day": "2026-12-24",
+ "generatedAt": "2026-12-25T12:44:18Z",
+ "day": "2026-12-25",
  "source": "regles",
  "model": null,
  "usage": {
@@ -10,100 +10,100 @@
  },
  "costUsd": 0,
  "errors": [
-  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiLakssJuxC3nEATdannW\"}), briefing automatique gardé",
-  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiLaku1mMyanFvN4CWfej\"}), briefing automatique gardé"
+  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiNTvSp8qvvSRoKroerLs\"}), briefing automatique gardé",
+  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiNTvTtsuux1vnDzj6KxJ\"}), briefing automatique gardé"
  ],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3636.97229,
+   "price": 3639.37028,
    "dec": 2,
-   "candleTime": "2026-12-24T12:00:00Z",
+   "candleTime": "2026-12-25T12:00:00Z",
    "trendDir": "flat",
    "atr": {
     "unite": "$",
-    "H4": 22.11,
-    "H1": 11.24
+    "H4": 16.11,
+    "H1": 4.08
    },
    "resistances": [
     {
-     "price": 3641.2855233333325,
-     "label": "Pivot R2"
-    },
-    {
-     "price": 3663.22078,
+     "price": 3649.07618,
      "label": "Plus haut 24 h"
     },
     {
-     "price": 3677.96118016,
-     "label": "Fibo 38.2 %"
+     "price": 3663.22078,
+     "label": "Sommet H4 24/12"
+    },
+    {
+     "price": 3665.031356666667,
+     "label": "Pivot R1"
     }
    ],
    "supports": [
     {
-     "price": 3636.22154968,
-     "label": "Fibo 23.6 %"
-    },
-    {
-     "price": 3633.9407446971236,
+     "price": 3638.524341352338,
      "label": "EMA20 H1"
     },
     {
-     "price": 3628.53579,
-     "label": "Creux H4 18/12"
+     "price": 3635.34547852,
+     "label": "Fibo 23.6 %"
+    },
+    {
+     "price": 3635.0505733333334,
+     "label": "Pivot P"
     }
    ],
    "news": [],
    "rules": {
     "trend": "Tendance : neutre en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 641,29 (Pivot R2, à 43 pips) · support 3 636,22 (Fibo 23.6 %, à 8 pips) · prix 3 636,97.",
+    "levels": "Niveaux clés : résistance 3 649,08 (Plus haut 24 h, à 97 pips) · support 3 638,52 (EMA20 H1, à 8 pips) · prix 3 639,37.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": null
   },
   {
    "pair": "EUR/USD",
-   "price": 1.06928,
+   "price": 1.07085,
    "dec": 5,
-   "candleTime": "2026-12-24T12:00:00Z",
-   "trendDir": "flat",
+   "candleTime": "2026-12-25T12:00:00Z",
+   "trendDir": "mixed",
    "atr": {
     "unite": "pips",
-    "H4": 20,
-    "H1": 10
+    "H4": 19,
+    "H1": 11
    },
    "resistances": [
     {
-     "price": 1.07,
-     "label": "Chiffre rond"
+     "price": 1.07128884,
+     "label": "Fibo 23.6 %"
     },
     {
-     "price": 1.07071,
-     "label": "Sommet H4 23/12"
+     "price": 1.07178,
+     "label": "Sommet H4 24/12"
     },
     {
-     "price": 1.07071,
+     "price": 1.07178,
      "label": "Plus haut 24 h"
     }
    ],
    "supports": [
     {
-     "price": 1.0691566666666665,
-     "label": "Pivot P"
+     "price": 1.07071,
+     "label": "Sommet H4 23/12"
     },
     {
-     "price": 1.068756893802452,
-     "label": "EMA20 H4"
-    },
-    {
-     "price": 1.0684017769473786,
+     "price": 1.0703125119414545,
      "label": "EMA20 H1"
+    },
+    {
+     "price": 1.07,
+     "label": "Chiffre rond"
     }
    ],
    "news": [],
    "rules": {
-    "trend": "Tendance : neutre en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 1,07000 (Chiffre rond, à 7 pips) · support 1,06916 (Pivot P, à 1 pips) · prix 1,06928.",
+    "trend": "Tendance : mixte (H4 neutre, H1 haussière) : prudence, pas de direction claire.",
+    "levels": "Niveaux clés : résistance 1,07129 (Fibo 23.6 %, à 4 pips) · support 1,07071 (Sommet H4 23/12, à 1 pips) · prix 1,07085.",
     "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
    },
    "ai": null
