@@ -1,6 +1,17 @@
 {
- "checkedAt": "2026-12-28T11:46:50Z",
+ "checkedAt": "2026-12-28T22:38:08Z",
  "events": [
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "28b008cca1dc",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-28T14:30:00Z",
+   "title": "President Trump Speaks"
+  },
   {
    "actual": "",
    "comment": {
