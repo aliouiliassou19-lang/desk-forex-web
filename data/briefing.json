@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-29T14:05:02Z",
- "day": "2026-12-29",
+ "generatedAt": "2026-12-30T13:16:41Z",
+ "day": "2026-12-30",
  "source": "regles",
  "model": null,
  "usage": {
@@ -10,101 +10,115 @@
  },
  "costUsd": 0,
  "errors": [
-  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiW9K8muL3qPWPNdzbiKz\"}), briefing automatique gardé",
-  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiW9KABEA2w32Vn7jDAEb\"}), briefing automatique gardé"
+  "XAU/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiXySCxTZj5KFN1mUGx4K\"}), briefing automatique gardé",
+  "EUR/USD : briefing IA non obtenu (AuthenticationError : 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiXySEdQUiFUuBdAeNm53\"}), briefing automatique gardé"
  ],
  "pairs": [
   {
    "pair": "XAU/USD",
-   "price": 3590.24101,
+   "price": 3525.80909,
    "dec": 2,
-   "candleTime": "2026-12-29T14:00:00Z",
+   "candleTime": "2026-12-30T13:00:00Z",
    "trendDir": "down",
    "atr": {
     "unite": "$",
-    "H4": 16.63,
-    "H1": 10.92
+    "H4": 20.08,
+    "H1": 10.41
    },
    "resistances": [
     {
-     "price": 3600,
-     "label": "Chiffre rond"
-    },
-    {
-     "price": 3600.444134778356,
+     "price": 3550.9649906087498,
      "label": "EMA20 H1"
     },
     {
-     "price": 3605.4051966666666,
+     "price": 3567.60532,
+     "label": "Creux D1 22/12"
+    },
+    {
+     "price": 3567.716076666667,
      "label": "Pivot P"
     }
    ],
    "supports": [
     {
-     "price": 3583.20195,
+     "price": 3524.72595,
      "label": "Plus bas 24 h"
     },
     {
-     "price": 3582.43175,
-     "label": "Creux H4 28/12"
+     "price": 3512.1124633333343,
+     "label": "Pivot S1"
     },
     {
-     "price": 3567.901413333333,
-     "label": "Pivot S1"
+     "price": 3500,
+     "label": "Chiffre rond"
     }
    ],
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-30T19:00:00Z",
+     "currency": "USD",
+     "event": "FOMC Meeting Minutes",
+     "impact": "high"
+    }
+   ],
    "rules": {
     "trend": "Tendance : baissière en H4 et en H1.",
-    "levels": "Niveaux clés : résistance 3 600,00 (Chiffre rond, à 98 pips) · support 3 583,20 (Plus bas 24 h, à 70 pips) · prix 3 590,24.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "levels": "Niveaux clés : résistance 3 550,96 (EMA20 H1, à 252 pips) · support 3 524,73 (Plus bas 24 h, à 11 pips) · prix 3 525,81.",
+    "news": "Annonces fortes aujourd'hui : 20:00 USD FOMC Meeting Minutes (pas de nouvelle position 15 min avant et après)."
    },
    "ai": null
   },
   {
    "pair": "EUR/USD",
-   "price": 1.06746,
+   "price": 1.05986,
    "dec": 5,
-   "candleTime": "2026-12-29T14:00:00Z",
-   "trendDir": "mixed",
+   "candleTime": "2026-12-30T13:00:00Z",
+   "trendDir": "down",
    "atr": {
     "unite": "pips",
-    "H4": 26,
-    "H1": 11
+    "H4": 23,
+    "H1": 9
    },
    "resistances": [
     {
-     "price": 1.06837,
-     "label": "Pivot P"
+     "price": 1.06,
+     "label": "Chiffre rond"
     },
     {
-     "price": 1.0685750410086792,
-     "label": "EMA20 H4"
+     "price": 1.0601500000000001,
+     "label": "Pivot S1"
     },
     {
-     "price": 1.06874,
-     "label": "Creux H4 25/12"
+     "price": 1.0622615619255298,
+     "label": "EMA20 H1"
     }
    ],
    "supports": [
     {
-     "price": 1.06726532,
-     "label": "Fibo 23.6 %"
+     "price": 1.05961,
+     "label": "Plus bas 24 h"
     },
     {
-     "price": 1.0672466595927643,
-     "label": "EMA20 H1"
+     "price": 1.0576800000000002,
+     "label": "Pivot S2"
     },
     {
-     "price": 1.06622,
-     "label": "Creux D1 16/12"
+     "price": 1.05,
+     "label": "Chiffre rond"
     }
    ],
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-30T19:00:00Z",
+     "currency": "USD",
+     "event": "FOMC Meeting Minutes",
+     "impact": "high"
+    }
+   ],
    "rules": {
-    "trend": "Tendance : mixte (H4 baissière, H1 neutre) : prudence, pas de direction claire.",
-    "levels": "Niveaux clés : résistance 1,06837 (Pivot P, à 9 pips) · support 1,06727 (Fibo 23.6 %, à 2 pips) · prix 1,06746.",
-    "news": "Annonces : aucune annonce forte enregistrée aujourd'hui pour cette paire (vérifie le calendrier dans Analyse → Annonces)."
+    "trend": "Tendance : baissière en H4 et en H1.",
+    "levels": "Niveaux clés : résistance 1,06000 (Chiffre rond, à 1 pips) · support 1,05961 (Plus bas 24 h, à 3 pips) · prix 1,05986.",
+    "news": "Annonces fortes aujourd'hui : 20:00 USD FOMC Meeting Minutes (pas de nouvelle position 15 min avant et après)."
    },
    "ai": null
   }
