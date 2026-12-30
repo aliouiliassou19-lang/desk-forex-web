@@ -1,6 +1,25 @@
 {
- "checkedAt": "2026-12-30T06:44:49Z",
+ "checkedAt": "2026-12-30T23:43:18Z",
  "events": [
+  {
+   "actual": "",
+   "comment": {
+    "at": "2026-12-27T05:56:27Z",
+    "by": "regles",
+    "mesure": "Cette annonce mesure un discours ou un compte rendu de banque centrale (pas de chiffre : le marché réagit au ton).",
+    "prudence": "Évite d'ouvrir un trade de 15 min avant à 15 min après l'annonce (20h00, heure du Bénin) : les prix peuvent bouger très vite et le spread s'élargir. Ces effets sont des tendances fréquentes, pas des certitudes.",
+    "si_inferieur": "Pas de chiffre à comparer : le marché réagit au ton (plus ferme ou plus prudent sur les taux). Les mouvements peuvent être brusques dans les deux sens.",
+    "si_superieur": "Pas de chiffre à comparer : le marché réagit au ton (plus ferme ou plus prudent sur les taux). Les mouvements peuvent être brusques dans les deux sens."
+   },
+   "currency": "USD",
+   "forecast": "",
+   "id": "5eebaaa53aa3",
+   "impact": "high",
+   "previous": "",
+   "sens": 0,
+   "time": "2026-12-30T19:00:00Z",
+   "title": "FOMC Meeting Minutes"
+  },
   {
    "actual": "",
    "currency": "USD",
