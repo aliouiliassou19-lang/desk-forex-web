@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01T07:09:13Z",
+ "checkedAt": "2027-01-01T23:49:47Z",
  "currencies": [
   "USD",
   "EUR"
@@ -37,7 +37,7 @@
    "title": "FOMC Meeting Minutes"
   }
  ],
- "fetchedAt": "2027-01-01T07:09:13Z",
+ "fetchedAt": "2027-01-01T23:49:47Z",
  "impacts": [
   "high",
   "medium"
