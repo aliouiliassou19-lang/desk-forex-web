@@ -1,5 +1,5 @@
 {
- "checkedAt": "2027-01-01T23:49:47Z",
+ "checkedAt": "2027-01-02T06:40:12Z",
  "currencies": [
   "USD",
   "EUR"
@@ -35,9 +35,20 @@
    "sens": 0,
    "time": "2026-12-30T19:00:00Z",
    "title": "FOMC Meeting Minutes"
+  },
+  {
+   "actual": "",
+   "currency": "USD",
+   "forecast": "",
+   "id": "d6c0b5d5a413",
+   "impact": "medium",
+   "previous": "",
+   "sens": 0,
+   "time": "2027-01-02T14:00:00Z",
+   "title": "President Trump Speaks"
   }
  ],
- "fetchedAt": "2027-01-01T23:49:47Z",
+ "fetchedAt": "2027-01-02T06:40:12Z",
  "impacts": [
   "high",
   "medium"
